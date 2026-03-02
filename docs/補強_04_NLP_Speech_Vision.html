@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-102 NLP/Speech &amp; Vision &amp; Video Indexer 補強資料</title>
+<style>
+  :root {
+    --teal: #00796b;
+    --teal-light: #e0f2f1;
+    --teal-dark: #004d40;
+    --red: #d32f2f;
+    --red-light: #ffebee;
+    --red-bg: #fce4ec;
+    --green: #2e7d32;
+    --green-light: #e8f5e9;
+    --orange: #e65100;
+    --orange-light: #fff3e0;
+    --blue: #1565c0;
+    --blue-light: #e3f2fd;
+    --purple: #6a1b9a;
+    --purple-light: #f3e5f5;
+    --gray-bg: #f5f5f5;
+    --shadow: 0 2px 8px rgba(0,0,0,0.12);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #fafafa;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+    color: #fff;
+    padding: 32px 28px;
+    border-radius: 12px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+  }
+  header h1 { font-size: 1.7em; margin-bottom: 8px; letter-spacing: 0.5px; }
+  header p { font-size: 0.95em; opacity: 0.9; }
+  header .subtitle { font-size: 0.85em; opacity: 0.75; margin-top: 6px; }
+
+  /* ---- 不正解サマリー ---- */
+  .wrong-summary {
+    background: var(--red-light);
+    border-left: 5px solid var(--red);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .wrong-summary h2 {
+    color: var(--red);
+    font-size: 1.2em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wrong-item {
+    background: #fff;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border: 1px solid #f5c6cb;
+  }
+  .wrong-item strong { color: var(--red); }
+  .wrong-item .answer { color: var(--green); font-weight: 600; }
+
+  /* ---- セクション ---- */
+  section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  section h2 {
+    color: var(--teal);
+    font-size: 1.3em;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--teal-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  section h3 {
+    color: var(--teal-dark);
+    font-size: 1.05em;
+    margin: 16px 0 10px;
+  }
+
+  /* ---- 1. Custom Vision 分類タイプ図解 ---- */
+  .classification-diagram {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+  .class-box {
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid;
+  }
+  .class-box.multiclass {
+    background: var(--blue-light);
+    border-color: var(--blue);
+  }
+  .class-box.multilabel {
+    background: var(--purple-light);
+    border-color: var(--purple);
+  }
+  .class-box h3 {
+    font-size: 1.15em;
+    margin-bottom: 12px;
+  }
+  .class-box.multiclass h3 { color: var(--blue); }
+  .class-box.multilabel h3 { color: var(--purple); }
+
+  .animal-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .animal-icon {
+    font-size: 2.2em;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--gray-bg);
+  }
+  .animal-labels {
+    text-align: left;
+    flex: 1;
+  }
+  .label-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.82em;
+    font-weight: 600;
+    margin: 2px 2px;
+  }
+  .label-tag.blue { background: var(--blue); color: #fff; }
+  .label-tag.purple { background: var(--purple); color: #fff; }
+  .label-tag.green { background: var(--green); color: #fff; }
+
+  .class-desc {
+    font-size: 0.88em;
+    color: #555;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .danger-box {
+    background: var(--red-bg);
+    border: 3px solid var(--red);
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--red);
+    font-size: 1.05em;
+    margin-top: 4px;
+  }
+
+  /* ---- 2. Video Indexer カード ---- */
+  .vi-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .vi-card {
+    border-radius: 10px;
+    padding: 20px;
+    border: 2px solid;
+  }
+  .vi-card.warning {
+    background: var(--red-light);
+    border-color: var(--red);
+  }
+  .vi-card.success {
+    background: var(--green-light);
+    border-color: var(--green);
+  }
+  .vi-card h3 {
+    font-size: 1.05em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .vi-card.warning h3 { color: var(--red); }
+  .vi-card.success h3 { color: var(--green); }
+  .vi-card ul { list-style: none; padding: 0; }
+  .vi-card ul li {
+    padding: 5px 0;
+    font-size: 0.93em;
+  }
+  .vi-card .special-chars {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+  }
+  .char-badge {
+    background: #fff;
+    border: 2px solid var(--red);
+    color: var(--red);
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3em;
+    font-weight: 700;
+  }
+  .check { color: var(--green); font-weight: 700; }
+  .cross { color: var(--red); font-weight: 700; }
+
+  /* ---- 3. Translator 機能マップ ---- */
+  .translator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .translator-card {
+    background: var(--teal-light);
+    border: 2px solid var(--teal);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .translator-card .icon { font-size: 1.8em; margin-bottom: 6px; }
+  .translator-card h4 {
+    color: var(--teal-dark);
+    font-size: 0.95em;
+    margin-bottom: 4px;
+  }
+  .translator-card p {
+    font-size: 0.82em;
+    color: #555;
+  }
+  .translator-danger {
+    background: var(--red-bg);
+    border: 3px solid var(--red);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .translator-danger .x-mark {
+    font-size: 2.5em;
+    color: var(--red);
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .translator-danger .msg {
+    font-weight: 700;
+    color: var(--red);
+  }
+  .translator-danger .msg small {
+    display: block;
+    font-weight: 400;
+    margin-top: 4px;
+    font-size: 0.88em;
+    color: #666;
+  }
+
+  /* ---- 4. エンティティ比較表 ---- */
+  .entity-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    font-size: 0.9em;
+  }
+  .entity-table th {
+    background: var(--teal);
+    color: #fff;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .entity-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+  }
+  .entity-table tr:last-child td { border-bottom: none; }
+  .entity-table tr:nth-child(odd) td { background: #f9f9f9; }
+  .entity-table tr:nth-child(even) td { background: #fff; }
+  .entity-table .type-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85em;
+    color: #fff;
+  }
+  .type-list { background: var(--blue); }
+  .type-regex { background: var(--orange); }
+  .type-learned { background: var(--green); }
+  .type-prebuilt { background: var(--purple); }
+
+  .entity-highlight {
+    background: var(--red-bg);
+    border: 3px solid var(--red);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--red);
+    font-size: 0.98em;
+  }
+
+  /* ---- 5. フローチャート ---- */
+  .flow-chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 10px 0;
+  }
+  .flow-node {
+    border-radius: 12px;
+    padding: 14px 24px;
+    text-align: center;
+    font-weight: 600;
+    position: relative;
+    min-width: 220px;
+  }
+  .flow-question {
+    background: var(--teal);
+    color: #fff;
+    font-size: 1.1em;
+    border-radius: 50%;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+  .flow-arrow {
+    font-size: 1.5em;
+    color: var(--teal);
+    margin: 4px 0;
+  }
+  .flow-branches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    margin-top: 0;
+  }
+  .flow-branch {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .flow-condition {
+    background: var(--orange-light);
+    border: 2px solid var(--orange);
+    color: var(--orange);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    font-size: 0.9em;
+  }
+  .flow-result {
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 0.95em;
+    width: 100%;
+  }
+  .flow-result.pattern {
+    background: var(--blue-light);
+    border: 2px solid var(--blue);
+    color: var(--blue);
+  }
+  .flow-result.lu {
+    background: var(--green-light);
+    border: 2px solid var(--green);
+    color: var(--green);
+  }
+  .flow-detail {
+    font-size: 0.82em;
+    color: #666;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+
+  /* ---- 6. Content Understanding比較 ---- */
+  .cu-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+  .cu-box {
+    border-radius: 10px;
+    padding: 20px;
+    border: 2px solid;
+  }
+  .cu-box.unified {
+    background: var(--green-light);
+    border-color: var(--green);
+  }
+  .cu-box.separate {
+    background: var(--orange-light);
+    border-color: var(--orange);
+  }
+  .cu-box h3 {
+    font-size: 1em;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .cu-box.unified h3 { color: var(--green); }
+  .cu-box.separate h3 { color: var(--orange); }
+
+  .cu-flow-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 6px 0;
+    font-size: 0.9em;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .cu-arrow {
+    text-align: center;
+    font-size: 1.2em;
+    color: #999;
+    margin: 2px 0;
+  }
+  .cu-highlight {
+    background: var(--green-light);
+    border: 2px solid var(--green);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--green);
+    font-size: 0.98em;
+  }
+
+  /* ---- 7. サービスマトリックス ---- */
+  .service-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 0.9em;
+  }
+  .service-table th {
+    background: var(--teal);
+    color: #fff;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .service-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .service-table tr:last-child td { border-bottom: none; }
+  .service-table tr:nth-child(odd) td { background: #f9f9f9; }
+  .service-table tr:nth-child(even) td { background: #fff; }
+  .service-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85em;
+    color: #fff;
+  }
+  .svc-language { background: var(--blue); }
+  .svc-translator { background: var(--teal); }
+  .svc-speech { background: var(--purple); }
+  .svc-docintel { background: var(--orange); }
+  .svc-cu { background: var(--green); }
+
+  /* ---- 8. 警告ボックス ---- */
+  .alert-box {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.93em;
+  }
+  .alert-box .alert-icon {
+    font-size: 1.4em;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .alert-box.alert-red {
+    background: var(--red-light);
+    border-left: 5px solid var(--red);
+  }
+  .alert-box.alert-red .alert-icon { color: var(--red); }
+  .alert-box.alert-red strong { color: var(--red); }
+  .alert-box.alert-green {
+    background: var(--green-light);
+    border-left: 5px solid var(--green);
+  }
+  .alert-box.alert-green .alert-icon { color: var(--green); }
+  .alert-box.alert-green strong { color: var(--green); }
+  .alert-box.alert-orange {
+    background: var(--orange-light);
+    border-left: 5px solid var(--orange);
+  }
+  .alert-box.alert-orange .alert-icon { color: var(--orange); }
+  .alert-box.alert-orange strong { color: var(--orange); }
+  .alert-box.alert-blue {
+    background: var(--blue-light);
+    border-left: 5px solid var(--blue);
+  }
+  .alert-box.alert-blue .alert-icon { color: var(--blue); }
+  .alert-box.alert-blue strong { color: var(--blue); }
+
+  /* ---- 9. クイズ ---- */
+  .quiz-section details {
+    background: #fff;
+    border: 2px solid var(--teal);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .quiz-section summary {
+    padding: 14px 18px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--teal-dark);
+    background: var(--teal-light);
+    font-size: 0.95em;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quiz-section summary::-webkit-details-marker { display: none; }
+  .quiz-section summary::before {
+    content: "Q";
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85em;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .quiz-section details[open] summary {
+    border-bottom: 2px solid var(--teal);
+  }
+  .quiz-answer {
+    padding: 16px 18px;
+    font-size: 0.93em;
+  }
+  .quiz-answer .correct {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 1.05em;
+    margin-bottom: 6px;
+  }
+  .quiz-answer .explanation {
+    color: #555;
+  }
+
+  /* ---- フッター ---- */
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #999;
+    font-size: 0.82em;
+    margin-top: 20px;
+  }
+
+  /* ---- レスポンシブ ---- */
+  @media (max-width: 680px) {
+    .classification-diagram,
+    .vi-cards,
+    .translator-grid,
+    .cu-compare,
+    .flow-branches {
+      grid-template-columns: 1fr;
+    }
+    .flow-question {
+      width: 140px;
+      height: 140px;
+      font-size: 0.95em;
+    }
+    body { padding: 12px; }
+    section { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== ヘッダー ========== -->
+<header>
+  <h1>NLP/Speech &amp; Vision &amp; Video Indexer 補強資料</h1>
+  <p>AI-102 試験対策 ─ 不正解問題の徹底分析と知識の補強</p>
+  <div class="subtitle">対象: Q30, Q31, Q32, Q35, Q37, Q38, Q50</div>
+</header>
+
+<!-- ========== 不正解サマリー ========== -->
+<div class="wrong-summary">
+  <h2>&#x26A0; 不正解だった問題 ─ サマリー</h2>
+  <div class="wrong-item">
+    <strong>Q30</strong> 画像分類で1画像に1動物のみ
+    &rarr; <span class="answer">正解: Multiclass（シングルラベルは存在しない）</span>
+  </div>
+  <div class="wrong-item">
+    <strong>Q31</strong> Video Indexerカスタム言語モデルで&amp;文字が破棄される
+    &rarr; <span class="answer">正解: &amp;を入力から削除する（再トレーニングではない）</span>
+  </div>
+  <div class="wrong-item">
+    <strong>Q32</strong> トレーニングのベストプラクティス
+    &rarr; <span class="answer">正解: 多様な文例 / 複数適応オプション / 1行1文（繰り返しNG）</span>
+  </div>
+  <div class="wrong-item">
+    <strong>Q35</strong> Azure Translatorの機能
+    &rarr; <span class="answer">正解: 言語検出 / 辞書検索 / 表記変換（意図認識はCLUの機能）</span>
+  </div>
+  <div class="wrong-item">
+    <strong>Q37</strong> パターンマッチングで定義済みフレーズのみ検出
+    &rarr; <span class="answer">正解: リストエンティティ厳密モード（正規表現ではない）</span>
+  </div>
+  <div class="wrong-item">
+    <strong>Q38</strong> パターンマッチング vs Language Understanding
+    &rarr; <span class="answer">正解: パターンマッチング = 厳密一致のみの場合に使用</span>
+  </div>
+  <div class="wrong-item">
+    <strong>Q50</strong> 音声の文字起こし + 感情分析 + 要約
+    &rarr; <span class="answer">正解: Content Understanding（Speechサービスではない）</span>
+  </div>
+</div>
+
+<!-- ========== 1. Custom Vision 分類タイプ図解 ========== -->
+<section>
+  <h2>1. Custom Vision 分類タイプ図解</h2>
+
+  <div class="classification-diagram">
+    <!-- Multiclass -->
+    <div class="class-box multiclass">
+      <h3>Multiclass</h3>
+      <p class="class-desc">1画像 = 1ラベル（排他的）</p>
+      <div class="animal-card">
+        <div class="animal-icon">&#128054;</div>
+        <div class="animal-labels">
+          <div style="font-size:0.85em; color:#888; margin-bottom:4px;">判定結果:</div>
+          <span class="label-tag blue">犬</span>
+        </div>
+      </div>
+      <div class="animal-card">
+        <div class="animal-icon">&#128049;</div>
+        <div class="animal-labels">
+          <div style="font-size:0.85em; color:#888; margin-bottom:4px;">判定結果:</div>
+          <span class="label-tag blue">猫</span>
+        </div>
+      </div>
+      <p style="margin-top:12px; font-size:0.85em; color:var(--blue); font-weight:600;">
+        1つの画像に対して1つだけラベル付与
+      </p>
+    </div>
+
+    <!-- Multilabel -->
+    <div class="class-box multilabel">
+      <h3>Multilabel</h3>
+      <p class="class-desc">1画像 = 複数ラベル（共存可能）</p>
+      <div class="animal-card">
+        <div class="animal-icon">&#128054;&#128049;</div>
+        <div class="animal-labels">
+          <div style="font-size:0.85em; color:#888; margin-bottom:4px;">判定結果:</div>
+          <span class="label-tag purple">犬</span>
+          <span class="label-tag green">猫</span>
+        </div>
+      </div>
+      <div class="animal-card">
+        <div class="animal-icon">&#128054;&#128038;</div>
+        <div class="animal-labels">
+          <div style="font-size:0.85em; color:#888; margin-bottom:4px;">判定結果:</div>
+          <span class="label-tag purple">犬</span>
+          <span class="label-tag green">鳥</span>
+        </div>
+      </div>
+      <p style="margin-top:12px; font-size:0.85em; color:var(--purple); font-weight:600;">
+        1つの画像に対して複数ラベル付与可
+      </p>
+    </div>
+  </div>
+
+  <div class="danger-box">
+    &#x26D4; 「シングルラベル」という分類タイプは存在しない！<br>
+    Multiclass = 1画像1ラベル（排他的分類）
+  </div>
+</section>
+
+<!-- ========== 2. Video Indexer カスタム言語モデル ========== -->
+<section>
+  <h2>2. Video Indexer カスタム言語モデル注意事項</h2>
+
+  <div class="vi-cards">
+    <!-- カード1: 警告 -->
+    <div class="vi-card warning">
+      <h3>&#x26A0; 特殊文字の扱い</h3>
+      <p style="font-size:0.9em; margin-bottom:10px;">以下の文字は<strong>自動的に破棄</strong>されます:</p>
+      <div class="special-chars">
+        <div class="char-badge">&amp;</div>
+        <div class="char-badge">@</div>
+        <div class="char-badge">#</div>
+        <div class="char-badge">%</div>
+        <div class="char-badge">*</div>
+      </div>
+      <p style="font-size:0.88em; margin-top:10px; color:var(--red); font-weight:600;">
+        &rarr; 対処法: 入力テキストから<strong>事前に削除</strong>する<br>
+        &times; 再トレーニングでは解決しない
+      </p>
+    </div>
+
+    <!-- カード2: ベストプラクティス -->
+    <div class="vi-card success">
+      <h3>&#x2705; ベストプラクティス</h3>
+      <ul>
+        <li><span class="check">&#x25CB;</span> 多様な文例を用意する</li>
+        <li><span class="check">&#x25CB;</span> 複数の適応オプションを活用</li>
+        <li><span class="check">&#x25CB;</span> 1行に1文ずつ記述</li>
+        <li style="margin-top:10px; padding-top:10px; border-top:1px solid #c8e6c9;">
+          <span class="cross">&times;</span> 同じ文の繰り返しは<strong style="color:var(--red);">NG</strong>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. Azure Translator 機能マップ ========== -->
+<section>
+  <h2>3. Azure Translator 機能マップ</h2>
+
+  <div class="translator-grid">
+    <div class="translator-card">
+      <div class="icon">&#127760;</div>
+      <h4>テキスト翻訳</h4>
+      <p>メイン機能 ─ 多言語間テキスト翻訳</p>
+    </div>
+    <div class="translator-card">
+      <div class="icon">&#128269;</div>
+      <h4>言語検出</h4>
+      <p>入力テキストの言語を自動識別</p>
+    </div>
+    <div class="translator-card">
+      <div class="icon">&#128214;</div>
+      <h4>辞書検索</h4>
+      <p>代替翻訳候補・用例の取得</p>
+    </div>
+    <div class="translator-card">
+      <div class="icon">&#128260;</div>
+      <h4>表記変換 (Transliteration)</h4>
+      <p>例: こんにちは &rarr; Konnichiwa</p>
+    </div>
+  </div>
+
+  <div class="translator-danger">
+    <div class="x-mark">&times;</div>
+    <div class="msg">
+      意図認識はTranslatorの機能ではない！
+      <small>意図認識は CLU (Conversational Language Understanding) / LUIS の機能です。Translatorでは利用できません。</small>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 4. エンティティタイプ比較表 ========== -->
+<section>
+  <h2>4. エンティティタイプ比較表</h2>
+
+  <table class="entity-table">
+    <thead>
+      <tr>
+        <th>タイプ</th>
+        <th>説明</th>
+        <th>使用例</th>
+        <th>キーワード</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="entity-table type-badge type-list">リスト</span></td>
+        <td>定義済み値のリストから完全一致で検出</td>
+        <td>S, M, L / 赤, 青, 緑</td>
+        <td>「フレーズカタログ」「定義済み」</td>
+      </tr>
+      <tr>
+        <td><span class="entity-table type-badge type-regex">正規表現</span></td>
+        <td>パターン（正規表現）に一致するテキストを検出</td>
+        <td>ORD-123456 / AB-1234</td>
+        <td>「パターン」「形式」</td>
+      </tr>
+      <tr>
+        <td><span class="entity-table type-badge type-learned">学習済み</span></td>
+        <td>機械学習モデルで文脈から学習・検出</td>
+        <td>文脈に依存する値</td>
+        <td>「文脈から判断」</td>
+      </tr>
+      <tr>
+        <td><span class="entity-table type-badge type-prebuilt">事前構築</span></td>
+        <td>Microsoftの既成モデルで一般的なエンティティを検出</td>
+        <td>日付, 数値, メール等</td>
+        <td>「一般的なエンティティ」</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="entity-highlight">
+    &#x26A0; 定義済みフレーズ = <strong>リストエンティティ</strong> ／
+    パターン形式 = <strong>正規表現エンティティ</strong><br>
+    この2つを混同しないこと！
+  </div>
+</section>
+
+<!-- ========== 5. パターンマッチング vs Language Understanding ========== -->
+<section>
+  <h2>5. パターンマッチング vs Language Understanding</h2>
+
+  <div class="flow-chart">
+    <div class="flow-question">
+      何が必要？
+    </div>
+    <div class="flow-arrow">&#x25BC;</div>
+
+    <div class="flow-branches">
+      <div class="flow-branch">
+        <div class="flow-condition">厳密マッチングのみ</div>
+        <div class="flow-arrow">&#x25BC;</div>
+        <div class="flow-result pattern">
+          パターンマッチング
+          <div class="flow-detail">
+            &#x2022; オフライン利用可能<br>
+            &#x2022; 軽量・高速<br>
+            &#x2022; 定義済みフレーズのみ検出<br>
+            &#x2022; 意味理解は不可
+          </div>
+        </div>
+      </div>
+      <div class="flow-branch">
+        <div class="flow-condition">意味理解・柔軟な解釈</div>
+        <div class="flow-arrow">&#x25BC;</div>
+        <div class="flow-result lu">
+          Language Understanding
+          <div class="flow-detail">
+            &#x2022; クラウド必須<br>
+            &#x2022; ML（機械学習）ベース<br>
+            &#x2022; 柔軟な意図認識<br>
+            &#x2022; 文脈理解が可能
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. Content Understanding vs 個別サービス比較 ========== -->
+<section>
+  <h2>6. Content Understanding vs 個別サービス比較</h2>
+
+  <div class="cu-compare">
+    <!-- 統合 -->
+    <div class="cu-box unified">
+      <h3>&#x2705; Content Understanding</h3>
+      <p style="font-size:0.85em; text-align:center; margin-bottom:10px; color:var(--green); font-weight:600;">
+        1つのサービスで統合処理
+      </p>
+      <div class="cu-flow-item" style="border: 2px solid var(--green);">
+        &#127908; 音声入力
+      </div>
+      <div class="cu-arrow">&darr;</div>
+      <div class="cu-flow-item" style="background:var(--green-light);">
+        &#128196; 文字起こし（音声 &rarr; テキスト）
+      </div>
+      <div class="cu-arrow">&darr;</div>
+      <div class="cu-flow-item" style="background:var(--green-light);">
+        &#128172; 感情分析
+      </div>
+      <div class="cu-arrow">&darr;</div>
+      <div class="cu-flow-item" style="background:var(--green-light);">
+        &#128221; 要約生成
+      </div>
+      <div class="cu-arrow">&darr;</div>
+      <div class="cu-flow-item" style="border: 2px solid var(--green); font-weight:700;">
+        &#127919; 統合結果出力
+      </div>
+    </div>
+
+    <!-- 個別 -->
+    <div class="cu-box separate">
+      <h3>&#128295; 個別サービス組合せ</h3>
+      <p style="font-size:0.85em; text-align:center; margin-bottom:10px; color:var(--orange); font-weight:600;">
+        複数サービスを個別に連携
+      </p>
+      <div class="cu-flow-item" style="border: 2px solid var(--purple);">
+        &#127908; Speech Service<br>
+        <span style="font-size:0.82em; color:#888;">音声 &rarr; テキスト変換</span>
+      </div>
+      <div class="cu-arrow">&darr;</div>
+      <div class="cu-flow-item" style="border: 2px solid var(--blue);">
+        &#128172; Language Service<br>
+        <span style="font-size:0.82em; color:#888;">感情分析</span>
+      </div>
+      <div class="cu-arrow">&darr;</div>
+      <div class="cu-flow-item" style="border: 2px solid var(--orange);">
+        &#129302; Azure OpenAI<br>
+        <span style="font-size:0.82em; color:#888;">要約生成</span>
+      </div>
+      <div class="cu-arrow">&darr;</div>
+      <div class="cu-flow-item" style="border: 2px solid var(--orange); font-weight:700;">
+        &#128295; 結果を手動で統合
+      </div>
+    </div>
+  </div>
+
+  <div class="cu-highlight">
+    &#127919; 複数モダリティの統合処理が必要 = Content Understanding を選択する！
+  </div>
+</section>
+
+<!-- ========== 7. サービス選択マトリックス ========== -->
+<section>
+  <h2>7. サービス選択マトリックス</h2>
+
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>やりたいこと</th>
+        <th>使うサービス</th>
+        <th>備考</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>テキストの感情分析</td>
+        <td><span class="service-badge svc-language">Language</span></td>
+        <td>Sentiment Analysis API</td>
+      </tr>
+      <tr>
+        <td>テキスト翻訳</td>
+        <td><span class="service-badge svc-translator">Translator</span></td>
+        <td>言語検出・辞書検索・表記変換も可能</td>
+      </tr>
+      <tr>
+        <td>音声認識（文字起こし）</td>
+        <td><span class="service-badge svc-speech">Speech</span></td>
+        <td>Speech-to-Text</td>
+      </tr>
+      <tr>
+        <td>意図認識・エンティティ抽出</td>
+        <td><span class="service-badge svc-language">Language (CLU)</span></td>
+        <td>旧LUIS機能を含む</td>
+      </tr>
+      <tr>
+        <td>フォーム・ドキュメント処理</td>
+        <td><span class="service-badge svc-docintel">Document Intelligence</span></td>
+        <td>構造化データ抽出</td>
+      </tr>
+      <tr>
+        <td>統合マルチモーダル処理<br><small>（音声&rarr;テキスト+感情+要約）</small></td>
+        <td><span class="service-badge svc-cu">Content Understanding</span></td>
+        <td>複数モダリティを1サービスで処理</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ========== 8. 警告ボックス ========== -->
+<section>
+  <h2>8. 試験で間違えやすいポイント</h2>
+
+  <div class="alert-box alert-red">
+    <div class="alert-icon">&#x26D4;</div>
+    <div>
+      <strong>Custom Vision の「シングルラベル」は罠！</strong><br>
+      Custom Vision の分類タイプは <strong>Multiclass</strong>（1画像1ラベル）と <strong>Multilabel</strong>（1画像複数ラベル）の2種類のみ。「シングルラベル」という選択肢が出たら誤答です。
+    </div>
+  </div>
+
+  <div class="alert-box alert-orange">
+    <div class="alert-icon">&#x26A0;</div>
+    <div>
+      <strong>Video Indexer の特殊文字は「削除」で対処！</strong><br>
+      &amp;, @, # などの特殊文字はカスタム言語モデルで自動破棄されます。再トレーニングしても解決しません。入力データから事前に削除してください。
+    </div>
+  </div>
+
+  <div class="alert-box alert-blue">
+    <div class="alert-icon">&#x2139;</div>
+    <div>
+      <strong>Translator に「意図認識」機能はない！</strong><br>
+      Translator は翻訳・言語検出・辞書検索・表記変換に対応しますが、意図認識（Intent Recognition）は CLU / LUIS の領域です。
+    </div>
+  </div>
+
+  <div class="alert-box alert-green">
+    <div class="alert-icon">&#x2705;</div>
+    <div>
+      <strong>「定義済みフレーズのみ検出」= リストエンティティ！</strong><br>
+      問題文に「定義済みフレーズ」「カタログ」とあればリストエンティティ。「パターン」「形式」「ORD-XXXX」とあれば正規表現エンティティ。この区別は頻出です。
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9. 確認クイズ ========== -->
+<section class="quiz-section">
+  <h2>9. 確認クイズ（6問）</h2>
+
+  <details>
+    <summary>Custom Vision で1画像に1つだけラベルを付ける分類タイプは？</summary>
+    <div class="quiz-answer">
+      <div class="correct">&#x2705; 正解: Multiclass</div>
+      <div class="explanation">
+        Multiclass は1画像に対して排他的に1つのラベルだけを割り当てます。「シングルラベル」という分類タイプは Custom Vision に存在しません。Multilabel は1画像に複数のラベルを割り当てる場合に使用します。
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Video Indexer のカスタム言語モデルで &amp; 文字が破棄される場合、どう対処すべきか？</summary>
+    <div class="quiz-answer">
+      <div class="correct">&#x2705; 正解: 入力テキストから &amp; を事前に削除する</div>
+      <div class="explanation">
+        Video Indexer のカスタム言語モデルでは、&amp;, @, # などの特殊文字は自動的に破棄されます。再トレーニングでは解決しないため、入力データから対象文字を事前に削除する必要があります。
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Azure Translator の機能に含まれないものはどれか？（翻訳、言語検出、意図認識、表記変換）</summary>
+    <div class="quiz-answer">
+      <div class="correct">&#x2705; 正解: 意図認識</div>
+      <div class="explanation">
+        Azure Translator はテキスト翻訳、言語検出、辞書検索、表記変換（Transliteration）をサポートします。意図認識（Intent Recognition）は CLU（Conversational Language Understanding）/ LUIS の機能であり、Translator では利用できません。
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>「定義済みのフレーズリストのみ」を検出するエンティティタイプは？</summary>
+    <div class="quiz-answer">
+      <div class="correct">&#x2705; 正解: リストエンティティ（厳密モード）</div>
+      <div class="explanation">
+        リストエンティティは事前定義された値のリストに完全一致するテキストを検出します。正規表現エンティティはパターン（例: ORD-123456）に一致するテキストを検出するもので、「定義済みフレーズ」とは異なります。
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>厳密一致のみで意味理解が不要な場合、パターンマッチングと Language Understanding のどちらを選ぶべきか？</summary>
+    <div class="quiz-answer">
+      <div class="correct">&#x2705; 正解: パターンマッチング</div>
+      <div class="explanation">
+        パターンマッチングは厳密一致のみに対応し、オフラインでも利用可能で軽量です。意味理解や柔軟な解釈が必要な場合は Language Understanding（クラウド、MLベース）を選択します。
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>音声の文字起こし + 感情分析 + 要約を1つのサービスで処理したい場合、何を使う？</summary>
+    <div class="quiz-answer">
+      <div class="correct">&#x2705; 正解: Content Understanding</div>
+      <div class="explanation">
+        Content Understanding は複数モダリティ（音声、テキスト、画像など）の統合処理を1つのサービスで実現します。Speech サービスは音声からテキストへの変換のみに対応し、感情分析や要約は別サービス（Language、Azure OpenAI など）が必要です。
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ========== フッター ========== -->
+<footer>
+  AI-102 試験対策 補強資料 04 ─ NLP/Speech &amp; Vision &amp; Video Indexer<br>
+  作成日: 2026-02-14
+</footer>
+
+</body>
+</html>

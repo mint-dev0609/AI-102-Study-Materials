@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2回目模擬試験 教材 Q26-Q50</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', 'Yu Gothic UI', 'Meiryo', sans-serif; background: #f0f2f5; color: #333; }
+a { color: inherit; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "\25B6"; margin-right: 8px; font-size: 0.8em; transition: transform 0.2s; display: inline-block; }
+details[open] summary::before { transform: rotate(90deg); }
+@media (max-width: 768px) {
+    .answer-grid { grid-template-columns: 1fr !important; }
+    .jump-grid { gap: 4px !important; }
+}
+@media print {
+    details { open: true; }
+    details > div { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div style="background:linear-gradient(135deg,#004d40,#00695c);color:white;padding:40px 20px 30px;">
+    <div style="max-width:960px;margin:0 auto;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"><a href="補強_00_ダッシュボード.html" style="color:rgba(255,255,255,0.9);text-decoration:none;padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:20px;font-size:0.85em;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">ダッシュボード</a> <a href="補強_00_全体体系図.html" style="color:rgba(255,255,255,0.9);text-decoration:none;padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:20px;font-size:0.85em;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">体系図</a> <a href="補強_07_成績比較分析.html" style="color:rgba(255,255,255,0.9);text-decoration:none;padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:20px;font-size:0.85em;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">成績比較</a> <a href="補強_05_2回目試験_Q1-Q25.html" style="color:rgba(255,255,255,0.9);text-decoration:none;padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:20px;font-size:0.85em;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">Q1-25</a></div>
+        <h1 style="font-size:1.8em;font-weight:700;margin-bottom:8px;">2回目模擬試験 教材 Q26-Q50</h1>
+        <p style="opacity:0.9;font-size:1.05em;">AI-102 Azure AI Engineer Associate - 全問解説（ビジョン・NLP・ナレッジマイニング）</p>
+
+        <!-- Score Summary -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;">
+            <div style="background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:2em;font-weight:800;">25</div>
+                <div style="opacity:0.85;font-size:0.9em;">総問題数</div>
+            </div>
+            <div style="background:rgba(76,175,80,0.25);border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:2em;font-weight:800;">16</div>
+                <div style="opacity:0.85;font-size:0.9em;">正解</div>
+            </div>
+            <div style="background:rgba(244,67,54,0.25);border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:2em;font-weight:800;">5</div>
+                <div style="opacity:0.85;font-size:0.9em;">不正解</div>
+            </div>
+            <div style="background:rgba(255,152,0,0.25);border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:2em;font-weight:800;">4</div>
+                <div style="opacity:0.85;font-size:0.9em;">部分正解</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="max-width:960px;margin:0 auto;padding:24px 16px;">
+
+    <!-- Domain Performance -->
+    <div style="background:white;border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:0 3px 12px rgba(0,0,0,0.06);">
+        <h2 style="font-size:1.2em;color:#333;margin-bottom:16px;">&#128202; 分野別パフォーマンス</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">
+            
+                <div style="background:white;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-weight:600;color:#333;">ビジョン</span>
+                        <span style="font-weight:700;color:#4caf50;">6/8 (75%)</span>
+                    </div>
+                    <div style="background:#e0e0e0;border-radius:8px;height:10px;overflow:hidden;">
+                        <div style="background:#4caf50;height:100%;width:75%;border-radius:8px;transition:width 0.5s;"></div>
+                    </div>
+                </div>
+
+                <div style="background:white;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-weight:600;color:#333;">NLP</span>
+                        <span style="font-weight:700;color:#4caf50;">6/8 (75%)</span>
+                    </div>
+                    <div style="background:#e0e0e0;border-radius:8px;height:10px;overflow:hidden;">
+                        <div style="background:#4caf50;height:100%;width:75%;border-radius:8px;transition:width 0.5s;"></div>
+                    </div>
+                </div>
+
+                <div style="background:white;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-weight:600;color:#333;">ナレッジマイニング</span>
+                        <span style="font-weight:700;color:#f44336;">4/9 (44%)</span>
+                    </div>
+                    <div style="background:#e0e0e0;border-radius:8px;height:10px;overflow:hidden;">
+                        <div style="background:#f44336;height:100%;width:44%;border-radius:8px;transition:width 0.5s;"></div>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <!-- Quick Jump -->
+    <div style="background:white;border-radius:14px;padding:20px;margin-bottom:24px;box-shadow:0 3px 12px rgba(0,0,0,0.06);">
+        <h2 style="font-size:1.2em;color:#333;margin-bottom:12px;">&#128640; 問題ジャンプ</h2>
+        <div class="jump-grid" style="display:flex;flex-wrap:wrap;gap:6px;"><a href="#q26" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">26</a> <a href="#q27" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#f44336;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">27</a> <a href="#q28" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">28</a> <a href="#q29" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#ff9800;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">29</a> <a href="#q30" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">30</a> <a href="#q31" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">31</a> <a href="#q32" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">32</a> <a href="#q33" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">33</a> <a href="#q34" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">34</a> <a href="#q35" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">35</a> <a href="#q36" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#ff9800;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">36</a> <a href="#q37" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">37</a> <a href="#q38" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#f44336;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">38</a> <a href="#q39" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">39</a> <a href="#q40" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">40</a> <a href="#q41" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">41</a> <a href="#q42" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">42</a> <a href="#q43" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#f44336;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">43</a> <a href="#q44" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">44</a> <a href="#q45" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">45</a> <a href="#q46" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#ff9800;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">46</a> <a href="#q47" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#ff9800;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">47</a> <a href="#q48" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#f44336;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">48</a> <a href="#q49" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">49</a> <a href="#q50" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#f44336;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">50</a></div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid #eee;">
+            <span style="font-weight:600;color:#666;">要復習: </span><a href="#q27" style="color:#f44336;text-decoration:none;font-weight:600;">Q27</a> | <a href="#q29" style="color:#ff9800;text-decoration:none;font-weight:600;">Q29</a> | <a href="#q36" style="color:#ff9800;text-decoration:none;font-weight:600;">Q36</a> | <a href="#q38" style="color:#f44336;text-decoration:none;font-weight:600;">Q38</a> | <a href="#q43" style="color:#f44336;text-decoration:none;font-weight:600;">Q43</a> | <a href="#q46" style="color:#ff9800;text-decoration:none;font-weight:600;">Q46</a> | <a href="#q47" style="color:#ff9800;text-decoration:none;font-weight:600;">Q47</a> | <a href="#q48" style="color:#f44336;text-decoration:none;font-weight:600;">Q48</a> | <a href="#q50" style="color:#f44336;text-decoration:none;font-weight:600;">Q50</a>
+        </div>
+    </div>
+
+    <!-- Question Cards -->
+    
+        <div id="q26" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q26</span>
+                    <span style="background:#2e7d32;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ビジョン</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools リソースに Azure Vision があります。 Foundry Tools サービスの Azure Vision を使用して、画像内の複数のオブジェクトの場所を識別する予定です。 検出されたオブジェクトの座標を返すには、サービスが必要です。 どの機能を使用する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">物体検出</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#2e7d32;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Azure Vision (Foundry Tools) のこの機能は、画像内の個々のオブジェクトを識別し、その境界ボックス座標を返し、検出された各オブジェクトの正確な位置を判断できるため、オブジェクト検出を使用する必要があります。 画像タグ付けでは、信頼度スコアを持つ説明ラベルのみが返され、空間座標は含まれません。ブランドは、一般的なオブジェクトではなくブランド ロゴの識別に重点を置き、完全なオブジェクトの場所の詳細は提供されません。ドメイン固有のコンテンツは特殊なシナリオを対象としており、非推奨となり、画像内の複数のオブジェクトを検出して検索するのに適していません。 物体検出</div>
+                </details>
+            </div>
+        </div>
+        <div id="q27" style="background:#fff8f8;border:2px solid #f44336;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#f4433615,#f4433608);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#f44336;font-size:1.5em;">&#10008;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q27</span>
+                    <span style="background:#2e7d32;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ビジョン</span>
+                    <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:bold;">不正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools サービスで Azure Face を使用する App1 という名前のアプリを構築します。 ぼやけた顔を含む画像用にアプリを最適化する必要があります。 どうすればよいでしょうか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #f44336;">認識モデルを recognition_02 に変更します。</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">検出モデルを detection_03 に設定します。</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">Model_3 小さい顔、側面図、ぼやけた顔の精度が向上します。 認識モデルを recognition_02 に変更すると、顔認識が向上し、顔 ID がキャッシュされる秒数に faceIdTimeToLive が使用され、ぼやけた顔でも影響を受けなくなります。 検出モデルを指定する方法 - Face - Azure Cognitive Services | Microsoft Learn 顔を検出、分析、認識する - トレーニング | Microsoft Learn</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#2e7d32;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Model_3 小さい顔、側面図、ぼやけた顔の精度が向上します。 認識モデルを recognition_02 に変更すると、顔認識が向上し、顔 ID がキャッシュされる秒数に faceIdTimeToLive が使用され、ぼやけた顔でも影響を受けなくなります。 検出モデルを指定する方法 - Face - Azure Cognitive Services | Microsoft Learn 顔を検出、分析、認識する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q28" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q28</span>
+                    <span style="background:#2e7d32;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ビジョン</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools で Azure Vision を使用して、手書きテキストのスキャンされた画像からテキストを抽出するアプリを構築しています。 Foundry Tools のどの Azure Vision 機能を使用する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">光学式文字認識 (OCR)</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#2e7d32;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">OCR は、画像からテキストを抽出できる唯一のビジュアル機能です。 Computer Vision とは - Azure Cognitive Services |Microsoft Learn Computer Vision サービスを使用して画像やドキュメント内のテキストを読み取る - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q29" style="background:#fffdf8;border:2px solid #ff9800;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#ff980015,#ff980008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#ff9800;font-size:1.5em;">&#9888;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q29</span>
+                    <span style="background:#2e7d32;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ビジョン</span>
+                    <span style="background:#fff3e0;color:#e65100;padding:3px 10px;border-radius:12px;font-size:0.85em;">部分正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Microsoft Custom Vision を使用して、さまざまな植物種の画像を分類するカスタム ビジョン モデルを開発しています。 データセットのサブセットに既にラベルが付け、モデルの最初のイテレーションがトレーニングされています。 タグ付けされていない残りの画像のラベル付けプロセスを最適化することで、モデルの精度を効率的に向上させる必要があります。 解答には、正しいそれぞれの回答が必要です。 実行する必要がある 3 つのアクションはどれですか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">予測の不確実性が高いタグのレビューに優先順位を付けます。</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">各画像の推奨タグをレビューして確認します。</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">タグを確認せずにモデルをトレーニングします。</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">予測の不確実性が高いタグのレビューに優先順位を付けます。</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">各画像の推奨タグをレビューして確認します。</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">タグ付けされていない画像のタグを提案するには、スマート ラベラーを使用します。</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">ラベル付けプロセスを最適化し、モデルの精度を向上させるには、推奨されるタグを確認して確認し、データの信頼性を確保することが不可欠です。 予測の不確実性が高いタグに優先順位を付けると、あいまいなケースに効果的に対処するのに役立ちますが、スマート ラベラーを使用すると、モデルの既存の機能を利用してプロセスが合理化されます。 以前にタグ付けされた画像を削除すると、貴重なデータが失われ、タグを確認せずにモデルをトレーニングするとエラーが反映される可能性があり、すべての画像にゼロから手動でラベル付けすることは非効率的であり、自動化の利点を無視します。 Azure Document Intelligenc</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#2e7d32;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">ラベル付けプロセスを最適化し、モデルの精度を向上させるには、推奨されるタグを確認して確認し、データの信頼性を確保することが不可欠です。 予測の不確実性が高いタグに優先順位を付けると、あいまいなケースに効果的に対処するのに役立ちますが、スマート ラベラーを使用すると、モデルの既存の機能を利用してプロセスが合理化されます。 以前にタグ付けされた画像を削除すると、貴重なデータが失われ、タグを確認せずにモデルをトレーニングするとエラーが反映される可能性があり、すべての画像にゼロから手動でラベル付けすることは非効率的であり、自動化の利点を無視します。 Azure Document Intelligence Studio を使用する - トレーニング |Microsoft Learn Foundry Tools のカスタム クラスと Azure 言語を使用して Azure AI Search の検索インデックスを強化する - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q30" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q30</span>
+                    <span style="background:#2e7d32;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ビジョン</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Azure AI Custom Vision API を使って、駐車場内のすべてのスペースが空になっているときを検出するアプリを構築しています。 API のどの機能を使用する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">物体検出</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#2e7d32;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">物体検出は画像分類に似ていますが、適用されたラベルを見つけることができる画像内の座標が返されます。 画像の説明では、画像を分析し、そのコンテンツを説明する人間が判読できるフレーズを生成します。 画像分類 では、画像全体に 1 つ以上のラベルを適用します。 Custom Vision とは - Azure Cognitive Services |Microsoft Learn 画像内の物体を検出する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q31" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q31</span>
+                    <span style="background:#2e7d32;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ビジョン</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Azure AI Video Indexer を使うアプリを構築しています。 アップロードされたビデオからキーフレームを抽出し、API を使用してディスクに格納する必要があります。 ソリューションをどのように実装する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">ビデオをアップロードし、ビデオ インデックスを取得し、各キーフレームのサムネイルを取得します。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#2e7d32;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">ビデオをアップロードし、ビデオ インデックスを取得し、各キーフレームのサムネイルを取得する必要があります。 3 つの API 呼び出しを行う必要があります。 ビデオをアップロードし、サムネイルの ZIP ファイルをダウンロードすることは、Azure portal を介したパスです。 サムネイル要求の正しいパラメーターを把握するには、インデックスが必要です。 ビデオを分析する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q32" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q32</span>
+                    <span style="background:#2e7d32;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ビジョン</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Azure AI Video Indexer API を使って、Microsoft Teams 会議の記録を分析するアプリを構築しています。 そのアプリによって、競合会社の画像とメンションが検索されます。 どのコンテンツ モデルを使用する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">カスタム ブランド</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#2e7d32;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">カスタム ブランド モデルでは、音声とビジュアルからのブランド検出がサポートされます。 スレート検出は、クラッパー ボードとカラー バーによるデジタル パターンに使用され、カスタム言語モデルは、モデルに含まれていない単語を追加するために使用されます。 Azure Video Indexer でブランド モデルをカスタマイズする - Azure - Azure Video Indexer | Microsoft Learn ビデオを分析する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q33" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q33</span>
+                    <span style="background:#2e7d32;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ビジョン</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Azure AI Video Indexer を使って、多言語コンテンツを含むビデオから分析情報を抽出するビデオ処理アプリを構築しています。 多言語識別を有効にするように API 呼び出しを構成する必要があります。 sourceLanguage パラメーターにどの値を設定する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">multi-language detection</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#2e7d32;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">API を使用してビデオのインデックスを作成または再作成するときは、 sourceLanguage パラメーターに複数言語検出オプションを選びます。 残りのオプションでは、多言語識別を有効にする API 呼び出しは構成されません。 Azure Video Indexer を使用して複数言語のコンテンツを自動的に識別および文字起こしする - Azure Video Indexer | Microsoft Learn ビデオを分析する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q34" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q34</span>
+                    <span style="background:#ef6c00;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">NLP</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたは、履歴書を分析し、名前と住所を削除するアプリを構築しています。 アプリの Foundry Tools の個人を特定できる情報 (PII) 検出機能で Azure 言語を構成する必要があります。 要求で指定する必要があるカテゴリはどれですか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Person と Address のみ</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#ef6c00;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Person と Addressでは、名前と住所が検出されます。 PersonType では、ジョブ ロールも削除されます。 IP では、IP アドレスも削除されます。 Azure Cognitive Service for Language の個人を特定できる情報 (検出) によって認識されるエンティティ カテゴリ - Azure Cognitive Services | Microsoft Learn Language Understanding アプリを発行して使用する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q35" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q35</span>
+                    <span style="background:#ef6c00;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">NLP</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools Personally Identifiable Information (PII) 検出機能で Azure 言語を使用して、スタッフ メンバーの名前を含むドキュメントにフラグを設定するアプリを構築しています。 PII 検出機能を構成する必要があります。 どのカテゴリを使用する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">人</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#ef6c00;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Person カテゴリでは、PII 検出機能でユーザーの名前を検出します。 PhoneNumber カテゴリでは電話番号を検出し、age カテゴリではユーザーの年齢を検出し、DateTime では日付と時刻の値を検出します。 Azure Cognitive Service for Language の個人を特定できる情報 (検出) によって認識されるエンティティ カテゴリ - Azure Cognitive Services | Microsoft Learn Language Understanding アプリを発行して使用する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q36" style="background:#fffdf8;border:2px solid #ff9800;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#ff980015,#ff980008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#ff9800;font-size:1.5em;">&#9888;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q36</span>
+                    <span style="background:#ef6c00;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">NLP</span>
+                    <span style="background:#fff3e0;color:#e65100;padding:3px 10px;border-radius:12px;font-size:0.85em;">部分正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools で Azure Translator を使用して、ある言語から別の言語にドキュメントを翻訳しています。 Foundry Tools サービスで Azure Translator を使用して、アプリケーションの機能を拡張する必要があります。 Translator サービスで使用できる 3 つの機能はどれですか? 正しい解答はそれぞれ完全な解決策を示します。</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">言語を検出</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">エンティティ抽出</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">表記変換</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">言語を検出</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">辞書検索</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">表記変換</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">翻訳とは別に、次の機能が Translator に含まれています。表記変換、検出、辞書検索、辞書の例。 Microsoft Azure Cognitive Services テキスト翻訳とは - Azure Cognitive Services |Microsoft Learn Translator サービスを使用してテキストを翻訳する - トレーニング | Microsoft Learn</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#ef6c00;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">翻訳とは別に、次の機能が Translator に含まれています。表記変換、検出、辞書検索、辞書の例。 Microsoft Azure Cognitive Services テキスト翻訳とは - Azure Cognitive Services |Microsoft Learn Translator サービスを使用してテキストを翻訳する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q37" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q37</span>
+                    <span style="background:#ef6c00;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">NLP</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools カスタム モデルで Azure Translator を構築しています。 確実にモデルの翻訳精度に、高品質を示すバイリンガル評価代役 (BLEU) スコアが付けられるようにする必要があります。 必要な最小スコア範囲は何ですか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">40 から 59</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#ef6c00;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">40 から 60 の間は、高品質の翻訳を示します。 重要な用語 - カスタム翻訳ツール - Azure Cognitive Services | Microsoft Learn Translator サービスを使用してテキストを翻訳する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q38" style="background:#fff8f8;border:2px solid #f44336;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#f4433615,#f4433608);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#f44336;font-size:1.5em;">&#10008;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q38</span>
+                    <span style="background:#ef6c00;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">NLP</span>
+                    <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:bold;">不正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools Service の Azure Speech の音声テキスト変換機能にコール センターから音声録音を送信するアプリがあります。 テスト中に、ワード誤り率 (WER) が高く、置換エラーが多いことがわかりました。 モデルを改善し、WER を減らす必要があります。 トレーニング データに何を追加する必要がありますか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #f44336;">重複する話者</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">カスタムの製品名とユーザー名</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">置換エラーは、モデルでカスタム製品名とユーザー名に関するより多くのトレーニングが必要であることが原因です。 重複する話者では、削除エラーが増えるタイミングを定義します。 挿入エラーが増えると、背景で話しているユーザーが検出されます。 Custom Speech モデルの精度をテストする - 音声サービス - Azure Cognitive Services | Microsoft Learn 音声サービスを使用して音声対応アプリを作成する - トレーニング | Microsoft Learn</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#ef6c00;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">置換エラーは、モデルでカスタム製品名とユーザー名に関するより多くのトレーニングが必要であることが原因です。 重複する話者では、削除エラーが増えるタイミングを定義します。 挿入エラーが増えると、背景で話しているユーザーが検出されます。 Custom Speech モデルの精度をテストする - 音声サービス - Azure Cognitive Services | Microsoft Learn 音声サービスを使用して音声対応アプリを作成する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q39" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q39</span>
+                    <span style="background:#ef6c00;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">NLP</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたは、ユーザー発話の意図とエンティティをリアルタイムで認識するアプリを構築しています。 Foundry Tools の Azure Speech と Foundry Tools サービスの Azure Language または単純なパターン マッチングを使用して、意図認識の使用を評価しています。 パターン マッチングはいつ使用する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">ユーザーが言ったことの厳密なマッチングにのみ関心があります。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#ef6c00;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">唯一のオプションは、ユーザーが言ったことの厳密なマッチングを行う場合に、Language Understanding に対してパターン マッチングを使用することです。これは、Language Understanding でのみ正しくないオプションを使用できるためです。 カスタム エンティティ パターン マッチングを使用して意図を認識する方法 - Azure Cognitive Services | Microsoft Learn 音声サービスを使用して音声対応アプリを作成する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q40" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q40</span>
+                    <span style="background:#ef6c00;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">NLP</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたは、Conversational Language Understanding (CLU) を使用するモデルを構築しています。 モデルをトレーニングする必要があります。 どのトレーニング方法を使用できますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">標準および高度のみ</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#ef6c00;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">標準と高度の両方は CLU からのものです。 決定的は、Language Understanding の 1 つのメソッドです。 Conversational Language Understanding でモデルをトレーニングおよび評価する方法 - Azure Cognitive Services | Microsoft Learn トレーニングとテストの使用方法 - Azure Cognitive Services | Microsoft Learn Language Understanding モデルを構築する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q41" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q41</span>
+                    <span style="background:#ef6c00;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">NLP</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">ユーザーが FAQ に回答するのに役立つチャットボットを構築する予定です。 Foundry Tools の質問回答サービスで Azure 言語で使用するのに適したシナリオを特定する必要があります。 特定する必要がある 3 つのシナリオはどれですか? 正しい解答はそれぞれ完全な解決策を示します。</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">静的な情報を含むボットの会話がある場合</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">回答のナレッジ ベースに静的な情報がある場合</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">要求、質問、またはコマンドに対して同じ回答を提供する必要がある場合</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#ef6c00;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">質問応答は、動的な情報ではなく、静的な情報でのみ機能します。 さらに、同じ質問に対して常に同じ回答が提供されます。 質問応答とは - Azure Cognitive Services |Microsoft Learn 質問応答ソリューションを作成する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q42" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q42</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたは、Azure AI 検索を使用してナレッジ マイニング ソリューションを構築しています。 ソリューションで確実に、検索要求でワイルドカード クエリがサポートされるようにする必要があります。 REST API 要求には何を含める必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">“queryType”: “full”</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">queryType &quot;full&quot; では、より多くの演算子やクエリの種類 (ワイルドカード、あいまい一致、正規表現、フィールド指定検索など) がサポートされることで、既定の Simple クエリ言語が拡張されます。 フルテキスト クエリおよびインデックス作成エンジンのアーキテクチャ (Lucene) - Azure Cognitive Search | Microsoft Learn Azure Cognitive Search ソリューションを作成する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q43" style="background:#fff8f8;border:2px solid #f44336;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#f4433615,#f4433608);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#f44336;font-size:1.5em;">&#10008;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q43</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:bold;">不正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたは、Azure AI 検索を使用するソリューションを構築しています。 スキルセット定義を作成する必要があります。 定義に含める必要がある最小セクションは何ですか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #f44336;">name, description, skills, knowledgeStore 、かつ encryptionKey</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">name 、 description 、 skills</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">name 、 description 、 skills のみが必要です。 cognitiveServices は、Cognitive Services APIs を呼び出す課金対象のスキルに使用されます。 knowledgeStore では、Azure Storage のテーブル、BLOB、およびファイルにスキルセットの出力を投影するための Azure Storage アカウントと設定を指定します。 encryptionKey では、スキルセット定義で機密性の高いコンテンツ (説明、接続文字列、キー) を暗号化するために使用される Azure Key Vault およびカスタマー マネージド </div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">name 、 description 、 skills のみが必要です。 cognitiveServices は、Cognitive Services APIs を呼び出す課金対象のスキルに使用されます。 knowledgeStore では、Azure Storage のテーブル、BLOB、およびファイルにスキルセットの出力を投影するための Azure Storage アカウントと設定を指定します。 encryptionKey では、スキルセット定義で機密性の高いコンテンツ (説明、接続文字列、キー) を暗号化するために使用される Azure Key Vault およびカスタマー マネージド キーを指定します。 スキルセットを作成する - Azure Cognitive Search | Microsoft Learn Azure Cognitive Search のカスタム スキルを作成する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q44" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q44</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたは、AI エンリッチメントと Azure AI 検索を使用するナレッジ マイニング ソリューションを構築しています。 ダウンストリーム アプリのエンリッチされたインデックス付き出力を格納するために使用されるデータ構造を作成する必要があります。 何を作成する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">ナレッジ ストア</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">ナレッジ ストアは、ナレッジ マイニングやデータ サイエンスなどのダウンストリーム アプリに使用されます。 ナレッジ ストアは、スキルセット内で定義されています。 その定義により、エンリッチされたドキュメントが Azure Storage でテーブルとオブジェクト (ファイルと BLOB) のどちらとして投影されるかが決まります。 AI エンリッチメントの概念 - Azure Cognitive Search | Microsoft Learn Azure Cognitive Search を使用してナレッジ ストアを作成する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q45" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q45</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools の Azure Document Intelligence の S0 インスタンスを使用して PDF ファイルから請求書データを抽出する App1 という名前のアプリがあります。 PDF ファイルはそれぞれ最大 2 MB で、最大 10 ページが含まれています。 ユーザーは、App1 で一部の請求書を処理できないと報告しています。 あなたはこの問題のトラブルシューティングを行う必要があります。 問題の考えられる原因は何ですか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">一部のファイルはパスワードで保護されています。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">サービスではパスワードで保護されたファイルを処理できないため、一部のファイルでサービスの処理エラーが発生する可能性があります。 ファイル サイズとページ数によってエラーが発生する可能性がありますが、S0 レベルの制限は 500 MB と 2,000 ページです。 前述のファイル特性では、S0 レベルで十分です。 請求書データの抽出 – Form Recognizer - Azure Applied AI Services | Microsoft Learn Form Recognizer を使用してフォームからデータを抽出する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q46" style="background:#fffdf8;border:2px solid #ff9800;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#ff980015,#ff980008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#ff9800;font-size:1.5em;">&#9888;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q46</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#fff3e0;color:#e65100;padding:3px 10px;border-radius:12px;font-size:0.85em;">部分正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたは、法的文書からデータを抽出するアプリを構築しています。 Foundry Tools の事前構築済み読み取りモデルで Azure ドキュメント インテリジェンスを使用する予定です。 事前構築済み読み取りモデルでサポートされる 3 つのドキュメント形式がどれですか? 正しい解答はそれぞれ完全な解決策を示します。</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">マイクロソフト Excel</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">PDF</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">XML</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">マイクロソフト Excel</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">マイクロソフトワード</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">PDF</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">事前構築済み読み取りモデルでは、PDF、Excel、および Word ファイルがサポートされています。 TXT、JSON、および XML は、Foundry Tools の Azure ドキュメント インテリジェンスの事前構築済み読み取りモデルではサポートされていません ドキュメントの OCR - Form Recognizer - Azure Applied AI Services | Microsoft Learn Form Recognizer を使用してフォームからデータを抽出する - トレーニング | Microsoft Learn</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">事前構築済み読み取りモデルでは、PDF、Excel、および Word ファイルがサポートされています。 TXT、JSON、および XML は、Foundry Tools の Azure ドキュメント インテリジェンスの事前構築済み読み取りモデルではサポートされていません ドキュメントの OCR - Form Recognizer - Azure Applied AI Services | Microsoft Learn Form Recognizer を使用してフォームからデータを抽出する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q47" style="background:#fffdf8;border:2px solid #ff9800;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#ff980015,#ff980008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#ff9800;font-size:1.5em;">&#9888;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q47</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#fff3e0;color:#e65100;padding:3px 10px;border-radius:12px;font-size:0.85em;">部分正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">組織は、請求書、領収書、カスタム フォームなど、さまざまな種類のドキュメントを PDF 形式でスキャンして保存します。 分析のために、これらのドキュメントから構造化された情報を抽出する必要があります。 解答には、正しいそれぞれの回答が必要です。 どのアクションを実行する必要がありますか? 2 つ選んでください。</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">Foundry Tools の Azure ドキュメント インテリジェンスで一般ドキュメント モデルを使用します。</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">Foundry Tools の Azure ドキュメント インテリジェンスで事前構築済みの請求書モデルを使用します。</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Foundry Tools の Azure ドキュメント インテリジェンスで、ラベル付きデータセットを使用してカスタム モデルをトレーニングします。</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Foundry Tools の Azure ドキュメント インテリジェンスで事前構築済みの請求書モデルを使用します。</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">ドキュメントをプレーン テキストに変換すると、意味のあるデータを抽出するために不可欠な構造情報が失われます。 Foundry Tools の Azure ドキュメント インテリジェンスでラベル付きデータセットを使用してカスタム モデルをトレーニングすると、標準テンプレートに準拠していない一意のフォームからデータを正確に抽出できます。 一般ドキュメント モデルは非推奨であり、新しいソリューションでの使用は推奨されていないため、このタスクには適していません。 レイアウト モデルではテキストと構造を抽出できますが、請求書や領収書などの特定のドキュメントの種類に最適化されていないため、このシナリオの有</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">ドキュメントをプレーン テキストに変換すると、意味のあるデータを抽出するために不可欠な構造情報が失われます。 Foundry Tools の Azure ドキュメント インテリジェンスでラベル付きデータセットを使用してカスタム モデルをトレーニングすると、標準テンプレートに準拠していない一意のフォームからデータを正確に抽出できます。 一般ドキュメント モデルは非推奨であり、新しいソリューションでの使用は推奨されていないため、このタスクには適していません。 レイアウト モデルではテキストと構造を抽出できますが、請求書や領収書などの特定のドキュメントの種類に最適化されていないため、このシナリオの有効性が制限されます。 Foundry Tools の Azure Document Intelligence の事前構築済みの請求書モデルは、請求書から重要な情報を抽出するように特別に設計されており、このタスクに適しています。 Azure ドキュメント インテリジェンスの概要 - トレーニング |Microsoft Learn モデルの種類を選択する - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q48" style="background:#fff8f8;border:2px solid #f44336;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#f4433615,#f4433608);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#f44336;font-size:1.5em;">&#10008;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q48</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:bold;">不正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたの会社は、エージェントと顧客の間の会話を含むオーディオ形式で顧客のフィードバックを受け取ります。 文字起こし、センチメント分析を実行し、これらの記録から概要を生成する必要があります。 どのようなサービスをお勧めしますか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #f44336;">Foundry Tools の Azure 言語</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Foundry Tools での Azure Content Understanding</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">Foundry Tools の Azure Content Understanding は、オーディオ録音の文字起こし、センチメント分類、要約生成機能を提供し、シナリオのすべての要件に対応しているため、最適なソリューションです。 Foundry Tools の Azure ドキュメント インテリジェンスは、テキスト ベースのドキュメントを処理し、オーディオ関連の機能がないため、適切ではありません。 Foundry Tools の Azure 言語では、センチメント分析と概要が提供されますが、オーディオを文字起こしすることはできません。 Foundry Tools の Azure Speech </div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Foundry Tools の Azure Content Understanding は、オーディオ録音の文字起こし、センチメント分類、要約生成機能を提供し、シナリオのすべての要件に対応しているため、最適なソリューションです。 Foundry Tools の Azure ドキュメント インテリジェンスは、テキスト ベースのドキュメントを処理し、オーディオ関連の機能がないため、適切ではありません。 Foundry Tools の Azure 言語では、センチメント分析と概要が提供されますが、オーディオを文字起こしすることはできません。 Foundry Tools の Azure Speech はオーディオを文字起こしできますが、他の必要な機能がありません。 Foundry Tools で Azure Content Understanding を使用してマルチモーダル分析ソリューションを作成する - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q49" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q49</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools リソースに Azure ドキュメント インテリジェンスがあります。 ドキュメント からキーと値のペア、選択マーク、およびテーブルを抽出するには、Document Intelligence Studio のリソースを使用する必要があります。 何を使用する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">一般的なドキュメント モデル</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">一般的なドキュメント モデルは、カスタム トレーニングを必要とせずに、Azure Document Intelligence Studio でさまざまな種類のドキュメントからキーと値のペア、選択マーク、テーブル、およびその他の一般的なエンティティを抽出するように設計されているため、使用する必要があります。 カスタム モデルは、高度に特殊化されたドキュメント形式または組織固有のドキュメント形式を対象としており、トレーニングが必要です。レイアウト モデルでは、豊富なキー値セマンティクスではなくテキスト、テーブル、構造レイアウト情報を抽出することに重点が置かれています。また、レシート モデルはレシート固有のフィールドとシナリオに限定されているため、汎用ドキュメントの抽出には適していません。 Azure Document Intelligence Studio を使用する Azure ドキュメント インテリジェンスを使用してフォームから情報を抽出する</div>
+                </details>
+            </div>
+        </div>
+        <div id="q50" style="background:#fff8f8;border:2px solid #f44336;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#f4433615,#f4433608);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#f44336;font-size:1.5em;">&#10008;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q50</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:bold;">不正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">ドキュメントの写真を含む JPEG、PNG、TIFF ファイルのセットがあります。 ドキュメントには、テーブル内の構造化データが含まれています。 Foundry Tools の Azure ドキュメント インテリジェンスのレイアウト モデルを使用して、ファイルからテーブルを抽出する予定です。 レイアウト モデルを使用して、ファイルからテーブルを抽出する必要があります。 このソリューションでは、モデルトレーニングを必要 としてはなりません 。 使用できる 3 つの方法はどれですか? 正しい解答はそれぞれ完全な解決策を示します。</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #f44336;">REST API (レストAPI)</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">クライアント ライブラリ SDK</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">クライアント ライブラリ SDK、REST API、Document Intelligence Studio など、サポートされているアクセスメソッドを使用して呼び出すことで、モデル トレーニングなしで Azure ドキュメント インテリジェンス レイアウト モデルを使用してドキュメント イメージからテーブルを抽出できます。 クライアント ライブラリ SDK と REST API を使用すると、事前構築済みのレイアウト モデル (modelId = 事前構築済みレイアウト) をプログラムで呼び出して JPEG、PNG、TIFF ファイルからテーブルと構造情報を抽出できます。Document I</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">クライアント ライブラリ SDK、REST API、Document Intelligence Studio など、サポートされているアクセスメソッドを使用して呼び出すことで、モデル トレーニングなしで Azure ドキュメント インテリジェンス レイアウト モデルを使用してドキュメント イメージからテーブルを抽出できます。 クライアント ライブラリ SDK と REST API を使用すると、事前構築済みのレイアウト モデル (modelId = 事前構築済みレイアウト) をプログラムで呼び出して JPEG、PNG、TIFF ファイルからテーブルと構造情報を抽出できます。Document Intelligence Studio では、ドキュメントをアップロードして同じレイアウト モデルを対話形式で実行するためのコードなしのグラフィカル エクスペリエンスが提供されます。 事前構築済みモデル自体は抽出の方法ではなく、使用されているモデルの種類であるため、単独で完全なソリューションを表すわけではありません。 Azure ドキュメント インテリジェンスとは Azure Document Intelligence Studio を使用 します Foundry Tools における Azure ドキュメント インテリジェンスを用いたリトリーバル・オーグメンテッド生成</div>
+                </details>
+            </div>
+        </div>
+
+    <!-- Footer -->
+    <div style="text-align:center;padding:30px;color:#999;font-size:0.85em;">
+        AI-102 Azure AI Engineer Associate - 2回目模擬試験教材<br>
+        &#127808; 緑=正解 &#128308; 赤=不正解 &#128992; 橙=部分正解
+    </div>
+</div>
+
+<script>
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const el = document.querySelector(a.getAttribute('href'));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+</script>
+</body>
+</html>

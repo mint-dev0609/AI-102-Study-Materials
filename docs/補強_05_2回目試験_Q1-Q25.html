@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2回目模擬試験 教材 Q1-Q25</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', 'Yu Gothic UI', 'Meiryo', sans-serif; background: #f0f2f5; color: #333; }
+a { color: inherit; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "\25B6"; margin-right: 8px; font-size: 0.8em; transition: transform 0.2s; display: inline-block; }
+details[open] summary::before { transform: rotate(90deg); }
+@media (max-width: 768px) {
+    .answer-grid { grid-template-columns: 1fr !important; }
+    .jump-grid { gap: 4px !important; }
+}
+@media print {
+    details { open: true; }
+    details > div { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div style="background:linear-gradient(135deg,#1a237e,#3949ab);color:white;padding:40px 20px 30px;">
+    <div style="max-width:960px;margin:0 auto;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"><a href="補強_00_ダッシュボード.html" style="color:rgba(255,255,255,0.9);text-decoration:none;padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:20px;font-size:0.85em;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">ダッシュボード</a> <a href="補強_00_全体体系図.html" style="color:rgba(255,255,255,0.9);text-decoration:none;padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:20px;font-size:0.85em;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">体系図</a> <a href="補強_07_成績比較分析.html" style="color:rgba(255,255,255,0.9);text-decoration:none;padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:20px;font-size:0.85em;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">成績比較</a> <a href="補強_06_2回目試験_Q26-Q50.html" style="color:rgba(255,255,255,0.9);text-decoration:none;padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:20px;font-size:0.85em;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">Q26-50</a></div>
+        <h1 style="font-size:1.8em;font-weight:700;margin-bottom:8px;">2回目模擬試験 教材 Q1-Q25</h1>
+        <p style="opacity:0.9;font-size:1.05em;">AI-102 Azure AI Engineer Associate - 全問解説（計画管理・生成AI・エージェント）</p>
+
+        <!-- Score Summary -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;">
+            <div style="background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:2em;font-weight:800;">25</div>
+                <div style="opacity:0.85;font-size:0.9em;">総問題数</div>
+            </div>
+            <div style="background:rgba(76,175,80,0.25);border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:2em;font-weight:800;">19</div>
+                <div style="opacity:0.85;font-size:0.9em;">正解</div>
+            </div>
+            <div style="background:rgba(244,67,54,0.25);border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:2em;font-weight:800;">4</div>
+                <div style="opacity:0.85;font-size:0.9em;">不正解</div>
+            </div>
+            <div style="background:rgba(255,152,0,0.25);border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:2em;font-weight:800;">2</div>
+                <div style="opacity:0.85;font-size:0.9em;">部分正解</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="max-width:960px;margin:0 auto;padding:24px 16px;">
+
+    <!-- Domain Performance -->
+    <div style="background:white;border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:0 3px 12px rgba(0,0,0,0.06);">
+        <h2 style="font-size:1.2em;color:#333;margin-bottom:16px;">&#128202; 分野別パフォーマンス</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">
+            
+                <div style="background:white;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-weight:600;color:#333;">計画と管理</span>
+                        <span style="font-weight:700;color:#ff9800;">5/10 (50%)</span>
+                    </div>
+                    <div style="background:#e0e0e0;border-radius:8px;height:10px;overflow:hidden;">
+                        <div style="background:#ff9800;height:100%;width:50%;border-radius:8px;transition:width 0.5s;"></div>
+                    </div>
+                </div>
+
+                <div style="background:white;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-weight:600;color:#333;">生成AI</span>
+                        <span style="font-weight:700;color:#4caf50;">9/9 (100%)</span>
+                    </div>
+                    <div style="background:#e0e0e0;border-radius:8px;height:10px;overflow:hidden;">
+                        <div style="background:#4caf50;height:100%;width:100%;border-radius:8px;transition:width 0.5s;"></div>
+                    </div>
+                </div>
+
+                <div style="background:white;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-weight:600;color:#333;">エージェント</span>
+                        <span style="font-weight:700;color:#4caf50;">4/5 (80%)</span>
+                    </div>
+                    <div style="background:#e0e0e0;border-radius:8px;height:10px;overflow:hidden;">
+                        <div style="background:#4caf50;height:100%;width:80%;border-radius:8px;transition:width 0.5s;"></div>
+                    </div>
+                </div>
+
+                <div style="background:white;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-weight:600;color:#333;">ナレッジマイニング</span>
+                        <span style="font-weight:700;color:#4caf50;">1/1 (100%)</span>
+                    </div>
+                    <div style="background:#e0e0e0;border-radius:8px;height:10px;overflow:hidden;">
+                        <div style="background:#4caf50;height:100%;width:100%;border-radius:8px;transition:width 0.5s;"></div>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <!-- Quick Jump -->
+    <div style="background:white;border-radius:14px;padding:20px;margin-bottom:24px;box-shadow:0 3px 12px rgba(0,0,0,0.06);">
+        <h2 style="font-size:1.2em;color:#333;margin-bottom:12px;">&#128640; 問題ジャンプ</h2>
+        <div class="jump-grid" style="display:flex;flex-wrap:wrap;gap:6px;"><a href="#q1" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">1</a> <a href="#q2" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">2</a> <a href="#q3" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#f44336;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">3</a> <a href="#q4" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">4</a> <a href="#q5" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">5</a> <a href="#q6" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">6</a> <a href="#q7" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#f44336;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">7</a> <a href="#q8" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">8</a> <a href="#q9" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#f44336;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">9</a> <a href="#q10" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">10</a> <a href="#q11" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#ff9800;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">11</a> <a href="#q12" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">12</a> <a href="#q13" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">13</a> <a href="#q14" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">14</a> <a href="#q15" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">15</a> <a href="#q16" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">16</a> <a href="#q17" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">17</a> <a href="#q18" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">18</a> <a href="#q19" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">19</a> <a href="#q20" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#f44336;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">20</a> <a href="#q21" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">21</a> <a href="#q22" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">22</a> <a href="#q23" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">23</a> <a href="#q24" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#ff9800;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">24</a> <a href="#q25" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#4caf50;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.85em;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='none'">25</a></div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid #eee;">
+            <span style="font-weight:600;color:#666;">要復習: </span><a href="#q3" style="color:#f44336;text-decoration:none;font-weight:600;">Q3</a> | <a href="#q7" style="color:#f44336;text-decoration:none;font-weight:600;">Q7</a> | <a href="#q9" style="color:#f44336;text-decoration:none;font-weight:600;">Q9</a> | <a href="#q11" style="color:#ff9800;text-decoration:none;font-weight:600;">Q11</a> | <a href="#q20" style="color:#f44336;text-decoration:none;font-weight:600;">Q20</a> | <a href="#q24" style="color:#ff9800;text-decoration:none;font-weight:600;">Q24</a>
+        </div>
+    </div>
+
+    <!-- Question Cards -->
+    
+        <div id="q1" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q1</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">ユーザーが画像をアップロードできる Web サイトがあります。 アップロードされた画像に成人向けコンテンツが確実に含まれないようにする必要があります。 ソリューションでは開発作業を最小限に抑える必要があります。 次のうち、使用する必要があるのはどのサービスですか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Azure Vision による Foundry Tools の画像分析</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Foundry Tools Image Analysis サービスの Azure Vision では、画像からさまざまな視覚的特徴を抽出できます。 そのうちの 1 つは、成人向けコンテンツの検出です。 Azure AI Face サービスは、画像に含まれている人の顔の検出、認識、分析する AI アルゴリズムを提供します。 Azure AI Custom Vision は、独自の画像識別子モデルを構築、デプロイ、改良できるようにする画像認識サービスです。 そのため、可能ではありますが、開発作業が最も少ないソリューションではありません。 Foundry Tools の Azure Vision 空間分析は、カメラからストリーミング ビデオを取り込み、分析情報を抽出し、他のシステムで使用されるイベントを生成するために使用されます。 Azure Cognitive Services とは - Azure Cognitive Services |Microsoft Learn Computer Vision とは - Azure Cognitive Services |Microsoft Learn 画像分析とは - Azure Cognitive Services |Microsoft Learn Azure で AI ソリューションを開発するための計画と準備</div>
+                </details>
+            </div>
+        </div>
+        <div id="q2" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q2</span>
+                    <span style="background:#c62828;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">ナレッジマイニング</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたは、スキャンされた領収書からテキストを抽出するアプリを構築しています。 使用するサービスを推奨する必要があります。 ソリューションでは開発作業を最小限に抑える必要があります。 何を推奨すればよいですか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Foundry Tools の Azure ドキュメント インテリジェンス</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#c62828;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Foundry Tools の Azure ドキュメント インテリジェンスは、このようなドキュメントから情報を抽出するための事前構築済みのモデルを提供するため、領収書などのドキュメントを操作するように設計されています。 OCR - 光学式文字認識 - Azure Cognitive Services | Microsoft Learn Form Recognizer を使用してフォームからデータを抽出する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q3" style="background:#fff8f8;border:2px solid #f44336;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#f4433615,#f4433608);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#f44336;font-size:1.5em;">&#10008;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q3</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:bold;">不正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Tools ソリューションで Azure 言語を構築している。 インターネットに接続されていない場所にソリューションをデプロイする必要があります。 どうすればよいでしょうか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #f44336;">Microsoft Foundry Service 標準インスタンスを使用します。</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">ソリューションを Docker ホスト コンテナーにデプロイします。</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">切断されたコンテナーを使用して、Language Understanding をオンプレミスでホストできます。 Language Understanding インスタンスを実行するように設定された仮想マシンはありません。標準インスタンスではまだクラウドで Language Understanding が実行されています。 切断された環境で Docker コンテナーを使用する - Azure Cognitive Services | Microsoft Learn コンテナーにコグニティブ サービスをデプロイする - トレーニング | Microsoft Learn</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">切断されたコンテナーを使用して、Language Understanding をオンプレミスでホストできます。 Language Understanding インスタンスを実行するように設定された仮想マシンはありません。標準インスタンスではまだクラウドで Language Understanding が実行されています。 切断された環境で Docker コンテナーを使用する - Azure Cognitive Services | Microsoft Learn コンテナーにコグニティブ サービスをデプロイする - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q4" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q4</span>
+                    <span style="background:#6a1b9a;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">生成AI</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry1 という名前の Microsoft Foundry サービスがあります。 コンテンツの生成、テキストの要約、画像の理解、セマンティック検索の実行、コードの生成を行うことができる基盤モデルを Foundry1 にデプロイする必要があります。 どのモデル プロバイダーを使用する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">OpenAI</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#6a1b9a;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Microsoft Foundry で利用できる Azure OpenAI モデル (GPT-4 クラス モデルなど) は、コンテンツ生成、テキスト要約、画像理解、埋め込みによるセマンティック検索、コード生成など、シナリオに必要な幅広い機能セットをネイティブにサポートしているため、OpenAI は適切なモデル プロバイダーです。これらはすべて Foundry サービス内で直接デプロイおよび管理できます。 Cohere モデルは主に検索拡張の生成と要約に焦点を当て、メタ モデルは Foundry でマルチモーダルおよびコード機能を統合せずに大規模なテキスト生成を強調し、Mistral モデルは強力なテキスト推論を提供しますが、記載されているすべての要件を満たすために必要な完全なマルチモーダルおよびコード生成のサポートがありません。 Azure AI Foundry モデルとは Microsoft Foundry モデルの展開の概要</div>
+                </details>
+            </div>
+        </div>
+        <div id="q5" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q5</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Microsoft Foundry Service を使用するアプリを構築する予定です。 Azure AI サービスに対する認証に使用できる方法を確認する必要があります。 使用できる 2 つの方法はどれですか? 正しい解答はそれぞれ完全な解決策を示します。</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">サブスクリプション キー</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Microsoft Entra ID</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">単一サービスまたは複数サービスのサブスクリプション キーを使って、Azure AI サービスに対する認証を行うことができます。 また、Microsoft Entra ID サービス プリンシパルとロールベースのアクセス制御 (RBAC) を使って、Azure AI サービスに対する認証を行うこともできます。 Azure AI サービスでは、SAML トークンまたは Kerberos を使った認証はサポートされていません。 Azure Cognitive Services での認証 - Azure Cognitive Services | Microsoft Learn Cognitive Services を保護する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q6" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q6</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">App1 という名前の Azure App Services Web アプリがあります。 Microsoft Entra ID を使用して認証するには、Microsoft Foundry を使用するように App1 を構成する必要があります。 このソリューションでは、次の要件を満たす必要があります。 管理作業を最小限に抑える。 最小特権の原則を使用します。 どうすればよいでしょうか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">App1 から、マネージド ID を有効にし、ロールベースのアクセス制御 (RBAC) アクセス許可を Microsoft Foundry に割り当てます。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">マネージド ID では、シークレット (証明書) のローテーションが自動的に行われます。 それでもキー コンテナーを使用してシークレットをローテーションする必要があり、ポータルから期限切れになることのないシークレットを作成することはできません。 PS1 または CLI を使用して作成することはベスト プラクティスとは見なされず、証明書もある時点で期限切れになります。 Azure Cognitive Services での認証 - Azure Cognitive Services | Microsoft Learn Cognitive Services を保護する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q7" style="background:#fff8f8;border:2px solid #f44336;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#f4433615,#f4433608);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#f44336;font-size:1.5em;">&#10008;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q7</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:bold;">不正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Foundry Models サービス リソースで Azure OpenAI をプロビジョニングしています。 リソースが Azure サブスクリプションでホストされているアプリケーションでのみ使用できるようにする必要があります。 どのネットワーク セキュリティ設定を構成する必要がありますか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #f44336;">すべてのネットワーク</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">無効、プライベート エンドポイント接続でアクセスの確立を許可します</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">リソースへのアクセスは Azure サブスクリプションでホストされているアプリケーションに限定することが要件で規定されているため、ネットワーク オプションを [無効] に設定し、プライベート エンドポイントを構成することで、この要件を満すことができます。 すべてのネットワークで、インターネットを含む任意のネットワークへのアクセスが許可されます。 そのように構成されている場合、選択したネットワークが Azure の外部のネットワークにアクセスします。 Azure OpenAI Service リソースを作成してデプロイする - Azure OpenAI | Microsoft Learn</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">リソースへのアクセスは Azure サブスクリプションでホストされているアプリケーションに限定することが要件で規定されているため、ネットワーク オプションを [無効] に設定し、プライベート エンドポイントを構成することで、この要件を満すことができます。 すべてのネットワークで、インターネットを含む任意のネットワークへのアクセスが許可されます。 そのように構成されている場合、選択したネットワークが Azure の外部のネットワークにアクセスします。 Azure OpenAI Service リソースを作成してデプロイする - Azure OpenAI | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q8" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q8</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">ユーザーが PNG 画像ファイルをアップロードして共有できるようにする Web サイトがあります。 あなたは、Web サイト用の Microsoft Foundry Content Safety ソリューションを実装します。 ユーザーは、一部の画像がアップロード後に表示されないと報告します。 アップロードされたイメージに適切なコンテンツ フラグがソリューションによって割り当てられていることを確認する必要があります。 どうすればよいでしょうか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">重大度レベルを調整します。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">システム パフォーマンスを向上するためのベスト プラクティス: システムのパフォーマンスを定期的に監視して、トレードオフがユース ケースに適していることを確かめます。 ユーザーのフィードバックとコンテンツの安全性の観察された傾向に基づいて、ブロックの重大度レベルを変更します。 AI コンテンツの安全性に関する透明性に関するメモとユース ケース - Azure AI サービス |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q9" style="background:#fff8f8;border:2px solid #f44336;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#f4433615,#f4433608);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#f44336;font-size:1.5em;">&#10008;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q9</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:bold;">不正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">組織は、ユーザー入力と参照ドキュメントに基づいてパーソナライズされた教育コンテンツを生成する、AI を利用した e ラーニング プラットフォームを開発しています。 不適切または誤解を招く教材の生成に関する懸念があります。 AI によって生成された教育コンテンツが学術基準に準拠し、不適切な資料を回避する必要があります。 これらの問題に対処するには、何を実装する必要がありますか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #f44336;">Foundry Tools で Azure 言語を使用します。</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Microsoft Foundry Content Safety を実装します。</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">Azure Content Safety は、ユーザー入力と参照ドキュメントを分析して有害またはポリシー違反のコンテンツを検出およびブロックし、生成された教材が安全で準拠していることを確認するため、最適なソリューションです。 Azure AI Services Text Analytics はセンチメントを評価しますが、コンテンツの安全性やコンプライアンスには対処しません。 カスタム モデルをトレーニングすると、コンテンツの関連性が向上しますが、不適切な出力や誤解を招く出力から保護されることはありません。 Azure Translator は、多言語サポートを通じてアクセシビリティを強化します</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Azure Content Safety は、ユーザー入力と参照ドキュメントを分析して有害またはポリシー違反のコンテンツを検出およびブロックし、生成された教材が安全で準拠していることを確認するため、最適なソリューションです。 Azure AI Services Text Analytics はセンチメントを評価しますが、コンテンツの安全性やコンプライアンスには対処しません。 カスタム モデルをトレーニングすると、コンテンツの関連性が向上しますが、不適切な出力や誤解を招く出力から保護されることはありません。 Azure Translator は、多言語サポートを通じてアクセシビリティを強化しますが、コンテンツの安全性とコンプライアンスの確保に関する主要な問題には対処していません。 コンテンツの安全性とは - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q10" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q10</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">組織は、ソーシャル メッセージング プラットフォームでユーザーが生成したコンテンツをモデレートするために Microsoft Foundry Content Safety を実装しています。 特定のパターンのカスタマイズを許可しながら、不適切な表現やヘイト スピーチなど、有害なテキスト コンテンツを特定して制限するように Foundry Content Safety を構成する必要があります。 解答には、正しいそれぞれの回答が必要です。 どのアクションを実行する必要がありますか? 2 つ選んでください。</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">カスタム カテゴリ API を使用して有害なパターンを構成します。</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Content Safety Studio で組み込みのブロックリストを有効にします。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Content Safety Studio で組み込みのブロックリストを有効にすることは、不適切な表現やヘイト スピーチなどの有害なコンテンツに効果的にフラグを設定するための定義済みの用語を提供するため、不可欠です。 カスタム カテゴリ API を使用して有害なパターンを構成すると、組織のニーズに合った特定のパターンを定義することで、調整されたモデレーションを実現できます。 カスタマー マネージド キーを使用して保存時の暗号化を有効にすると、データのセキュリティが強化されますが、有害なテキスト コンテンツの検出や制限には影響しません。 Analyze Image API の使用は、画像のモデレーションに重点を置いています。テキスト コンテンツをモデレートするタスクには適用できません。 Azure AI サービス - トレーニング |Microsoft Learn Azure Document Intelligence Studio を使用する - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q11" style="background:#fffdf8;border:2px solid #ff9800;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#ff980015,#ff980008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#ff9800;font-size:1.5em;">&#9888;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q11</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#fff3e0;color:#e65100;padding:3px 10px;border-radius:12px;font-size:0.85em;">部分正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">お客様の会社では、Microsoft Microsoft Foundry Service を使用して生成 AI モデルをデプロイし、ユーザー クエリに対して提案された応答を提供することで、カスタマー サポート エージェントを支援しています。 モデルが安全で有害なコンテンツを含まない出力を生成することを確認する必要があります。 解答には、正しいそれぞれの回答が必要です。 行う必要がある 3 つのアクションはどれですか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">赤いチーム演習を実施して脆弱性をテストします。</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">ユーザーが応答に関するフィードバックを提供できるようにします。</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">Microsoft Foundry Content Safety API を統合します。</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">赤いチーム演習を実施して脆弱性をテストします。</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">モデルの意思決定ロジックを文書化します。</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Microsoft Foundry Content Safety API を統合します。</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">赤いチーム演習を実施することで、脆弱性を特定し、操作に対するモデルの堅牢性を向上させることができます。 これにより、AI システムのセキュリティと信頼性が向上します。 モデルの意思決定ロジックを文書化すると、透明性が提供され、説明性の要件がサポートされます。 これは責任ある AI の原則と一致し、法的な影響に対処します。 ユーザーがすべての応答に関するフィードバックを提供できるようにすると、ユーザーが圧倒される可能性があり、コンテンツの安全性を確保するという目標に直接対処することはできません。 Microsoft Foundry Content Safety API を統合することで、有害なコ</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">赤いチーム演習を実施することで、脆弱性を特定し、操作に対するモデルの堅牢性を向上させることができます。 これにより、AI システムのセキュリティと信頼性が向上します。 モデルの意思決定ロジックを文書化すると、透明性が提供され、説明性の要件がサポートされます。 これは責任ある AI の原則と一致し、法的な影響に対処します。 ユーザーがすべての応答に関するフィードバックを提供できるようにすると、ユーザーが圧倒される可能性があり、コンテンツの安全性を確保するという目標に直接対処することはできません。 Microsoft Foundry Content Safety API を統合することで、有害なコンテンツをリアルタイムで特定してフィルター処理し、モデルの出力の安全性と妥当性を確保できます。 合成データに対してのみモデルをトレーニングすると、現実的でコンテキストに応じた適切な応答を生成する能力が制限され、その有効性が低下する可能性があります。 コンテンツの安全性とは - トレーニング |Microsoft Learn Microsoft Foundry - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q12" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q12</span>
+                    <span style="background:#6a1b9a;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">生成AI</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">生成的な Microsoft Foundry モデルに基づいてアシスタントを作成しています。 ソリューションのプロンプトには、システム メッセージ コンポーネントを使用する予定です。 システム メッセージはモデルに対してどの 2 つの機能を提供しますか? 解答には、正しいそれぞれの回答が必要です。</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">モデルで実行すべきことと、実行すべきでないことを定義します</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">アシスタントのペルソナを定義するのに役立ちます</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#6a1b9a;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">システム メッセージは、プロンプトの最初に含まれており、ユース ケースに関連するコンテキスト、命令、その他の情報でモデルを事前処理するために使用されます。 システム メッセージを使用して、アシスタントのパーソナリティを記述し、モデルが回答する必要のあるものと必要のないものを定義し、モデル応答の形式を定義できます。 Azure OpenAI を使用した迅速なエンジニアリング手法 - Azure OpenAI Service | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q13" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q13</span>
+                    <span style="background:#6a1b9a;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">生成AI</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">あなたの会社では、Foundry Models の Azure OpenAI を内部ナレッジ ベース システムに統合して、インテリジェントなクエリ応答を提供しています。 データの取得中に、最も関連性の高いドキュメントが優先されるようにする必要があります。 どうすればよいでしょうか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">厳密度を高い値に設定します。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#6a1b9a;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">厳密さを高い値に設定すると、最も関連性の高いドキュメントのみが取得され、データ取得時に関連性が効果的に優先されます。 ハイブリッド検索モードを有効にすると、さまざまな検索方法が組み合わせられますが、ドキュメントの関連性に特に焦点を当てません。 取得したドキュメントの数を増やすと、関連性の低いデータが含まれる可能性があり、関連性の優先順位付けの目標と矛盾します。 チャンク サイズを小さくすると、データの細分性に影響しますが、ドキュメントの関連性の優先順位付けに直接影響することはありません。 データに対する Azure OpenAI - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q14" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q14</span>
+                    <span style="background:#6a1b9a;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">生成AI</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">組織は Foundry Models で Azure OpenAI を使用して、ユーザー入力を処理し、コンテンツを生成することを計画しています。 テキストの説明から視覚的なコンテンツを作成する必要があります。 何を使用する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">DALL-E</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#6a1b9a;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">DALL-E は、この目的のために特別に設計されているため、テキストの説明から視覚的なコンテンツを作成するための適切な選択肢です。 Azure Cognitive Search は、情報の取得に重点を置き、ビジュアル コンテンツの作成をサポートしていません。 GPT-4 はテキスト ベースのタスク用に最適化されており、視覚的なコンテンツを生成する機能がありません。 テキスト埋め込みモデルは、タスクを埋め込むためのものであり、テキストの説明から視覚的なコンテンツを作成するという目標とは無関係です。 Azure で AI ソリューションを開発するための計画と準備 - トレーニング |Microsoft Learn 開発者ツールと SDK - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q15" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q15</span>
+                    <span style="background:#6a1b9a;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">生成AI</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">ユーザー プロンプトに基づいて画像を生成する Web アプリを構築しています。 このアプリでは、DALL-E 3 Azure OpenAI モデルが使用されます。 Azure OpenAI API に対する HTTP 要求で画像が正常に生成されるようにする必要があります。 どの HTTP 本文プロパティを含める必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">プロンプト</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#6a1b9a;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">このプロンプトは、DALL-E 3 Azure OpenAI API を使用して新しい画像を生成するように要求するときに、HTTP 要求の本文で使用するために必要な唯一のプロパティです。 その他のプロパティは、HTTP ヘッダーで使用されます。 Azure OpenAI Service REST API リファレンス - Azure OpenAI | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q16" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q16</span>
+                    <span style="background:#6a1b9a;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">生成AI</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Azure OpenAI REST API サービスを使用するアプリケーションを作成しています。 アプリケーションは、DALL-E モデルへの REST 呼び出しを使用して画像を生成します。 REST 呼び出しの 3 つのパラメーターは prompt 、 n 、 size です。 size パラメーターは何を示していますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">画像のサイズ (ピクセル解像度)</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#6a1b9a;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">サービスに REST 呼び出しを行うには、Azure でプロビジョニングした Azure OpenAI Service リソースのエンドポイントと認可キーが必要です。 イメージ生成プロセスを開始するには、ヘッダーに承認キーがあるサービス エンドポイントに POST 要求を送信します。 要求には、JSON 本文に次のパラメーターが含まれている必要があります。 prompt :生成する画像の説明。 n :生成する画像の数 size :生成される画像の解像度 ( 256x256 、 512x512 、または 1024x1024 )。 Azure OpenAI REST API を使用して DALL-E モデルを利用する - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q17" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q17</span>
+                    <span style="background:#6a1b9a;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">生成AI</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">組織は、顧客の苦情や質問を要約することで、顧客の成功を支援する生成型 AI ソリューションを実装する予定です。 コストを削減しながら、モデルが正確な概要を提供することを確認する必要があります。 どのようなアクションを取る必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Azure AI Search で Retrieval-Augmented Generation (RAG) を使用して、グラウンド データを取得します。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#6a1b9a;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Azure AI Search で Retrieval-Augmented Generation (RAG) を使用すると、ドメイン固有のデータを組み込むことで、モデルが正確でコンテキストに関連する概要を提供します。 データを接地せずにモデルをデプロイする場合、事前トレーニング済みの機能のみに依存するため、出力の精度が低下します。 オーケストレーション レイヤーを使用せずにモデルを微調整すると、リアルタイムコンテキスト データを動的に統合できず、その有効性が制限され、コストが大幅に高くなります。 外部データ ソースを使用せずにプロンプト エンジニアリングを適用すると、応答品質が向上しますが、ドメイン固有の接地の必要性には対応しません。 言語モデルの基礎を理解する - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q18" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q18</span>
+                    <span style="background:#6a1b9a;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">生成AI</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">組織では、さまざまな種類のドキュメントでドキュメントの概要を作成するために、Foundry Models の Azure OpenAI サービスを使用しています。 組織の要件を満たす概要が AI によって生成されるようにする必要があります。 これを実現するには、どのようなアクションを実行する必要がありますか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">プロンプトを絞り込み、キーの詳細を指定します。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#6a1b9a;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">キーの詳細を指定するようにプロンプトを絞り込むと、AI モデルによって簡潔で関連性の高い概要が生成され、最適化要件に直接対処できます。 診断ログを有効にすると、システムのパフォーマンスに関する分析情報が得られますが、生成される概要の品質には影響しません。 トークンの制限を大きくすると、応答が長くなりますが、本質的に品質は向上しません。 コストの高いモデルに切り替えると、パフォーマンスが向上する可能性がありますが、プロンプトの最適化なしでは、より優れたサマリーは保証されません。 プロンプトエンジニアリング手法 - トレーニング | Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q19" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q19</span>
+                    <span style="background:#6a1b9a;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">生成AI</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Microsoft Foundry にデプロイされたテキスト生成モデルを使用します。 このモデルは、トーンと創造性が異なる応答を生成します。 モデルの出力のランダム性を下げて、応答をより予測可能で一貫性のあるものにする必要があります。 どのパラメーターを構成するべきですか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">温度</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#6a1b9a;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">温度パラメーターは、Microsoft Foundry でのテキスト生成モデルの出力のランダム性と創造性を直接制御するため、構成する必要があります。 温度値を下げると、応答のフォーカス、決定論的、一貫性が向上し、値が大きいほど変動性と創造性が向上します。 max_tokens パラメーターは応答の長さを制限し、ロール パラメーターはチャット操作でメッセージ作成者を定義し、stop パラメーターはランダム性やトーンに影響を与えるのではなく、生成を停止するシーケンスを指定します。 Microsoft Foundry モデルの展開の概要</div>
+                </details>
+            </div>
+        </div>
+        <div id="q20" style="background:#fff8f8;border:2px solid #f44336;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#f4433615,#f4433608);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#f44336;font-size:1.5em;">&#10008;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q20</span>
+                    <span style="background:#1565c0;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">計画と管理</span>
+                    <span style="background:#ffebee;color:#c62828;padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:bold;">不正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Microsoft Foundry を使用してデプロイされた生成型 AI アプリケーションがある。 アプリケーションは、Microsoft Foundry で作成されたフローを使用します。 アプリケーションの要求、集計メトリック、およびユーザー フィードバックごとにトレース データを収集する予定です。 Microsoft Foundry を使用して、展開のトレースを有効にし、フィードバックを収集する必要があります。 このソリューションでは、管理作業を最小限に抑える必要があります。 どうすればよいでしょうか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #f44336;">フロー デプロイの YAML ファイルを変更する</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">[デプロイ] から、Application Insights の診断設定を構成します。</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">このオプションを使用すると、要求トレース、集計メトリック、ユーザー フィードバック収集が最小限の管理作業でネイティブに有効になるため、Microsoft Foundry の展開から Application Insights 診断設定を構成する必要があります。 Microsoft Foundry はデプロイ レベルで Application Insights と直接統合されるため、YAML ファイルやフロー定義を変更することなく、ポータルを介してテレメトリとフィードバックを有効にすることができます。 デプロイ YAML ファイルに環境変数またはプロパティを追加しても、トレース機能やフィードバック</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#1565c0;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">このオプションを使用すると、要求トレース、集計メトリック、ユーザー フィードバック収集が最小限の管理作業でネイティブに有効になるため、Microsoft Foundry の展開から Application Insights 診断設定を構成する必要があります。 Microsoft Foundry はデプロイ レベルで Application Insights と直接統合されるため、YAML ファイルやフロー定義を変更することなく、ポータルを介してテレメトリとフィードバックを有効にすることができます。 デプロイ YAML ファイルに環境変数またはプロパティを追加しても、トレース機能やフィードバック機能はアクティブになりません。フロー YAML の変更は、デプロイ レベルの監視と診断ではなくオーケストレーション ロジックにのみ影響します。 フローデプロイのトレースを有効にしてフィードバックを収集する OpenAI SDK を使用して AI アプリケーションのトレース結果を表示する フローデプロイのトレースを有効にしてフィードバックを収集する (プレビュー)</div>
+                </details>
+            </div>
+        </div>
+        <div id="q21" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q21</span>
+                    <span style="background:#00838f;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">エージェント</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">チームは、Microsoft Foundry Agent Service を使用してエージェントをデプロイし、会議のスケジュール設定や通知の送信などのユーザー要求に基づいてアクションを実行します。 これらのアクションをプログラムで実行できるようにするツールと AI エージェントを統合する必要があります。 どうすればよいでしょうか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">カスタム関数を追加します。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#00838f;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">カスタム関数を追加すると、AI エージェントは、会議のスケジュール設定や通知の送信などの特定のアクションを動的に実行できるため、シナリオに最適な選択肢になります。 静的テンプレートを構成しても、動的アクションの実行に必要な柔軟性が得られないため、その有効性が制限されます。 既定のモデル機能には、特定のプログラムによるアクションを実行する機能がないため、タスクには不十分です。 カスタマイズなしで事前トレーニング済みのチャットボット フレームワークを使用すると、プログラムでアクションを実行するための特定の要件に対処できず、このコンテキストでの適用性が低下します。 カスタム ツールをエージェントに統合する - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q22" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q22</span>
+                    <span style="background:#00838f;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">エージェント</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Microsoft Foundry Agent Service を使用してカスタム AI エージェントを開発しています。 エージェントは、GPT-35-Turbo モデルがデプロイされている Microsoft Foundry リソースと対話する必要があります。 応答を生成するために GPT-3.5-Turbo モデルを効果的に使用するようにエージェントを構成する必要があります。 どうすればよいでしょうか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">GPT-35-Turbo デプロイ名を指定します。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#00838f;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">GPT-35-Turbo モデルを効果的に使用するようにエージェントを構成するには、デプロイ名を指定することで、エージェントが Microsoft Azure OpenAI リソースにデプロイされた正しいモデルと確実に対話します。 ChatCompletion エンドポイントが推奨され、これらのエンドポイントはエージェントに適用されないため、完了エンドポイントの使用はこのモデルには適していません。 GPT-4 モデルのデプロイは、シナリオで指定された GPT-35-Turbo モデルを使用する要件を満たしていません。 埋め込みエンドポイントは、テキストのベクター表現の作成など、別の目的を果たすので、応答の生成には適していません。 Azure での AI エージェント開発の概要 - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q23" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q23</span>
+                    <span style="background:#00838f;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">エージェント</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">組織は、Microsoft Microsoft Foundry Agent Service を使用して AI ソリューションを開発し、カスタマー サポート ワークフローを自動化することを計画しています。 外部データ ソースと対話し、ユーザー クエリに基づいてアクションを実行するようにエージェントを構成する必要があります。 解答には、正しいそれぞれの回答が必要です。 実行する必要がある 2 つのアクションはどれですか?</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">エージェントの構成にBing検索ツールを追加します。</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">エージェント構成ファイルで Azure Functions を構成します。</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#00838f;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Bing検索ツールを追加すると、エージェントは外部ソースから関連情報を取得でき、ユーザー クエリに正確に応答できるようになります。 Azure Functions を構成すると、エージェントは特定のアクションをプログラムで実行できます。これは、ユーザー入力に基づいてワークフローを自動化するために重要です。 コンテナー化されたイメージのデプロイは、エージェントの機能を構成するために必要ありません。 エージェントの対話機能を構成するために SQL データベースを設定する必要はありません。これは、カスタマー サポート ワークフローの自動化の目標には直接影響しないためです。 Computer Vision の使用は、外部データ ソースとの対話ではなく画像分析に重点を置いているため、顧客サポート ワークフロー用にエージェントを構成するタスクとは無関係です。 Microsoft Foundry Agent Service を使用して AI エージェントを開発する - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q24" style="background:#fffdf8;border:2px solid #ff9800;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#ff980015,#ff980008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#ff9800;font-size:1.5em;">&#9888;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q24</span>
+                    <span style="background:#00838f;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">エージェント</span>
+                    <span style="background:#fff3e0;color:#e65100;padding:3px 10px;border-radius:12px;font-size:0.85em;">部分正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">組織では、Microsoft Foundry Agent Service を使用してカスタマー サポート ワークフローを自動化しています。 外部 API と対話し、応答にリアルタイム データを使用するようにエージェントを構成する必要があります。 解答には、正しいそれぞれの回答が必要です。 実行する必要がある 3 つのアクションはどれですか?</div>
+                
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;">
+                <div>
+                    <div style="font-weight:600;color:#c62828;margin-bottom:6px;">あなたの回答:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">API アクセス用のツールを定義します。</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">Bing検索ツールを構成します。</div><div style="padding:6px 12px;margin:3px 0;background:#f5f5f5;border-radius:6px;border-left:3px solid #ff9800;">会話状態には Blob Storage を使用します。</div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">正解:</div>
+                    <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">API アクセス用のツールを定義します。</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Azure SDK を使用してエージェントをデプロイします。</div><div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">Bing検索ツールを構成します。</div>
+                </div>
+            </div>
+                
+            <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);padding:14px 18px;border-radius:10px;margin:12px 0;border-left:4px solid #ff9800;">
+                <div style="font-weight:700;color:#e65100;margin-bottom:6px;">&#128161; 重要ポイント</div>
+                <div style="color:#4e342e;font-size:0.95em;line-height:1.6;">API アクセス用のツールを定義すると、エージェントが外部 API と効果的に対話できるようになります。 Azure SDK を使用してエージェントをデプロイすると、Azure 環境内で動作し、API の対話が可能になります。 Bing Search ツールを構成すると、エージェントはリアルタイム データにアクセスできます。 Azure AI Search リソースの設定は省略可能であり、エージェントの API 操作の有効化には直接影響しません。 Microsoft Foundry Agent Service ではツールの呼び出しと応答の処理が自動化されるため、API 応答を手動で解析する必要</div>
+            </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#00838f;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">API アクセス用のツールを定義すると、エージェントが外部 API と効果的に対話できるようになります。 Azure SDK を使用してエージェントをデプロイすると、Azure 環境内で動作し、API の対話が可能になります。 Bing Search ツールを構成すると、エージェントはリアルタイム データにアクセスできます。 Azure AI Search リソースの設定は省略可能であり、エージェントの API 操作の有効化には直接影響しません。 Microsoft Foundry Agent Service ではツールの呼び出しと応答の処理が自動化されるため、API 応答を手動で解析する必要がありません。 Microsoft Foundry Agent Service はスレッドを介して会話状態を管理するため、会話状態に Blob Storage を使用する必要は不要です。 Microsoft Foundry Agent Service を使用して AI エージェントを開発する - トレーニング |Microsoft Learn</div>
+                </details>
+            </div>
+        </div>
+        <div id="q25" style="background:#f9fff9;border:2px solid #4caf50;border-radius:14px;margin:20px 0;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#4caf5015,#4caf5008);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="color:#4caf50;font-size:1.5em;">&#10004;</span>
+                    <span style="font-size:1.2em;font-weight:700;color:#333;">Q25</span>
+                    <span style="background:#00838f;color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;">エージェント</span>
+                    <span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:0.85em;">正解</span>
+                </div>
+                <span style="font-size:0.85em;color:#666;">複数選択</span>
+            </div>
+            <div style="padding:16px 20px;">
+                <div style="font-size:1.05em;line-height:1.7;color:#333;margin-bottom:12px;font-weight:500;">Microsoft Foundry リソースがある。 Microsoft Foundry エージェント サービスを使用してエージェントを作成する必要があります。 エージェントは、コンテキスト データと共にグラウンド プロンプトを使用し、ソースを文書化します。 エージェント構成で指定する必要がある 3 つの要素はどれですか? 解答には、正しいそれぞれの回答が必要です。</div>
+                
+            <div style="margin:12px 0;">
+                <div style="font-weight:600;color:#2e7d32;margin-bottom:6px;">あなたの回答（正解）:</div>
+                <div style="padding:6px 12px;margin:3px 0;background:#e8f5e9;border-radius:6px;border-left:3px solid #4caf50;">instructions</div>
+            </div>
+                
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer;color:#00838f;font-weight:600;padding:8px 0;user-select:none;">&#128214; 詳細な解説を表示</summary>
+                    <div style="background:#f8f9fa;padding:14px 18px;border-radius:10px;margin-top:8px;line-height:1.7;color:#444;font-size:0.95em;">Microsoft Foundry Agent Service を使用してエージェントを作成する場合は、エージェント名、モデルデプロイ、およびエージェント構成の指示を指定する必要があります。これらの要素は、エージェントの ID、使用する基盤モデル、およびソースの文書化を含む、グラウンド プロンプトとコンテキスト データを適用するときの動作を定義するためです。 ツールは省略可能であり、エージェントが外部機能を呼び出す必要がある場合にのみ必要です。YAML ファイル自体は構成要素ではなく、エージェントの定義に使用できる形式の 1 つにすぎません。 そのため、エージェント サービスを使用してエージェントを正常に作成するには、手順、モデルのデプロイ、名前を指定する必要があります。 Introduction Microsoft Foundry Agent Service の使用方法 Microsoft Foundry Agent Service Visual Studio Code で AI エージェントを開発する</div>
+                </details>
+            </div>
+        </div>
+
+    <!-- Footer -->
+    <div style="text-align:center;padding:30px;color:#999;font-size:0.85em;">
+        AI-102 Azure AI Engineer Associate - 2回目模擬試験教材<br>
+        &#127808; 緑=正解 &#128308; 赤=不正解 &#128992; 橙=部分正解
+    </div>
+</div>
+
+<script>
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const el = document.querySelector(a.getAttribute('href'));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+</script>
+</body>
+</html>

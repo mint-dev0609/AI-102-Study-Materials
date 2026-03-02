@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>補強_13: ビジョン分野 集中補強 — 88%→50%の急落を立て直す</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1117;color:#c9d1d9;font-family:system-ui,'Yu Gothic UI','Meiryo',sans-serif;line-height:1.8;padding:20px 16px 60px}
+.container{max-width:900px;margin:0 auto}
+h1{font-size:1.8rem;color:#fff;text-align:center;margin-bottom:4px}
+.subtitle{text-align:center;color:#f85149;font-size:1rem;margin-bottom:30px}
+h2{font-size:1.3rem;color:#58a6ff;margin:40px 0 16px;padding-bottom:8px;border-bottom:2px solid #21262d}
+h3{font-size:1.1rem;color:#d2a8ff;margin:24px 0 12px}
+
+.alert-box{background:linear-gradient(135deg,#3d1111,#1a0a0a);border:2px solid #f85149;border-radius:12px;padding:20px 24px;margin:20px 0}
+.alert-box h3{color:#f85149;margin-top:0}
+
+.think-box{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:18px;margin:14px 0}
+.think-wrong{border-left:4px solid #f85149}
+.think-right{border-left:4px solid #3fb950}
+.think-label{font-size:.78rem;font-weight:700;margin-bottom:6px}
+.think-label.wrong{color:#f85149}
+.think-label.right{color:#3fb950}
+
+.analogy-box{background:linear-gradient(135deg,#0d1f3c,#0d1117);border:2px solid #58a6ff;border-radius:12px;padding:20px 24px;margin:18px 0}
+.analogy-box h4{color:#58a6ff;margin-bottom:10px;font-size:1rem}
+
+.compare-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
+.compare-table th{background:#21262d;color:#58a6ff;padding:10px 14px;text-align:left;font-weight:600}
+.compare-table td{padding:10px 14px;border-bottom:1px solid #21262d}
+.compare-table tr:nth-child(even) td{background:#161b2288}
+.compare-table .highlight{color:#f0e68c;font-weight:700}
+.compare-table .correct{color:#3fb950;font-weight:700}
+.compare-table .wrong{color:#f85149;font-weight:700}
+
+.keyword-box{display:inline-block;background:#1f6feb22;border:1px solid #1f6feb;border-radius:6px;padding:3px 10px;margin:3px;font-size:.85rem;color:#58a6ff}
+
+.quiz-section{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin:16px 0}
+.quiz-q{font-weight:700;color:#fff;margin-bottom:12px}
+details{margin:10px 0}
+details summary{cursor:pointer;color:#58a6ff;font-weight:600;padding:6px 0;user-select:none}
+details summary:hover{color:#79c0ff}
+details .answer{padding:12px 16px;background:#0d1117;border-radius:8px;margin-top:8px;border:1px solid #21262d}
+
+.section-num{display:inline-block;background:#1f6feb;color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:middle}
+
+.flow-diagram{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px;margin:16px 0;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.5;color:#8b949e;overflow-x:auto;white-space:pre}
+
+.pattern-card{background:#161b22;border-radius:10px;padding:16px 20px;margin:12px 0;border:1px solid #30363d}
+.pattern-card strong{color:#fff}
+
+.tip-box{background:linear-gradient(135deg,#0d2818,#0d1117);border:2px solid #3fb950;border-radius:12px;padding:18px 22px;margin:18px 0}
+.tip-box h4{color:#3fb950;margin-bottom:8px}
+
+a{color:#58a6ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.back-link{display:inline-block;margin-bottom:20px;color:#8b949e;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="補強_00_ダッシュボード.html" class="back-link">&larr; ダッシュボードに戻る</a>
+
+<h1>補強_13: ビジョン分野 集中補強</h1>
+<div class="subtitle">88% → 50% の急落 — 「油断」と「基本の見落とし」を克服する</div>
+
+<!-- ===== Section 0: Pattern Analysis ===== -->
+<h2><span class="section-num">0</span>あなたの思考パターン分析</h2>
+
+<div class="alert-box">
+<h3>4回目のビジョン分野: 8問中4問を間違えた</h3>
+<p>3回目で88%と好成績だったビジョンが、4回目で50%に急落しました。これは偶然ではありません。<strong>3つの根本原因</strong>が見つかりました。</p>
+</div>
+
+<div class="pattern-card" style="border-left:4px solid #f85149">
+<strong>パターン1: 「似た名前のサービスを取り違える」</strong><br>
+Q3で Custom Vision を選んだが、正解は Azure Vision。「Vision」という単語に引っ張られて、より複雑なサービスを選んでしまう傾向がある。
+</div>
+
+<div class="pattern-card" style="border-left:4px solid #e3b341">
+<strong>パターン2: 「コード/APIの読み飛ばし」</strong><br>
+Q26で <code>features=read,description</code> を見て description だけに注目。カンマ区切りの read を読み飛ばした。問題文のコードを正確に読む習慣が不足。
+</div>
+
+<div class="pattern-card" style="border-left:4px solid #d2a8ff">
+<strong>パターン3: 「認識と検出の混同」</strong><br>
+Q27で「ぼやけた顔」に対して認識モデル (recognition) を選んだが、正解は検出モデル (detection)。「認識」と「検出」の違いを正確に理解していない。
+</div>
+
+<!-- ===== Section 1: Q3 Azure Vision vs Custom Vision ===== -->
+<h2><span class="section-num">1</span>Azure Vision vs Custom Vision — 「開発作業を最小限」の鉄則</h2>
+
+<h3>Q3 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「道路標識をスキャンしてテキストを読む」→ 画像認識 → Custom Vision かな<br>
+→ <strong>Custom Vision</strong> を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. 「道路標識のテキストを読み上げる」→ <strong>OCR (テキスト読み取り)</strong> が必要<br>
+2. 「開発作業を最小限に抑える」→ <strong>カスタムモデル不要 = 既製品</strong>を使う<br>
+3. OCR + 既製品 = <strong>Azure Vision</strong> (OCR機能内蔵)
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: レストランで注文する場面</h4>
+<p>
+<strong>Azure Vision</strong> = ファミレスの定番メニュー<br>
+→ 既に用意されている (OCR、画像説明、物体検出…)。注文するだけですぐ使える。<strong>開発作業ゼロ</strong>。<br><br>
+<strong>Custom Vision</strong> = オーダーメイドの料理<br>
+→ シェフに「こういう料理を作って」と依頼し、食材 (トレーニング画像) も自分で用意する。時間も手間もかかる。
+</p>
+<p style="color:#f0e68c;margin-top:10px"><strong>判断基準:</strong> 「開発作業を最小限」と問題文に書いてあったら → <strong>Custom は選ばない</strong></p>
+</div>
+
+<table class="compare-table">
+<thead>
+<tr><th>機能</th><th>Azure Vision (既製品)</th><th>Custom Vision (カスタム)</th></tr>
+</thead>
+<tbody>
+<tr><td>OCR (テキスト読み取り)</td><td class="correct">内蔵 (すぐ使える)</td><td class="wrong">OCR機能なし</td></tr>
+<tr><td>画像の説明生成</td><td class="correct">内蔵</td><td>なし</td></tr>
+<tr><td>物体検出 (汎用)</td><td class="correct">内蔵</td><td>自分で学習させる</td></tr>
+<tr><td>特定の物体検出</td><td>汎用カテゴリのみ</td><td class="correct">自分で定義可能</td></tr>
+<tr><td>開発作業量</td><td class="correct">最小限 (API呼ぶだけ)</td><td class="wrong">画像収集→ラベル→学習→評価</td></tr>
+<tr><td>いつ使う?</td><td class="highlight">一般的な画像分析</td><td class="highlight">自社製品/特殊対象の検出</td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<h4>試験テクニック: 「最小限」キーワードの法則</h4>
+<p>問題文に以下のキーワードがあったら、<strong>カスタムではなく既製品のサービス</strong>を選ぶ:</p>
+<div style="margin-top:8px">
+<span class="keyword-box">開発作業を最小限</span>
+<span class="keyword-box">管理作業を最小限</span>
+<span class="keyword-box">追加のトレーニングなし</span>
+<span class="keyword-box">すぐに使える</span>
+</div>
+</div>
+
+<!-- ===== Section 2: Image Analysis API features ===== -->
+<h2><span class="section-num">2</span>Image Analysis API — features パラメータを正確に読む</h2>
+
+<h3>Q26 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+<code>features=read,description</code> → 「description があるから画像の説明が返る」<br>
+→ <strong>「画像コンテンツのみの説明」</strong>を選択<br>
+→ read を見落とした
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. <code>features=<strong>read</strong>,<strong>description</strong></code> → カンマ区切り = <strong>2つの機能</strong>を指定している<br>
+2. read = 画像内のテキストを読み取る (OCR)<br>
+3. description = 画像コンテンツの説明を生成<br>
+4. 両方指定 → <strong>両方の結果が返る</strong>
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: コンビニの注文</h4>
+<p>
+<code>features=read,description</code> は「<strong>おにぎりとお茶をください</strong>」と言っているのと同じ。<br>
+→ おにぎり<strong>だけ</strong>もらえる? いいえ、<strong>両方もらえる</strong>。<br><br>
+カンマ区切り = 複数注文。指定した機能は<strong>すべて</strong>結果に含まれる。
+</p>
+</div>
+
+<h3>Image Analysis API の features 一覧</h3>
+<table class="compare-table">
+<thead>
+<tr><th>features パラメータ</th><th>返される結果</th><th>用途</th></tr>
+</thead>
+<tbody>
+<tr><td><code>read</code></td><td>画像内のテキスト (OCR)</td><td>看板、書類、標識のテキスト抽出</td></tr>
+<tr><td><code>description</code></td><td>画像コンテンツの説明文</td><td>「犬が公園で走っている」等</td></tr>
+<tr><td><code>tags</code></td><td>画像に関連するタグリスト</td><td>「犬」「公園」「緑」等</td></tr>
+<tr><td><code>objects</code></td><td>物体の位置 (座標) とラベル</td><td>画像内のどこに何があるか</td></tr>
+<tr><td><code>smartCrops</code></td><td>最適なトリミング領域</td><td>サムネイル生成</td></tr>
+<tr><td><code>people</code></td><td>人物の位置</td><td>写真内の人の検出</td></tr>
+<tr><td><code>denseCaptions</code></td><td>画像の各領域の詳細説明</td><td>アクセシビリティ</td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<h4>鉄則: コード/URL内のパラメータは一文字も読み飛ばさない</h4>
+<p>API呼び出しの問題が出たら:</p>
+<ol style="margin-top:8px;padding-left:20px">
+<li><code>features=</code> の後ろを<strong>カンマで分割</strong>して数える</li>
+<li>各featureが何を返すかを思い出す</li>
+<li>指定された<strong>すべての</strong>featureの結果が返る</li>
+</ol>
+</div>
+
+<!-- ===== Section 3: Recognition vs Detection ===== -->
+<h2><span class="section-num">3</span>認識モデル vs 検出モデル — 「顔」の2つの作業</h2>
+
+<h3>Q27 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「ぼやけた顔を含む画像用に最適化」→ 顔がぼやけてるから精度が良いモデルが必要<br>
+→ recognition_02 (認識モデル) を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. まず「何をするか」を考える → ぼやけた顔を<strong>見つける</strong> = <strong>検出 (detection)</strong><br>
+2. 検出モデルの中で、ぼやけた顔に強いのは? → <strong>detection_03</strong><br>
+3. recognition は「この顔は誰か」を特定するモデル → 今回の問題とは違う
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 警備員の2つの仕事</h4>
+<p>
+<strong>検出 (Detection)</strong> = 監視カメラで「<strong>人がいる!</strong>」と気づく作業<br>
+→ 顔の位置、大きさ、向き、ぼやけ具合を判定<br>
+→ 「ぼやけた顔でも見つけられる」= <strong>detection_03</strong><br><br>
+<strong>認識 (Recognition)</strong> = 見つけた人が「<strong>田中さんだ!</strong>」と特定する作業<br>
+→ 顔の特徴を比較して、誰かを判別<br>
+→ 「この顔は誰?」という質問に答える
+</p>
+<p style="color:#f0e68c;margin-top:12px">
+<strong>順序:</strong> まず<strong>検出</strong>してから<strong>認識</strong>する。検出できなければ認識もできない!
+</p>
+</div>
+
+<h3>Face API モデル完全比較</h3>
+<table class="compare-table">
+<thead>
+<tr><th></th><th>検出モデル (Detection)</th><th>認識モデル (Recognition)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>役割</strong></td><td class="highlight">顔を「見つける」</td><td class="highlight">顔が「誰か」特定する</td></tr>
+<tr><td><strong>入力</strong></td><td>画像</td><td>検出済みの顔データ</td></tr>
+<tr><td><strong>出力</strong></td><td>顔の位置 (座標)、属性</td><td>Face ID (個人識別)</td></tr>
+<tr><td><strong>最新バージョン</strong></td><td class="correct">detection_03</td><td>recognition_04</td></tr>
+<tr><td><strong>detection_03の強み</strong></td><td class="correct" style="color:#3fb950">小さい顔、横顔、ぼやけた顔に強い</td><td>—</td></tr>
+<tr><td><strong>キーワード</strong></td><td>「ぼやけた」「小さい顔」「横顔」「精度向上」</td><td>「誰か特定」「本人確認」「類似度」</td></tr>
+</tbody>
+</table>
+
+<div class="flow-diagram">
+画像 → [検出モデル (detection_03)] → 顔の位置を特定
+                                          ↓
+                                    [認識モデル (recognition_04)] → 「この人は田中さん」
+
+   ★ 問題文が「ぼやけた顔」→ 検出の問題 → detection を選ぶ
+   ★ 問題文が「本人確認」→ 認識の問題 → recognition を選ぶ
+</div>
+
+<!-- ===== Section 4: Custom Vision Evaluation ===== -->
+<h2><span class="section-num">4</span>Custom Vision モデルの評価 — メトリクスで判断する</h2>
+
+<h3>Q29 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「モデルが必要な精度を満たしているか確認」→ 新しいテスト画像を用意して検証すべき<br>
+→ <strong>「テスト用の新しいイメージをソースします」</strong>を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. 問題文: 「データセットには、トレーニングと<strong>検証用</strong>のラベル付き画像が含まれています」<br>
+2. → 既に検証データがある → 新しい画像は不要<br>
+3. 「パフォーマンスを評価する」→ 数値で判断 = <strong>精度 (Precision) と再現率 (Recall) のメトリクス</strong>
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: テスト勉強の確認方法</h4>
+<p>
+<strong>メトリクス評価</strong> = 模擬テストの<strong>採点結果</strong>を見る<br>
+→ 「正答率85%、見落とし率10%」→ 数値で合否判断ができる<br><br>
+<strong>新しいテスト画像</strong> = <strong>別の問題集</strong>を買ってくる<br>
+→ 既に模擬テスト (検証データ) があるのに、わざわざ買い足す必要はない
+</p>
+</div>
+
+<h3>精度 (Precision) と再現率 (Recall) の理解</h3>
+<table class="compare-table">
+<thead>
+<tr><th>メトリクス</th><th>意味</th><th>たとえ</th></tr>
+</thead>
+<tbody>
+<tr><td class="highlight">精度 (Precision)</td><td>「犬」と判定したもののうち、本当に犬だった割合<br>TP / (TP + FP)</td><td>「犬と言ったけど猫だった」ミスが少ないか</td></tr>
+<tr><td class="highlight">再現率 (Recall)</td><td>本当に犬のもののうち、「犬」と見つけられた割合<br>TP / (TP + FN)</td><td>「犬なのに見逃した」ミスが少ないか</td></tr>
+<tr><td>F1スコア</td><td>精度と再現率の調和平均</td><td>総合的なバランス指標</td></tr>
+</tbody>
+</table>
+
+<div class="flow-diagram">
+  モデルが「犬!」と判定 → 本当に犬? → YES = 真陽性 (TP)
+                                        → NO  = 偽陽性 (FP) ← 精度に影響
+
+  実際に犬がいる → モデルが見つけた? → YES = 真陽性 (TP)
+                                       → NO  = 偽陰性 (FN) ← 再現率に影響
+
+  精度   = TP / (TP + FP) = 「言い当てた正確さ」
+  再現率 = TP / (TP + FN) = 「見逃さなかった割合」
+</div>
+
+<div class="tip-box">
+<h4>試験テクニック: 「データセットに検証用画像が含まれています」を見逃さない</h4>
+<p>問題文に「検証用データが<strong>既にある</strong>」と書いてあったら:</p>
+<ul style="margin-top:8px;padding-left:20px">
+<li>「新しいテスト画像をソースする」→ <strong>不要</strong> (既にあるから)</li>
+<li>「精度と再現率のメトリクスを評価する」→ <strong>正解</strong> (数値で判断)</li>
+</ul>
+</div>
+
+<!-- ===== Section 5: Summary Decision Tree ===== -->
+<h2><span class="section-num">5</span>ビジョン分野 判断フロー図</h2>
+
+<p>ビジョンの問題が出たら、この流れで判断する:</p>
+
+<div class="flow-diagram">
+問題文を読む
+    │
+    ├─ 「テキストを読み取る」「OCR」→ <span style="color:#3fb950">Azure Vision (read)</span>
+    │    └─ 「開発最小限」→ Custom Vision は選ばない
+    │
+    ├─ 「画像の説明」「キャプション」→ <span style="color:#3fb950">Azure Vision (description)</span>
+    │
+    ├─ 「特定の物体を検出」「自社製品を識別」→ <span style="color:#3fb950">Custom Vision (物体検出)</span>
+    │    └─ 自分でトレーニング画像を用意して学習させる
+    │
+    ├─ 「画像を分類」「カテゴリ分け」→ <span style="color:#3fb950">Custom Vision (画像分類)</span>
+    │
+    ├─ 「顔を見つける」「ぼやけた顔」→ <span style="color:#3fb950">Face API detection_03</span>
+    │
+    ├─ 「顔が誰か特定」「本人確認」→ <span style="color:#3fb950">Face API recognition_04</span>
+    │
+    ├─ 「モデルの評価」─┬─ 検証データあり → <span style="color:#3fb950">精度/再現率メトリクス</span>
+    │                    └─ 検証データなし → 新しいテスト画像
+    │
+    └─ 「features=A,B」→ <span style="color:#3fb950">A と B の両方の結果が返る</span>
+</div>
+
+<!-- ===== Section 6: Practice Quiz ===== -->
+<h2><span class="section-num">6</span>確認クイズ — 角度を変えた問題で理解を確認</h2>
+
+<div class="quiz-section">
+<div class="quiz-q">Q1. 工場のラインで製品の欠陥を画像から自動検出するアプリを構築しています。欠陥の種類は自社固有で、一般的な画像認識では識別できません。どのサービスを使用しますか?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: Azure AI Custom Vision (物体検出)</strong><br><br>
+「自社固有」「一般的な認識では識別できない」→ カスタムモデルが必要。<br>
+Azure Vision は汎用的な画像分析のみで、特殊な欠陥は検出できない。<br>
+Custom Vision で欠陥画像をトレーニングし、物体検出モデルを構築する。<br><br>
+<strong>Q3との違い:</strong> Q3は「開発作業を最小限」→ Azure Vision。この問題は「自社固有」→ Custom Vision。<br>
+<span style="color:#f0e68c">キーワードが判断を分ける!</span>
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q2. 以下のAPI呼び出しからどのような結果が返りますか?<br><code>features=tags,objects,smartCrops</code></div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: タグリスト + 物体の位置座標 + 最適トリミング領域 の3つ</strong><br><br>
+カンマ区切り = <strong>全部返る</strong>。3つのfeatureを指定したら3種類の結果が返る。<br>
+<code>tags</code> = 「犬」「公園」などのタグ<br>
+<code>objects</code> = 物体の境界ボックス (座標)<br>
+<code>smartCrops</code> = サムネイル用のトリミング推奨領域
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q3. Azure Face APIで社員の本人確認システムを構築しています。入館時にカメラで顔を撮影し、登録済みの社員データベースと照合します。使用すべきモデルの種類は?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: 認識モデル (recognition_04) を使用</strong><br><br>
+「本人確認」「照合」→ 「この顔は誰か?」= <strong>認識 (recognition)</strong> の問題。<br><br>
+ただし、認識の前に検出 (detection) も必要。処理の流れ:<br>
+1. detection_03 で顔を検出 (位置を特定)<br>
+2. recognition_04 で登録データベースと照合 (誰か特定)<br><br>
+<strong>Q27との違い:</strong> Q27は「ぼやけた顔の最適化」→ 検出の精度 → detection_03。この問題は「本人確認」→ 認識 → recognition_04。
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q4. Custom Visionで動物分類モデルをトレーニングしました。検証データセットでの精度が92%、再現率が78%でした。この結果から分かることは?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: モデルは「動物と判定した時の正確さは高い」が「見逃しが多い」</strong><br><br>
+精度92% = 「犬」と言った時、92%の確率で本当に犬 → <strong>判定の信頼性は高い</strong><br>
+再現率78% = 実際の犬のうち、78%しか見つけられていない → <strong>22%を見逃している</strong><br><br>
+改善策: より多くのトレーニング画像を追加して、見逃しを減らす。<br>
+特に認識されにくい角度やポーズの画像を追加すると再現率が上がる。
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q5. 道路の交通標識を認識するモバイルアプリを開発しています。標識のテキスト (速度制限、一時停止など) を読み取り、ドライバーに音声で通知します。カスタムトレーニングなしで実現したいです。何を使いますか?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: Foundry Tools の Azure Vision (OCR / read 機能)</strong><br><br>
+「テキストを読み取り」→ OCR<br>
+「カスタムトレーニングなし」→ 既製品 = Azure Vision<br><br>
+Custom Vision は OCR 機能を持っていない!<br>
+Document Intelligence はドキュメント用であり、道路標識 (画像) には不向き。<br><br>
+<span style="color:#f0e68c">これはQ3とまったく同じパターン。「OCR + 最小限」= Azure Vision!</span>
+</div>
+</details>
+</div>
+
+<!-- ===== Section 7: Key Rules Summary ===== -->
+<h2><span class="section-num">7</span>4つの鉄則まとめ</h2>
+
+<div class="tip-box" style="margin-bottom:14px">
+<h4>鉄則 1: 「最小限」→ 既製品 (Custom は選ばない)</h4>
+<p>「開発作業を最小限」「追加トレーニングなし」→ Azure Vision / 事前構築済みモデル</p>
+</div>
+
+<div class="tip-box" style="border-color:#58a6ff;margin-bottom:14px">
+<h4 style="color:#58a6ff">鉄則 2: カンマ区切り → 全部返る</h4>
+<p><code>features=A,B,C</code> → A、B、C の3つすべての結果が返る。一部だけではない。</p>
+</div>
+
+<div class="tip-box" style="border-color:#d2a8ff;margin-bottom:14px">
+<h4 style="color:#d2a8ff">鉄則 3: 検出 = 場所を見つける / 認識 = 誰か特定する</h4>
+<p>「ぼやけた」「小さい顔」→ 検出 (detection_03)。「本人確認」「照合」→ 認識 (recognition_04)。</p>
+</div>
+
+<div class="tip-box" style="border-color:#f0e68c">
+<h4 style="color:#f0e68c">鉄則 4: 検証データあり → メトリクス評価 / なし → 新テスト画像</h4>
+<p>問題文に「検証用のラベル付き画像が含まれています」→ 精度と再現率で評価。新しい画像は不要。</p>
+</div>
+
+<div style="text-align:center;margin-top:40px;padding:20px;background:#161b22;border-radius:12px;border:1px solid #30363d">
+<p style="color:#3fb950;font-size:1.1rem;font-weight:700">ビジョン50%→目標80%: 4つの鉄則で8問中6問以上正解を目指す!</p>
+<p style="color:#8b949e;font-size:.85rem;margin-top:6px">Updated 2026-03-01 | 補強_13 v1.0</p>
+</div>
+
+</div>
+</body>
+</html>

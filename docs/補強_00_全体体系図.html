@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-102 全体体系図 - Azure AI アーキテクチャマップ</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#f1f5f9;
+    font-family:system-ui,sans-serif;
+    color:#1e293b;
+    padding:20px;
+    line-height:1.5;
+  }
+
+  h1{text-align:center;font-size:1.6rem;color:#0f172a;margin-bottom:4px}
+  .subtitle{text-align:center;font-size:.85rem;color:#64748b;margin-bottom:24px}
+
+  /* ===== 凡例 ===== */
+  .legend{
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+    margin-bottom:28px;font-size:.75rem;
+  }
+  .legend-item{display:flex;align-items:center;gap:5px}
+  .legend-color{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+
+  /* ===== 共通ボックス ===== */
+  .box{
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 1px 4px rgba(0,0,0,.08);
+    position:relative;
+    z-index:2;
+  }
+  .box-header{
+    padding:10px 14px;
+    border-radius:10px 10px 0 0;
+    color:#fff;
+    font-weight:700;
+    font-size:.85rem;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .box-header .pct{
+    background:rgba(255,255,255,.25);
+    padding:1px 8px;border-radius:6px;font-size:.72rem;font-weight:600;
+  }
+  .box-body{padding:10px 14px;font-size:.78rem}
+  .box-body ul{padding-left:16px;margin:0}
+  .box-body li{margin:2px 0}
+  .box-body .highlight{background:#fef9c3;padding:1px 4px;border-radius:3px;font-weight:600}
+  .box-body .warn{color:#dc2626;font-weight:600}
+  .tag{display:inline-block;font-size:.65rem;padding:1px 6px;border-radius:4px;color:#fff;font-weight:600;margin-right:3px}
+
+  /* ===== Foundry バナー ===== */
+  .foundry-banner{
+    background:linear-gradient(135deg,#0f172a,#1e3a5f);
+    color:#fff;text-align:center;
+    padding:16px 20px;border-radius:12px;
+    margin-bottom:12px;position:relative;z-index:2;
+    max-width:1100px;margin-left:auto;margin-right:auto;margin-bottom:12px;
+  }
+  .foundry-banner h2{font-size:1.1rem;letter-spacing:.03em}
+  .foundry-banner p{font-size:.78rem;color:#94a3b8;margin-top:2px}
+
+  /* ===== 基盤層（横帯） ===== */
+  .infra-layer{
+    background:linear-gradient(90deg,#475569,#334155);
+    border-radius:12px;padding:14px 18px;
+    margin-bottom:14px;position:relative;z-index:2;
+    max-width:1100px;margin-left:auto;margin-right:auto;margin-bottom:14px;
+  }
+  .infra-layer h3{color:#fff;font-size:.88rem;margin-bottom:10px}
+  .infra-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .infra-card{
+    background:rgba(255,255,255,.1);border-radius:8px;padding:10px 12px;color:#e2e8f0;font-size:.73rem;
+  }
+  .infra-card strong{display:block;color:#fff;font-size:.8rem;margin-bottom:4px}
+  .infra-card .hl{color:#fbbf24;font-weight:600}
+
+  /* ===== サービス群（3列グリッド） ===== */
+  .services-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    grid-template-rows:auto auto auto;
+    gap:14px;
+    margin-bottom:14px;
+    max-width:1100px;margin-left:auto;margin-right:auto;
+  }
+  .svc-models{grid-column:1;grid-row:1}
+  .svc-agent{grid-column:2;grid-row:1}
+  .svc-search{grid-column:3;grid-row:1/3}
+  .svc-vision{grid-column:1;grid-row:2}
+  .svc-speech{grid-column:2;grid-row:2}
+  .svc-lang{grid-column:1;grid-row:3}
+  .svc-translator{grid-column:2;grid-row:3}
+
+  .bg-violet{background:#7c3aed}
+  .bg-blue{background:#2563eb}
+  .bg-teal{background:#0d9488}
+  .bg-cyan{background:#0891b2}
+  .bg-pink{background:#db2777}
+  .bg-indigo{background:#4f46e5}
+  .bg-amber{background:#d97706}
+  .bg-orange{background:#ea580c}
+  .bg-rose{background:#e11d48}
+  .bg-slate{background:#64748b}
+
+  .bdr-violet{border:2px solid #7c3aed}
+  .bdr-blue{border:2px solid #2563eb}
+  .bdr-teal{border:2px solid #0d9488}
+  .bdr-cyan{border:2px solid #0891b2}
+  .bdr-pink{border:2px solid #db2777}
+  .bdr-indigo{border:2px solid #4f46e5}
+  .bdr-amber{border:2px solid #d97706}
+  .bdr-orange{border:2px solid #ea580c}
+  .bdr-rose{border:2px solid #e11d48}
+  .bdr-slate{border:2px solid #64748b}
+
+  /* ===== 下段サービス ===== */
+  .bottom-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:14px;
+    margin-bottom:20px;
+    max-width:1100px;margin-left:auto;margin-right:auto;
+  }
+
+  /* ===== ★ 関連図（メイン） ===== */
+  .relation-section{
+    background:#fff;border-radius:12px;
+    box-shadow:0 1px 6px rgba(0,0,0,.08);
+    padding:20px 24px;margin:24px auto;max-width:1100px;
+  }
+  .relation-section h2{font-size:1.1rem;color:#0f172a;margin-bottom:6px;text-align:center}
+  .relation-section > p{text-align:center;font-size:.78rem;color:#64748b;margin-bottom:16px}
+
+  .rel-map{position:relative;width:100%;aspect-ratio:2/1;min-height:480px}
+  .rel-node{
+    position:absolute;
+    padding:10px 14px;border-radius:10px;
+    text-align:center;font-size:.78rem;font-weight:700;color:#fff;
+    min-width:130px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+    z-index:3;
+  }
+  .rel-node .desc{font-weight:400;font-size:.68rem;margin-top:3px;opacity:.9}
+  .rel-edge-label{
+    position:absolute;z-index:4;
+    font-size:.63rem;font-weight:600;
+    padding:2px 7px;border-radius:4px;
+    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);
+    white-space:nowrap;
+  }
+
+  svg.rel-svg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+  /* ===== 関連パターン解説カード ===== */
+  .notes-section{
+    max-width:1100px;margin:20px auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  .note-card{
+    background:#fff;border-radius:10px;padding:16px 18px;
+    box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:.8rem;
+  }
+  .note-card h3{font-size:.9rem;margin-bottom:8px}
+  .note-card ul{padding-left:18px}
+  .note-card li{margin:3px 0}
+
+  /* ===== フッターリンク ===== */
+  .footer-links{
+    max-width:1100px;margin:24px auto;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;
+  }
+  .flink{
+    display:block;text-decoration:none;
+    background:#0f172a;color:#e2e8f0;
+    padding:14px 16px;border-radius:10px;
+    font-size:.82rem;font-weight:600;
+    transition:transform .15s;
+  }
+  .flink:hover{transform:translateY(-2px)}
+  .flink .fn{font-size:.72rem;color:#94a3b8;margin-top:2px}
+
+  /* ===== 矢印凡例 ===== */
+  .arrow-legend{
+    display:flex;flex-wrap:wrap;gap:16px;justify-content:center;
+    font-size:.72rem;margin:12px 0 4px;
+  }
+  .arrow-legend-item{display:flex;align-items:center;gap:6px}
+  .arrow-legend-line{width:36px;height:0;border-top:2.5px solid}
+  .arrow-legend-dash{width:36px;height:0;border-top:2.5px dashed}
+
+  @media(max-width:800px){
+    .infra-grid{grid-template-columns:1fr 1fr}
+    .services-grid{grid-template-columns:1fr;grid-template-rows:auto}
+    .svc-models,.svc-agent,.svc-search,.svc-vision,.svc-speech,.svc-lang,.svc-translator{grid-column:1;grid-row:auto}
+    .bottom-grid{grid-template-columns:1fr}
+    .notes-section{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<h1>AI-102 Azure AI 全体体系図</h1>
+<p class="subtitle">各サービスの位置づけ・包含関係・データの流れを視覚的に把握する</p>
+
+<!-- 凡例 -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-color" style="background:#0f172a"></div>Foundry 基盤</div>
+  <div class="legend-item"><div class="legend-color" style="background:#475569"></div>管理層(全共通)</div>
+  <div class="legend-item"><div class="legend-color" style="background:#7c3aed"></div>生成AI</div>
+  <div class="legend-item"><div class="legend-color" style="background:#2563eb"></div>Agent</div>
+  <div class="legend-item"><div class="legend-color" style="background:#0891b2"></div>Vision</div>
+  <div class="legend-item"><div class="legend-color" style="background:#db2777"></div>Speech</div>
+  <div class="legend-item"><div class="legend-color" style="background:#d97706"></div>Translator</div>
+  <div class="legend-item"><div class="legend-color" style="background:#4f46e5"></div>Language</div>
+  <div class="legend-item"><div class="legend-color" style="background:#0d9488"></div>AI Search</div>
+  <div class="legend-item"><div class="legend-color" style="background:#ea580c"></div>Doc Intelligence</div>
+  <div class="legend-item"><div class="legend-color" style="background:#e11d48"></div>Content Understanding</div>
+  <div class="legend-item"><div class="legend-color" style="background:#64748b"></div>Video Indexer</div>
+</div>
+
+<!-- ================================================ -->
+<!-- PART 1: サービス一覧（包含関係）                     -->
+<!-- ================================================ -->
+
+<div class="foundry-banner">
+  <h2>Microsoft Foundry（Azure AI 統合プラットフォーム）</h2>
+  <p>以下の全サービスを統合管理する基盤。旧 Azure AI Studio</p>
+</div>
+
+<div class="infra-layer">
+  <h3>基盤・管理層 <span style="font-size:.72rem;font-weight:400;color:#94a3b8">— 全サービスに横断的に適用 (20-25%)</span></h3>
+  <div class="infra-grid">
+    <div class="infra-card">
+      <strong>リソース管理</strong>
+      マルチサービス（1キーで複数）<br>
+      単一サービス（個別管理）<br>
+      デプロイ: Standard / PTU / コンテナ<br>
+      <span class="hl">コンテナ → billing endpoint 必須</span>
+    </div>
+    <div class="infra-card">
+      <strong>認証</strong>
+      <span class="hl">★ マネージドID（推奨）</span><br>
+      &nbsp; システム割り当て vs ユーザー割り当て<br>
+      Microsoft Entra ID（証明書）<br>
+      APIキー（2キーでローテーション）
+    </div>
+    <div class="infra-card">
+      <strong>ネットワーク</strong>
+      <span class="hl">Azure VM → VNet 許可</span><br>
+      <span class="hl">インターネット → IP範囲 許可</span><br>
+      完全プライベート → Private Endpoint<br>
+      ※ 認証とネットワークは別問題！
+    </div>
+    <div class="infra-card">
+      <strong>Responsible AI</strong>
+      Content Safety（4カテゴリ）<br>
+      プロンプトシールド（Injection防止）<br>
+      コンテンツフィルタ（入力＋出力）<br>
+      <span class="hl">6原則: 公平性/信頼性/プライバシー/包括性/透明性/説明責任</span>
+    </div>
+  </div>
+</div>
+
+<!-- メインサービスグリッド -->
+<div class="services-grid">
+  <div class="box svc-models bdr-violet">
+    <div class="box-header bg-violet">Foundry Models — 生成AI<span class="pct">15-20%</span></div>
+    <div class="box-body">
+      <strong>モデル</strong>
+      <ul>
+        <li>GPT-4o（マルチモーダル）</li>
+        <li>GPT-3.5-Turbo（コスト重視）</li>
+        <li>DALL-E 3（画像生成）<br><span class="highlight">API: prompt 必須</span></li>
+      </ul>
+      <strong style="margin-top:6px;display:block">RAGパターン ★</strong>
+      <ul>
+        <li>チャンキング→埋め込み→ベクトル→検索→生成</li>
+        <li><span class="highlight">strictness 高値</span>=関連性優先</li>
+      </ul>
+      <strong style="margin-top:6px;display:block">パラメータ</strong>
+      <ul>
+        <li>temperature: 低=一貫/高=創造</li>
+        <li>top_p: 同時調整しない</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box svc-agent bdr-blue">
+    <div class="box-header bg-blue">Agent Service<span class="pct">5-10%</span></div>
+    <div class="box-body">
+      <strong>作成方法</strong>
+      <ul>
+        <li><span class="highlight">ポータル = 管理最小 ★</span></li>
+        <li>SDK = プログラム制御</li>
+      </ul>
+      <strong style="margin-top:6px;display:block">モデル: <span class="highlight">デプロイ名で指定</span></strong>
+      <strong style="margin-top:6px;display:block">4つのツール</strong>
+      <ul>
+        <li><span class="tag" style="background:#0891b2">分析</span>Code Interpreter</li>
+        <li><span class="tag" style="background:#4f46e5">検索</span>File Search</li>
+        <li><span class="tag" style="background:#ea580c">実行</span><span class="highlight">Function Calling ★</span></li>
+        <li><span class="tag" style="background:#7c3aed">Web</span>Bing Grounding</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box svc-search bdr-teal">
+    <div class="box-header bg-teal">AI Search — ナレッジマイニング<span class="pct">15-20%</span></div>
+    <div class="box-body">
+      <strong>パイプライン</strong>
+      <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:6px 0;font-size:.72rem">
+        <span style="background:#e0f2fe;padding:3px 8px;border-radius:4px">データソース</span>→
+        <span style="background:#ccfbf1;padding:3px 8px;border-radius:4px">インデクサー</span>→
+        <span style="background:#f3e8ff;padding:3px 8px;border-radius:4px">スキルセット</span>→
+        <span style="background:#fef9c3;padding:3px 8px;border-radius:4px">インデックス</span>→
+        <span style="background:#fee2e2;padding:3px 8px;border-radius:4px">クエリ</span>
+      </div>
+      <strong>インデクサー内部ステージ</strong>
+      <div style="font-size:.7rem;margin:4px 0;color:#0d9488">
+        ①解析 → ②フィールドマッピング → ③スキルセット → ④出力マッピング
+      </div>
+      <strong style="margin-top:6px;display:block">組み込みスキル</strong>
+      <ul>
+        <li>OCR / NER / KeyPhrase / Sentiment</li>
+        <li><span class="highlight">EntityLinkingSkill</span>（Wikipedia）</li>
+      </ul>
+      <strong style="margin-top:6px;display:block">検索タイプ</strong>
+      <ul>
+        <li>simple(基本) vs <span class="highlight">full(ワイルドカード★)</span></li>
+        <li>ハイブリッド（keyword+vector）最推奨</li>
+        <li>セマンティック: AI意味理解</li>
+      </ul>
+      <strong style="margin-top:6px;display:block">フィールド属性</strong>
+      <div style="font-size:.7rem;margin:4px 0">
+        <span style="color:#2563eb">searchable</span> /
+        <span style="color:#059669">filterable</span> /
+        <span style="color:#d97706">sortable</span> /
+        <span style="color:#7c3aed">facetable</span> /
+        <span style="color:#64748b">retrievable</span>
+      </div>
+      <strong style="margin-top:6px;display:block">Knowledge Store</strong>
+      <ul><li>Table(Power BI) / Object(JSON) / File(画像)</li></ul>
+    </div>
+  </div>
+
+  <div class="box svc-vision bdr-cyan">
+    <div class="box-header bg-cyan">Azure Vision<span class="pct">10-15%</span></div>
+    <div class="box-body">
+      <ul>
+        <li>画像分析: tags/objects/caption/read/smartCrops</li>
+        <li>Custom Vision: <span class="highlight">Multiclass</span>(1画像1ラベル) vs Multilabel</li>
+        <li>物体検出: バウンディングボックス, mAP</li>
+        <li>Spatial Analysis: IoT Edge</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box svc-speech bdr-pink">
+    <div class="box-header bg-pink">Azure Speech<span class="pct">NLPの一部</span></div>
+    <div class="box-body">
+      <ul>
+        <li>STT / TTS / SSML</li>
+        <li>パターンマッチング: <span class="highlight">厳密一致のみ</span></li>
+        <li>エンティティ: <span class="highlight">リスト</span>(定義値) / 正規表現(パターン) / 学習済み / 事前構築</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box svc-lang bdr-indigo">
+    <div class="box-header bg-indigo">Azure Language<span class="pct">15-20%</span></div>
+    <div class="box-body">
+      <ul>
+        <li>感情分析 / NER / PII / キーフレーズ</li>
+        <li>CLU（LUIS後継）: インテント+エンティティ</li>
+        <li>Q&A: <span class="highlight">静的情報向け</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box svc-translator bdr-amber">
+    <div class="box-header bg-amber">Azure Translator<span class="pct">NLPの一部</span></div>
+    <div class="box-body">
+      <ul>
+        <li>翻訳 / 言語検出 / 辞書 / <span class="highlight">表記変換</span></li>
+        <li class="warn">× 意図認識は不可 → CLU</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-grid">
+  <div class="box bdr-orange">
+    <div class="box-header bg-orange">Document Intelligence<span class="pct">Search連携</span></div>
+    <div class="box-body">
+      <ul>
+        <li>事前構築: Invoice/Receipt/ID/名刺</li>
+        <li>カスタム: Template(固定) vs <span class="highlight">Neural(可変)</span></li>
+        <li><span class="highlight">合成モデル</span>: 複数統合・自動ルーティング</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box bdr-rose">
+    <div class="box-header bg-rose">Content Understanding<span class="pct">新サービス</span></div>
+    <div class="box-body">
+      <div style="text-align:center;margin:6px 0;font-size:.72rem">
+        <span style="background:#fce7f3;padding:3px 8px;border-radius:4px">Speech</span> +
+        <span style="background:#e0e7ff;padding:3px 8px;border-radius:4px">Language</span> +
+        <span style="background:#ede9fe;padding:3px 8px;border-radius:4px">OpenAI</span>
+        = <strong style="color:#e11d48">統合</strong>
+      </div>
+      <ul><li class="warn">× Speech単体では統合処理できない</li></ul>
+    </div>
+  </div>
+
+  <div class="box bdr-slate">
+    <div class="box-header bg-slate">Video Indexer<span class="pct">Vision連携</span></div>
+    <div class="box-body">
+      <ul>
+        <li>動画インサイト抽出</li>
+        <li><span class="warn">&amp; @ # は自動破棄→削除必要</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ★★★ PART 2: サービス間の関連マップ（SVG矢印） ★★★            -->
+<!-- ============================================================ -->
+<div class="relation-section">
+  <h2>サービス間の関連マップ</h2>
+  <p>各サービスは独立して存在するが、矢印の方向にデータや機能が流れて連携する</p>
+
+  <!-- 矢印の凡例 -->
+  <div class="arrow-legend">
+    <div class="arrow-legend-item"><div class="arrow-legend-line" style="border-color:#7c3aed"></div>データの流れ（実線）</div>
+    <div class="arrow-legend-item"><div class="arrow-legend-dash" style="border-color:#0891b2"></div>スキル提供（破線）</div>
+    <div class="arrow-legend-item"><div class="arrow-legend-line" style="border-color:#2563eb"></div>ツールとして利用（実線）</div>
+    <div class="arrow-legend-item"><div class="arrow-legend-line" style="border-color:#e11d48"></div>機能統合（実線）</div>
+  </div>
+
+  <div class="rel-map">
+    <svg class="rel-svg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <marker id="ah1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#7c3aed"/></marker>
+        <marker id="ah2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0d9488"/></marker>
+        <marker id="ah3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2563eb"/></marker>
+        <marker id="ah5" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0891b2"/></marker>
+        <marker id="ah6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#ea580c"/></marker>
+        <marker id="ah7" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#db2777"/></marker>
+        <marker id="ah8" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#4f46e5"/></marker>
+        <marker id="ah9" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#e11d48"/></marker>
+        <marker id="ahS" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#64748b"/></marker>
+      </defs>
+
+      <!-- ========= 矢印 ========= -->
+
+      <!-- OpenAI → AI Search: 埋め込み提供 -->
+      <path d="M230,75 Q500,30 700,75" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ah1)"/>
+      <!-- AI Search → OpenAI: 検索結果を返す(RAG) -->
+      <path d="M700,95 Q500,140 230,95" stroke="#0d9488" stroke-width="2.5" marker-end="url(#ah2)"/>
+
+      <!-- Agent → OpenAI: モデル使用 -->
+      <line x1="440" y1="190" x2="230" y2="110" stroke="#2563eb" stroke-width="2" marker-end="url(#ah3)"/>
+      <!-- Agent → AI Search: データ検索 -->
+      <line x1="520" y1="190" x2="700" y2="110" stroke="#2563eb" stroke-width="2" marker-end="url(#ah3)"/>
+
+      <!-- Vision → AI Search: OCR/ImageAnalysis スキル -->
+      <path d="M200,280 Q450,220 680,160" stroke="#0891b2" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#ah5)"/>
+
+      <!-- Language → AI Search: NER/Sentiment スキル -->
+      <path d="M250,390 Q480,300 680,200" stroke="#4f46e5" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#ah8)"/>
+
+      <!-- Document Intelligence → AI Search: データソース -->
+      <path d="M200,470 Q450,380 680,250" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#ah6)"/>
+
+      <!-- Speech → Content Understanding: 音声機能 -->
+      <line x1="440" y1="330" x2="540" y2="430" stroke="#e11d48" stroke-width="2" marker-end="url(#ah9)"/>
+      <!-- Language → Content Understanding: テキスト分析 -->
+      <line x1="300" y1="420" x2="530" y2="450" stroke="#e11d48" stroke-width="2" marker-end="url(#ah9)"/>
+      <!-- OpenAI → Content Understanding: 要約機能 -->
+      <path d="M170,110 Q100,300 530,460" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah9)"/>
+
+      <!-- Speech → Video Indexer: 文字起こし -->
+      <path d="M500,320 Q680,350 820,400" stroke="#db2777" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#ah7)"/>
+      <!-- Vision → Video Indexer: シーン検出 -->
+      <path d="M200,300 Q500,370 820,410" stroke="#0891b2" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#ah5)"/>
+    </svg>
+
+    <!-- ========= ノード配置 ========= -->
+    <div class="rel-node" style="background:#7c3aed;left:5%;top:10%;width:170px">
+      OpenAI / 生成AI
+      <div class="desc">GPT-4o / DALL-E / 埋め込み</div>
+    </div>
+
+    <div class="rel-node" style="background:#2563eb;left:35%;top:30%;width:160px">
+      Agent Service
+      <div class="desc">ツール統合・タスク実行</div>
+    </div>
+
+    <div class="rel-node" style="background:#0d9488;left:62%;top:10%;width:190px">
+      AI Search
+      <div class="desc">インデックス・スキル・検索</div>
+    </div>
+
+    <div class="rel-node" style="background:#0891b2;left:5%;top:44%;width:150px">
+      Vision
+      <div class="desc">画像分析 / OCR / 物体検出</div>
+    </div>
+
+    <div class="rel-node" style="background:#db2777;left:32%;top:54%;width:150px">
+      Speech
+      <div class="desc">STT / TTS / SSML</div>
+    </div>
+
+    <div class="rel-node" style="background:#4f46e5;left:10%;top:70%;width:160px">
+      Language
+      <div class="desc">感情分析 / CLU / Q&A / NER</div>
+    </div>
+
+    <div class="rel-node" style="background:#ea580c;left:2%;top:87%;width:170px">
+      Document Intelligence
+      <div class="desc">フォーム処理 / 合成モデル</div>
+    </div>
+
+    <div class="rel-node" style="background:#e11d48;left:44%;top:82%;width:190px">
+      Content Understanding
+      <div class="desc">= Speech + Language + OpenAI 統合</div>
+    </div>
+
+    <div class="rel-node" style="background:#64748b;left:74%;top:76%;width:160px">
+      Video Indexer
+      <div class="desc">動画インサイト抽出</div>
+    </div>
+
+    <!-- ========= エッジラベル ========= -->
+    <div class="rel-edge-label" style="left:38%;top:2%;color:#7c3aed">埋め込み(embedding)提供</div>
+    <div class="rel-edge-label" style="left:38%;top:18%;color:#0d9488">検索結果をRAGで返す</div>
+    <div class="rel-edge-label" style="left:22%;top:26%;color:#2563eb">モデル使用</div>
+    <div class="rel-edge-label" style="left:56%;top:26%;color:#2563eb">データ検索</div>
+    <div class="rel-edge-label" style="left:32%;top:40%;color:#0891b2">OCR / 画像分析スキル</div>
+    <div class="rel-edge-label" style="left:42%;top:52%;color:#4f46e5">NER / 感情分析スキル</div>
+    <div class="rel-edge-label" style="left:32%;top:70%;color:#ea580c">データソースとして取込</div>
+    <div class="rel-edge-label" style="left:62%;top:62%;color:#db2777">文字起こし</div>
+    <div class="rel-edge-label" style="left:42%;top:64%;color:#0891b2">シーン検出</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 関連パターン解説                                               -->
+<!-- ============================================================ -->
+<div class="notes-section">
+  <div class="note-card" style="border-left:4px solid #7c3aed">
+    <h3 style="color:#7c3aed">① RAGパターン（OpenAI ↔ AI Search）</h3>
+    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:8px 0;font-size:.73rem">
+      <span style="background:#ede9fe;padding:3px 8px;border-radius:4px">ドキュメント</span>→
+      <span style="background:#ede9fe;padding:3px 8px;border-radius:4px">OpenAI 埋め込み</span>→
+      <span style="background:#ccfbf1;padding:3px 8px;border-radius:4px">AI Search</span>→
+      <span style="background:#ccfbf1;padding:3px 8px;border-radius:4px">検索結果</span>→
+      <span style="background:#ede9fe;padding:3px 8px;border-radius:4px">OpenAI 回答生成</span>
+    </div>
+    <p style="font-size:.78rem"><strong>双方向連携</strong>の最重要パターン。strictnessで精度制御。</p>
+  </div>
+
+  <div class="note-card" style="border-left:4px solid #0d9488">
+    <h3 style="color:#0d9488">② AI Search スキルセット（←各サービス）</h3>
+    <p style="font-size:.78rem;margin:6px 0">他サービスの機能を「スキル」として組み込む:</p>
+    <ul style="font-size:.78rem">
+      <li><strong style="color:#0891b2">Vision</strong> → OCRスキル、Image Analysisスキル</li>
+      <li><strong style="color:#4f46e5">Language</strong> → NER、Sentiment、KeyPhraseスキル</li>
+      <li><strong style="color:#ea580c">Doc Intelligence</strong> → データソースとしてフォームデータ取込</li>
+    </ul>
+  </div>
+
+  <div class="note-card" style="border-left:4px solid #2563eb">
+    <h3 style="color:#2563eb">③ Agent（→OpenAI + AI Search + 外部）</h3>
+    <p style="font-size:.78rem;margin:6px 0">Agent は他サービスを<strong>ツールとして利用</strong>する司令塔:</p>
+    <ul style="font-size:.78rem">
+      <li>OpenAIモデルを<strong>デプロイ名</strong>で参照（対話の頭脳）</li>
+      <li>AI Searchから外部データを検索</li>
+      <li>Function Callingで任意のAPI/アクション実行</li>
+    </ul>
+  </div>
+
+  <div class="note-card" style="border-left:4px solid #e11d48">
+    <h3 style="color:#e11d48">④ Content Understanding（= 統合サービス）</h3>
+    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:6px 0;font-size:.73rem">
+      <span style="background:#fce7f3;padding:3px 8px;border-radius:4px">Speech</span>+
+      <span style="background:#e0e7ff;padding:3px 8px;border-radius:4px">Language</span>+
+      <span style="background:#ede9fe;padding:3px 8px;border-radius:4px">OpenAI</span>
+      =<strong style="color:#e11d48;margin-left:4px">Content Understanding</strong>
+    </div>
+    <p style="font-size:.78rem">音声→文字起こし→感情分析→要約を<strong>1サービスで</strong>完結。<br>
+    <strong style="color:#dc2626">試験ポイント:</strong>「複数モダリティの統合処理」→ Speech ではなく CU！</p>
+  </div>
+</div>
+
+<!-- フッターリンク -->
+<div class="footer-links">
+  <a class="flink" href="補強_00_ダッシュボード.html">ダッシュボード<div class="fn">模擬試験結果の分析</div></a>
+  <a class="flink" href="補強_01_Agent_Service.html">補強 01: Agent Service<div class="fn">エージェント & Responsible AI</div></a>
+  <a class="flink" href="補強_02_AI_Search_QA.html">補強 02: AI Search & QA<div class="fn">検索 & 質問応答</div></a>
+  <a class="flink" href="補強_03_セキュリティ_OpenAI.html">補強 03: セキュリティ & OpenAI<div class="fn">認証・ネットワーク & API</div></a>
+  <a class="flink" href="補強_04_NLP_Speech_Vision.html">補強 04: NLP / Speech / Vision<div class="fn">自然言語・音声・画像</div></a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLP & Speech 集中補強資料 - AI-102 (個人特化版)</title>
+<style>
+  :root {
+    --main: #00695c; --light: #e0f2f1; --dark: #004d40;
+    --red: #d32f2f; --light-red: #ffebee;
+    --green: #2e7d32; --light-green: #e8f5e9;
+    --blue: #1565c0; --light-blue: #e3f2fd;
+    --orange: #e65100; --light-orange: #fff3e0;
+    --purple: #6a1b9a; --light-purple: #f3e5f5;
+    --dark-text: #263238; --gray: #546e7a; --light-gray: #eceff1; --white: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: system-ui, -apple-system, 'Yu Gothic UI', 'Meiryo', sans-serif; background:#fafafa; color:var(--dark-text); line-height:1.8; }
+  .container { max-width:900px; margin:0 auto; padding:20px; }
+
+  header { background:linear-gradient(135deg,var(--main),var(--dark)); color:var(--white); padding:36px 0 28px; text-align:center; border-radius:0 0 18px 18px; box-shadow:0 4px 20px rgba(0,105,92,0.25); margin-bottom:32px; }
+  header h1 { font-size:1.7rem; letter-spacing:.04em; margin-bottom:6px; }
+  header .subtitle { font-size:.95rem; opacity:.9; }
+  header .badge { display:inline-block; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.4); border-radius:20px; padding:4px 16px; font-size:.82rem; margin-top:10px; }
+
+  .section { background:var(--white); border-radius:14px; padding:28px 26px; margin-bottom:28px; box-shadow:0 2px 12px rgba(0,0,0,.06); border-left:5px solid var(--main); }
+  .section.pattern-section { border-left:5px solid var(--purple); }
+  .section.deep-section { border-left:5px solid var(--blue); }
+  .section.trap-section { border-left:5px solid var(--orange); }
+  .section h2 { color:var(--main); font-size:1.25rem; margin-bottom:18px; padding-bottom:8px; border-bottom:2px solid var(--light); display:flex; align-items:center; gap:8px; }
+  .section.pattern-section h2 { color:var(--purple); border-bottom-color:var(--light-purple); }
+  .section.deep-section h2 { color:var(--blue); border-bottom-color:var(--light-blue); }
+  .section.trap-section h2 { color:var(--orange); border-bottom-color:var(--light-orange); }
+  .section h2 .num { background:var(--main); color:var(--white); width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0; }
+  .section.pattern-section h2 .num { background:var(--purple); }
+  .section.deep-section h2 .num { background:var(--blue); }
+  .section.trap-section h2 .num { background:var(--orange); }
+  .section h3 { font-size:1.05rem; color:var(--dark-text); margin:18px 0 10px; }
+
+  .persona-box { background:linear-gradient(135deg,#f3e5f5,#ede7f6); border:2px solid var(--purple); border-radius:14px; padding:22px 24px; margin-bottom:20px; }
+  .persona-box h3 { color:var(--purple); margin:0 0 12px; font-size:1.1rem; }
+  .persona-box .pattern-item { background:var(--white); border-radius:10px; padding:14px 16px; margin-bottom:10px; border-left:4px solid var(--purple); }
+  .persona-box .pattern-item:last-child { margin-bottom:0; }
+  .persona-box .pattern-label { font-weight:700; color:var(--purple); font-size:.95rem; }
+  .persona-box .pattern-detail { font-size:.88rem; color:var(--gray); margin-top:4px; }
+  .persona-box .pattern-evidence { font-size:.82rem; background:var(--light-purple); padding:6px 10px; border-radius:6px; margin-top:6px; display:inline-block; }
+
+  .analogy-box { background:linear-gradient(135deg,#e3f2fd,#e1f5fe); border:2px solid var(--blue); border-radius:14px; padding:22px 24px; margin:16px 0; }
+  .analogy-box h4 { color:var(--blue); font-size:1.05rem; margin-bottom:10px; }
+  .analogy-box .analogy-content { font-size:.92rem; }
+
+  .think-box { background:#fff8e1; border:2px solid #f9a825; border-radius:12px; padding:18px 20px; margin:14px 0; }
+  .think-box h4 { color:#e65100; font-size:1rem; margin-bottom:8px; }
+  .think-box .thought { font-size:.9rem; color:var(--dark-text); }
+  .think-box .wrong-thought { background:var(--light-red); padding:8px 12px; border-radius:8px; margin:6px 0; font-size:.88rem; color:var(--red); }
+  .think-box .right-thought { background:var(--light-green); padding:8px 12px; border-radius:8px; margin:6px 0; font-size:.88rem; color:var(--green); }
+
+  .comp-table { width:100%; border-collapse:collapse; font-size:.88rem; margin-top:8px; }
+  .comp-table th, .comp-table td { padding:10px 12px; border:1px solid #cfd8dc; text-align:center; vertical-align:middle; }
+  .comp-table thead th { background:var(--dark-text); color:var(--white); font-weight:600; }
+  .comp-table thead th:first-child { background:var(--gray); text-align:left; }
+  .comp-table td:first-child { text-align:left; font-weight:600; background:var(--light-gray); }
+  .comp-table .yes { color:var(--green); font-weight:700; }
+  .comp-table .no { color:var(--red); font-weight:700; }
+
+  .alert-red { background:var(--light-red); border:2px solid var(--red); border-radius:10px; padding:14px 18px; margin-top:14px; font-weight:700; color:var(--red); font-size:.95rem; }
+  .alert-green { background:var(--light-green); border:2px solid var(--green); border-radius:10px; padding:14px 18px; margin-top:14px; font-weight:700; color:var(--green); font-size:.95rem; }
+  .alert-blue { background:var(--light-blue); border:2px solid var(--blue); border-radius:10px; padding:14px 18px; margin-top:14px; font-size:.9rem; }
+
+  .scenario-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+  @media(max-width:640px){ .scenario-grid{grid-template-columns:1fr} }
+  .scenario-card { border-radius:12px; padding:18px 16px; }
+  .scenario-card h4 { font-size:.95rem; margin-bottom:8px; }
+  .scenario-card .scene { font-size:.85rem; color:var(--gray); margin-top:4px; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; }
+  @media(max-width:640px){ .two-col{grid-template-columns:1fr} }
+  .col-box { border-radius:12px; padding:18px 16px; font-size:.88rem; }
+  .col-box h4 { font-size:1rem; margin-bottom:8px; }
+  .col-box ul { padding-left:20px; }
+  .col-box li { margin-bottom:4px; }
+
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:10px; }
+  @media(max-width:640px){ .three-col{grid-template-columns:1fr} }
+
+  .keyword-map { display:grid; grid-template-columns:1fr auto 1fr; gap:6px; align-items:center; margin:8px 0; }
+  .keyword-map .kw { background:var(--light-blue); border:2px solid var(--blue); border-radius:10px; padding:10px; font-weight:700; text-align:center; font-size:.9rem; color:var(--blue); }
+  .keyword-map .arrow { font-size:1.2rem; color:var(--gray); text-align:center; }
+  .keyword-map .answer { background:var(--light-green); border:2px solid var(--green); border-radius:10px; padding:10px; font-weight:700; text-align:center; font-size:.9rem; color:var(--green); }
+
+  .match-grid { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; margin-top:12px; }
+  .match-left, .match-right { border-radius:10px; padding:12px 14px; font-size:.88rem; font-weight:600; text-align:center; }
+  .match-arrow { font-size:1.2rem; color:var(--gray); text-align:center; }
+
+  .pii-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px; margin-top:10px; }
+  @media(max-width:640px){ .pii-grid{grid-template-columns:1fr 1fr} }
+  .pii-card { border-radius:10px; padding:12px; text-align:center; font-size:.85rem; font-weight:600; }
+
+  .quiz-item { margin-bottom:14px; }
+  .quiz-item summary { cursor:pointer; background:var(--light); border:1px solid #80cbc4; border-radius:10px; padding:12px 16px; font-weight:600; font-size:.92rem; list-style:none; display:flex; align-items:center; gap:10px; transition:background .2s; }
+  .quiz-item summary:hover { background:#b2dfdb; }
+  .quiz-item summary::-webkit-details-marker { display:none; }
+  .quiz-item summary::before { content:"Q"; background:var(--main); color:var(--white); width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.78rem; flex-shrink:0; }
+  .quiz-item[open] summary { border-radius:10px 10px 0 0; border-bottom:none; }
+  .quiz-answer { background:var(--white); border:1px solid #80cbc4; border-top:none; border-radius:0 0 10px 10px; padding:14px 16px; font-size:.88rem; }
+  .quiz-answer .correct-label { display:inline-block; background:var(--green); color:var(--white); padding:2px 12px; border-radius:10px; font-weight:700; font-size:.82rem; margin-bottom:6px; }
+  .quiz-answer .explain { color:var(--gray); margin-top:6px; font-size:.85rem; }
+
+  footer { text-align:center; padding:24px 0 16px; color:var(--gray); font-size:.78rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>NLP & Speech 集中補強資料 (個人特化版)</h1>
+    <div class="subtitle">あなたの「デフォルト選択バイアス」を克服する</div>
+    <div class="badge">75% → 63% 低下の根本原因: 3つの思考の罠を解明</div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ===== Section 0: 思考パターン分析 ===== -->
+<div class="section pattern-section">
+  <h2><span class="num">0</span>あなたの思考パターン分析 — NLP分野</h2>
+
+  <div class="persona-box">
+    <h3>NLP分野で見つかった「3つの罠」</h3>
+
+    <div class="pattern-item">
+      <div class="pattern-label">罠①: デフォルト選択バイアス — 「標準で十分」と思い込む</div>
+      <div class="pattern-detail">Q36で「デフォルトモデル」を選んだ。「特に理由がなければデフォルトで良い」という考え方は日常では正しいが、試験では<strong>問題文に「特殊な状況」が書かれている</strong>。それを見逃すとデフォルトを選んでしまう。</div>
+      <div class="pattern-evidence">Q36: 「雑音のある環境」と明記されているのにデフォルトを選択</div>
+    </div>
+
+    <div class="pattern-item">
+      <div class="pattern-label">罠②: 似た概念の混同 — エラーの種類を区別できていない</div>
+      <div class="pattern-detail">Q35で「置換エラー」の原因を「背景で話している人」と答えた。これは「挿入エラー」の原因。エラーの種類と原因の<strong>因果関係</strong>を理解していない。</div>
+      <div class="pattern-evidence">Q35: 置換エラー ≠ 背景ノイズ。背景ノイズは「余分な単語が追加」= 挿入エラー</div>
+    </div>
+
+    <div class="pattern-item">
+      <div class="pattern-label">罠③: 「それっぽい」言葉に引っかかる — 「厳密」は良さそうに聞こえる</div>
+      <div class="pattern-detail">Q41で「厳密に(Strict)」を選んだ。トレーニングは「厳密にやった方が良い結果が出る」と直感で思った。しかし翻訳トレーニングでは<strong>試行錯誤(寛容なアプローチ)が正解</strong>。</div>
+      <div class="pattern-evidence">Q41: 「厳密」は直感的に品質が高そうだが、実際は「寛容に」が正解</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Section 1: WERエラーを「理解」する ===== -->
+<div class="section deep-section">
+  <h2><span class="num">1</span>WERエラーを「因果関係」で理解する (Q35)</h2>
+
+  <p style="font-size:.95rem;margin-bottom:16px">4つのエラータイプを暗記するのではなく、<strong>「原因→結果」の論理的なつながり</strong>を理解する。</p>
+
+  <div class="analogy-box">
+    <h4>アナロジー: 会議の議事録を手書きする場面を想像する</h4>
+    <div class="analogy-content">
+      音声認識のエラーは、人間が聞き取りにくい環境で議事録を書く時のミスと同じ。このアナロジーで考えれば、各エラーの原因は論理的に導ける。
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px">
+
+    <div style="background:#fff9c4;border:3px solid #f9a825;border-radius:14px;padding:20px;position:relative">
+      <div style="position:absolute;top:-12px;left:16px;background:#f9a825;color:#fff;padding:2px 14px;border-radius:10px;font-size:.78rem;font-weight:700">Q35で間違えた!</div>
+      <h4 style="color:var(--orange);margin-top:8px">置換エラー (Substitution) — 別の単語に置き換わる</h4>
+      <div class="think-box" style="margin-top:10px">
+        <h4>なぜカスタム製品名が原因なのか？</h4>
+        <div class="thought">
+          AIが知らない単語（会社独自の製品名、ユーザー名）を聞くと、<strong>「知っている似た音の単語」に置き換えて</strong>しまう。<br><br>
+          <strong>例:</strong> 「Zynorbix」(架空の製品名)を聞いたAIは、「Dynamics」のように音が近い既知の単語に変換する。<br>
+          → 単語が消えるのではなく、<strong>別の単語に「置換」</strong>される。
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--light-red);border:2px solid var(--red);border-radius:14px;padding:20px;position:relative">
+      <div style="position:absolute;top:-12px;left:16px;background:var(--red);color:#fff;padding:2px 14px;border-radius:10px;font-size:.78rem;font-weight:700">あなたが選んだ誤答の正しい位置</div>
+      <h4 style="color:var(--red);margin-top:8px">挿入エラー (Insertion) — 余分な単語が追加される</h4>
+      <div class="think-box" style="margin-top:10px">
+        <h4>なぜ背景で話している人が原因なのか？</h4>
+        <div class="thought">
+          背景の会話をAIが拾ってしまうと、<strong>本来ないはずの単語が追加</strong>される。<br><br>
+          <strong>例:</strong> 話者A「売上レポートを…」背景の話者B「コーヒーお願い」→ AIは「売上レポートをコーヒーお願い…」と記録。<br>
+          → 元にない単語が「挿入」される。
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--light-blue);border:2px solid var(--blue);border-radius:14px;padding:20px">
+      <h4 style="color:var(--blue)">削除エラー (Deletion) — 単語が欠落する</h4>
+      <div style="font-size:.88rem;margin-top:8px">
+        <strong>原因: 重複する話者</strong> — 2人が同時に話すと、一方の声がマスクされて聞き取れない部分が出る。<br>
+        → 聞き取れない部分は記録されない = 単語が「削除」される。
+      </div>
+    </div>
+
+    <div style="background:var(--light-gray);border:2px solid var(--gray);border-radius:14px;padding:20px">
+      <h4 style="color:var(--gray)">不一致エラー (Mismatch) — API接続失敗</h4>
+      <div style="font-size:.88rem;margin-top:8px">
+        <strong>原因: 間違ったAPIキー</strong> — これは技術的なミスで、音声の問題ではない。<br>
+        → 認証失敗で正しいレスポンスが返らない = 「不一致」。
+      </div>
+    </div>
+  </div>
+
+  <div class="think-box">
+    <h4>Q35であなたが間違えた思考過程</h4>
+    <div class="wrong-thought">
+      あなたの思考: 「置換エラー… 背景の声が混ざるから？」<br>
+      → 背景の声が「混ざる」→ 余分な単語が「追加」される → 挿入エラー！
+    </div>
+    <div class="right-thought">
+      正しい思考: 「置換 = 置き換え。何が何に置き換わる？ → <strong>未知の単語が既知の単語に</strong>置き換わる → カスタム製品名が原因」
+    </div>
+  </div>
+
+  <div class="alert-green">
+    <strong>論理で導く方法:</strong><br>
+    「置換」= AをBに置き換え → 原因は「Aを知らないから」→ カスタム名<br>
+    「挿入」= 余分なものが追加 → 原因は「余分な音が入るから」→ 背景の声<br>
+    「削除」= 欠落 → 原因は「聞こえないから」→ 話者の重複
+  </div>
+</div>
+
+<!-- ===== Section 2: デフォルト vs カスタム ===== -->
+<div class="section trap-section">
+  <h2><span class="num">2</span>あなたの「デフォルト選択バイアス」を克服する (Q36)</h2>
+
+  <p style="font-size:.95rem;margin-bottom:16px">あなたは「特に理由がなければデフォルトで良い」と考える傾向がある。しかしAI-102の試験では、<strong>問題文に必ず「特殊な状況」が書かれている</strong>。その状況を見つけたらデフォルトは不正解。</p>
+
+  <div class="think-box">
+    <h4>Q36であなたが間違えた思考過程</h4>
+    <div class="wrong-thought">
+      あなたの思考: 「音声認識のモデル… 特に指定がなければデフォルトでいいだろう」<br>
+      → <strong>問題文に「雑音のある環境」と書いてある!</strong> これが見えていなかった。
+    </div>
+    <div class="right-thought">
+      正しい思考: 「雑音のある環境」= 標準ではない環境 → デフォルトでは対応不可 → カスタムモデルが必要
+    </div>
+  </div>
+
+  <h3>判断ルール: 問題文のキーワードで決める</h3>
+  <div class="keyword-map">
+    <div class="kw">「雑音」「ノイズ」「工場」</div>
+    <div class="arrow">→</div>
+    <div class="answer">カスタム音声モデル</div>
+  </div>
+  <div class="keyword-map">
+    <div class="kw">「専門用語」「業界固有」</div>
+    <div class="arrow">→</div>
+    <div class="answer">カスタム音声モデル</div>
+  </div>
+  <div class="keyword-map">
+    <div class="kw">「標準的な環境」「一般的な用途」</div>
+    <div class="arrow">→</div>
+    <div class="answer">デフォルトモデル</div>
+  </div>
+  <div class="keyword-map">
+    <div class="kw">「多言語」「複数言語」</div>
+    <div class="arrow">→</div>
+    <div class="answer">ウィスパーモデル</div>
+  </div>
+
+  <div class="analogy-box">
+    <h4>判断の原則: 「標準から外れたら全部カスタム」</h4>
+    <div class="analogy-content">
+      デフォルトモデルが使えるのは<strong>唯一、全てが標準的な場合のみ</strong>。<br><br>
+      眼鏡と同じ: 視力が正常なら眼鏡は不要(デフォルト)。近視・遠視・乱視があれば処方眼鏡(カスタム)が必要。「少しだけ見えにくい」でもカスタムが正解。<br><br>
+      <strong>試験での原則:</strong> 問題文に「〜のある環境」「〜な状況」と書かれていたら、それは標準から外れている合図。→ カスタム一択。
+    </div>
+  </div>
+
+  <h3>4つのモデル選択シナリオ</h3>
+  <div class="scenario-grid">
+    <div class="scenario-card" style="background:var(--light-gray);border:2px solid var(--gray)">
+      <h4 style="color:var(--gray)">デフォルトモデル</h4>
+      <div class="scene">静かなオフィスで、一般的な会話を認識する</div>
+      <div style="font-size:.82rem;margin-top:8px;color:var(--gray)">全てが「標準的」→ デフォルトでOK</div>
+    </div>
+    <div class="scenario-card" style="background:#fff9c4;border:3px solid #f9a825">
+      <h4 style="color:var(--orange)">カスタム音声テキスト変換 (Q36正解)</h4>
+      <div class="scene"><strong>工場の製造ラインで</strong>作業指示を音声認識する</div>
+      <div style="font-size:.82rem;margin-top:8px;color:var(--orange);font-weight:700">「工場」= 雑音環境 → カスタム必須!</div>
+    </div>
+    <div class="scenario-card" style="background:var(--light-blue);border:2px solid var(--blue)">
+      <h4 style="color:var(--blue)">カスタム音声 (語彙版)</h4>
+      <div class="scene"><strong>医療現場で</strong>専門的な薬品名を認識する</div>
+      <div style="font-size:.82rem;margin-top:8px;color:var(--blue)">「専門用語」→ カスタム必須</div>
+    </div>
+    <div class="scenario-card" style="background:var(--light-purple);border:2px solid var(--purple)">
+      <h4 style="color:var(--purple)">ウィスパーモデル</h4>
+      <div class="scene"><strong>国際会議で</strong>多言語の音声を同時認識する</div>
+      <div style="font-size:.82rem;margin-top:8px;color:var(--purple)">「多言語」→ ウィスパー</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Section 3: バイリンガルトレーニング ===== -->
+<div class="section trap-section">
+  <h2><span class="num">3</span>罠:「厳密」が良さそうに見える理由 (Q41)</h2>
+
+  <p style="font-size:.95rem;margin-bottom:16px">「厳密にやる方が品質が高い」は多くの場面で正しい。しかし翻訳トレーニングでは<strong>逆</strong>。なぜか？</p>
+
+  <div class="think-box">
+    <h4>Q41であなたが間違えた思考過程</h4>
+    <div class="wrong-thought">
+      あなたの思考: 「翻訳トレーニングのルール… 厳密にやった方が品質が高くなるはず」<br>
+      → 「厳密」は高品質に聞こえるが、翻訳トレーニングの文脈では<strong>異なる意味</strong>を持つ。
+    </div>
+    <div class="right-thought">
+      正しい理解: Custom Translatorにおける3つのルールは<strong>データ管理のアプローチ</strong>を示す。<br>
+      「寛容に」= 反復的にデータを追加・削除して改善する = 柔軟なアプローチ
+    </div>
+  </div>
+
+  <div class="analogy-box">
+    <h4>アナロジー: 料理のレシピ開発</h4>
+    <div class="analogy-content">
+      <div class="three-col">
+        <div style="background:var(--light-green);border:2px solid var(--green);border-radius:12px;padding:16px;text-align:center">
+          <h4 style="color:var(--green);font-size:.95rem">寛容に = 試行錯誤型シェフ</h4>
+          <div style="font-size:.85rem;margin-top:8px;text-align:left">
+            材料を入れたり出したりしながら味を調整する。BLEUスコア(味の評価)を見ながら改善。<br>
+            <strong style="color:var(--green)">→ これが正解のアプローチ!</strong>
+          </div>
+        </div>
+        <div style="background:var(--light-red);border:2px solid var(--red);border-radius:12px;padding:16px;text-align:center">
+          <h4 style="color:var(--red);font-size:.95rem">厳密に = 固定レシピ型</h4>
+          <div style="font-size:.85rem;margin-top:8px;text-align:left">
+            最初から完璧なレシピを作ろうとする。実際には最初から完璧は無理。<br>
+            <strong style="color:var(--red)">→ バイリンガルトレーニングのルールではない!</strong>
+          </div>
+        </div>
+        <div style="background:var(--light-red);border:2px solid var(--red);border-radius:12px;padding:16px;text-align:center">
+          <h4 style="color:var(--red);font-size:.95rem">限定的に = 強制変換型</h4>
+          <div style="font-size:.85rem;margin-top:8px;text-align:left">
+            句辞書で特定の翻訳を強制する。柔軟性がなく推奨されない。<br>
+            <strong style="color:var(--red)">→ 句辞書の使い方であり、トレーニングルールではない</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Custom Translatorの3つのルール — 正しく理解する</h3>
+  <table class="comp-table">
+    <thead><tr><th>ルール</th><th>意味</th><th>正しい用途</th><th>Q41の答え</th></tr></thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--green)">寛容に (Lenient)</td>
+        <td>ドキュメントの追加・削除を繰り返し、BLEUスコアで評価しながら反復改善</td>
+        <td>バイリンガルトレーニング</td>
+        <td class="yes">正解</td>
+      </tr>
+      <tr>
+        <td style="color:var(--red)">厳密に (Strict)</td>
+        <td>将来翻訳する内容を最適に表すようにドキュメントを編成</td>
+        <td>コンテンツ計画 (別の作業)</td>
+        <td class="no">不正解</td>
+      </tr>
+      <tr>
+        <td style="color:var(--red)">限定的に (Limited)</td>
+        <td>句辞書で特定の翻訳を強制(大文字小文字区別あり)</td>
+        <td>辞書管理 (推奨されない)</td>
+        <td class="no">不正解</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert-green">
+    <strong>覚え方:</strong> 翻訳トレーニングは<strong>実験と改善の繰り返し</strong>。だから「寛容に」。<br>
+    機械学習は全般的に反復改善が基本。「厳密に最初から完璧」なんて無理。
+  </div>
+</div>
+
+<!-- ===== Section 4: 正解した問題の深い理解 ===== -->
+<div class="section">
+  <h2><span class="num">4</span>正解した問題も — 「なぜ正解か」を確認する</h2>
+
+  <h3>CLUトレーニング方法 (Q37)</h3>
+  <div class="two-col">
+    <div class="col-box" style="background:var(--light-green);border:2px solid var(--green)">
+      <h4 style="color:var(--green)">CLU (新世代) のトレーニング</h4>
+      <ul>
+        <li><strong>標準</strong> — 基本的なトレーニング</li>
+        <li><strong>高度</strong> — より精度の高いトレーニング</li>
+      </ul>
+      <div style="font-size:.82rem;margin-top:8px;color:var(--gray)">この2つだけ。「決定的」は存在しない。</div>
+    </div>
+    <div class="col-box" style="background:var(--light-red);border:2px solid var(--red)">
+      <h4 style="color:var(--red)">旧LUIS (レガシー) のトレーニング</h4>
+      <ul>
+        <li><strong>決定的</strong> — ルールベース (CLUにはない)</li>
+      </ul>
+      <div style="font-size:.82rem;margin-top:8px;color:var(--red)">CLUは機械学習ベースなので「決定的(ルールベース)」は概念として存在しない</div>
+    </div>
+  </div>
+
+  <h3>質問応答サービス (Q38-Q40)</h3>
+  <div class="three-col">
+    <div class="col-box" style="background:var(--light-orange);border:2px solid var(--orange);border-radius:12px;padding:16px">
+      <h4 style="color:var(--orange);font-size:.95rem">同意語API (Q38)</h4>
+      <ul style="font-size:.85rem">
+        <li><strong>特殊文字は不可</strong> (#, @等)</li>
+        <li>順序は関係ない</li>
+        <li>Q&Aペアが最低1つ必要</li>
+      </ul>
+    </div>
+    <div class="col-box" style="background:var(--light-blue);border:2px solid var(--blue);border-radius:12px;padding:16px">
+      <h4 style="color:var(--blue);font-size:.95rem">コスト要因 (Q39)</h4>
+      <ul style="font-size:.85rem">
+        <li>スループット量</li>
+        <li>ナレッジベースのサイズと数</li>
+        <li>→ 使用量に比例する</li>
+      </ul>
+    </div>
+    <div class="col-box" style="background:var(--light-green);border:2px solid var(--green);border-radius:12px;padding:16px">
+      <h4 style="color:var(--green);font-size:.95rem">FAQインポート (Q40)</h4>
+      <ul style="font-size:.85rem">
+        <li>テキスト、URL、リストはOK</li>
+        <li><strong>画像は抽出不可</strong></li>
+        <li>→ テキスト系のみ対応</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>PII検出カテゴリ (Q34)</h3>
+  <div class="pii-grid">
+    <div class="pii-card" style="background:var(--light-green);border:2px solid var(--green);color:var(--green)">Person (人名)</div>
+    <div class="pii-card" style="background:var(--light-blue);border:2px solid var(--blue);color:var(--blue)">PhoneNumber</div>
+    <div class="pii-card" style="background:var(--light-orange);border:2px solid var(--orange);color:var(--orange)">Age (年齢)</div>
+    <div class="pii-card" style="background:var(--light-purple);border:2px solid var(--purple);color:var(--purple)">DateTime</div>
+  </div>
+
+  <h3>AI Search + チャットボット統合 (Q18)</h3>
+  <div class="two-col">
+    <div class="col-box" style="background:var(--light-green);border:2px solid var(--green)">
+      <h4 style="color:var(--green)">必要なもの</h4>
+      <ul>
+        <li><strong>AI Search</strong> でインデックス作成</li>
+        <li><strong>Embeddings API</strong> でセマンティック処理</li>
+      </ul>
+    </div>
+    <div class="col-box" style="background:var(--light-red);border:2px solid var(--red)">
+      <h4 style="color:var(--red)">不要なもの</h4>
+      <ul>
+        <li>カスタム言語モデルのトレーニング — GPT-4は既に最適化済み</li>
+        <li>AI Vision — テキストナレッジベースに画像分析は不要</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Section 5: 試験テクニック ===== -->
+<div class="section trap-section">
+  <h2><span class="num">5</span>NLP問題で使える「デフォルトバイアス」チェック法</h2>
+
+  <p style="font-size:.95rem;margin-bottom:16px">問題を読んだ後、以下のチェックを行う:</p>
+
+  <div style="background:var(--light-orange);border:2px solid var(--orange);border-radius:14px;padding:20px">
+    <h4 style="color:var(--orange);margin-bottom:12px">3ステップチェック</h4>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.9rem">
+      <div style="background:var(--orange);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem">1</div>
+      <div><strong>問題文に「特殊な状況」が書かれているか？</strong><br>
+        <span style="font-size:.82rem;color:var(--gray)">「雑音環境」「専門用語」「多言語」「カスタム名」= 特殊</span></div>
+      <div style="background:var(--orange);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem">2</div>
+      <div><strong>YESなら → デフォルトは不正解の可能性が高い</strong><br>
+        <span style="font-size:.82rem;color:var(--gray)">試験は「この状況をどう解決する？」を問うている</span></div>
+      <div style="background:var(--orange);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem">3</div>
+      <div><strong>特殊な状況に対応するカスタム/専用の選択肢を探す</strong><br>
+        <span style="font-size:.82rem;color:var(--gray)">「カスタム〜」「専用の〜」「特化した〜」が正解の候補</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Section 6: 応用クイズ ===== -->
+<div class="section">
+  <h2><span class="num">6</span>応用クイズ — 理解を試す</h2>
+
+  <details class="quiz-item">
+    <summary>音声認識で「Zynorbix」という製品名が「Dynamics」と認識された。これは何エラー？その論理的な理由は？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>置換エラー。AIが未知の単語「Zynorbix」を認識できず、音が近い既知の単語「Dynamics」に置き換えたため。</strong>
+      <div class="explain">置換エラーの本質は「未知の単語を既知の単語に変換してしまう」こと。解決策はカスタム製品名をトレーニングデータに追加すること。</div>
+    </div>
+  </details>
+
+  <details class="quiz-item">
+    <summary>工場ラインで使う音声認識システム。AIがたまに話していない単語を認識する。このエラーと原因は？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>挿入エラー。背景の機械音や他の作業者の声をAIが拾い、余分な単語として追加しているため。</strong>
+      <div class="explain">「余分な単語が追加される」= 挿入エラー。「別の単語に変わる」= 置換エラー。この区別が重要。</div>
+    </div>
+  </details>
+
+  <details class="quiz-item">
+    <summary>静かなオフィスで一般的な日本語会議を音声認識する。カスタムモデルは必要か？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>不要。デフォルトモデルで十分。</strong>
+      <div class="explain">「静かなオフィス」+「一般的な会話」= 全て標準的 → デフォルトでOK。<br>特殊な状況キーワード(雑音、専門用語、多言語)がない場合のみデフォルト。</div>
+    </div>
+  </details>
+
+  <details class="quiz-item">
+    <summary>Custom Translatorで翻訳品質を改善するには「厳密に管理されたドキュメント」「寛容なアプローチ」のどちらが正しいか？理由は？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>寛容なアプローチ。機械学習は反復的な改善プロセスであり、ドキュメントの追加・削除を繰り返しながらBLEUスコアを向上させるのが正しい方法だから。</strong>
+      <div class="explain">「厳密」は最初から完璧を目指す発想。機械学習のトレーニングは試行錯誤が本質。</div>
+    </div>
+  </details>
+
+  <details class="quiz-item">
+    <summary>医療AIが患者の音声データから「アセトアミノフェン」を正しく認識できない(別の薬品名に変わる)。何をすべき？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>カスタム音声テキスト変換モデルをトレーニングし、医療用語(アセトアミノフェンなど)をトレーニングデータに追加する</strong>
+      <div class="explain">「別の薬品名に変わる」= 置換エラー = カスタム名が原因。デフォルトモデルでは専門用語を認識できない。2つの問題(専門用語 + 置換エラー)を同時に解決。</div>
+    </div>
+  </details>
+</div>
+
+</div>
+
+<footer>
+  AI-102 3回目試験 弱点克服シリーズ | NLP & Speech 集中補強 (個人特化版)<br>
+  「デフォルトでいいかも」と思ったら立ち止まる — 問題文に特殊状況が書かれていないか確認!
+</footer>
+
+</body>
+</html>

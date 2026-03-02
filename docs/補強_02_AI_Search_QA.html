@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-102 AI Search &amp; Question Answering 補強資料</title>
+<style>
+  :root {
+    --primary: #6200ea;
+    --primary-light: #b388ff;
+    --primary-bg: #ede7f6;
+    --danger: #d32f2f;
+    --danger-bg: #ffebee;
+    --success: #2e7d32;
+    --success-bg: #e8f5e9;
+    --blue: #1565c0;
+    --blue-bg: #e3f2fd;
+    --orange: #e65100;
+    --orange-bg: #fff3e0;
+    --grey: #616161;
+    --grey-bg: #f5f5f5;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f5f0ff;
+    color: #212121;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* ========== Header ========== */
+  header {
+    background: linear-gradient(135deg, #6200ea 0%, #9c27b0 100%);
+    color: #fff;
+    padding: 40px 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(98,0,234,0.3);
+  }
+  header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+  header .subtitle {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin-bottom: 16px;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .badge-score {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+  .badge-topic {
+    background: #ff6d00;
+    color: #fff;
+  }
+
+  /* ========== Section ========== */
+  .section {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: var(--card-shadow);
+    border-left: 5px solid var(--primary);
+  }
+  .section h2 {
+    color: var(--primary);
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section h2 .icon {
+    font-size: 1.4rem;
+  }
+  .section h3 {
+    color: #333;
+    font-size: 1.1rem;
+    margin: 16px 0 10px;
+  }
+
+  /* ========== 1. Pipeline Flow ========== */
+  .pipeline-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 20px 0;
+  }
+  .pipeline-box {
+    background: var(--primary-bg);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 12px 18px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--primary);
+    min-width: 110px;
+    position: relative;
+  }
+  .pipeline-box.highlight {
+    background: #6200ea;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(98,0,234,0.4);
+  }
+  .pipeline-arrow {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin: 0 4px;
+    font-weight: 700;
+  }
+
+  .indexer-detail {
+    background: #f3e5f5;
+    border: 2px dashed var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .indexer-detail .title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 1rem;
+  }
+  .stage-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: center;
+  }
+  .stage-box {
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-width: 130px;
+  }
+  .stage-box .num {
+    display: block;
+    color: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .stage-arrow {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin: 0 3px;
+  }
+  .red-note {
+    color: var(--danger);
+    font-weight: 700;
+    margin-top: 12px;
+    padding: 8px 14px;
+    background: var(--danger-bg);
+    border-radius: 8px;
+    border-left: 4px solid var(--danger);
+    font-size: 0.9rem;
+  }
+
+  /* ========== 2. queryType Table ========== */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.92rem;
+  }
+  .compare-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: center;
+  }
+  .compare-table th:first-child {
+    text-align: left;
+    border-radius: 8px 0 0 0;
+  }
+  .compare-table th:last-child {
+    border-radius: 0 8px 0 0;
+  }
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: center;
+  }
+  .compare-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+  }
+  .compare-table tr:nth-child(even) {
+    background: #fafafa;
+  }
+  .compare-table .yes {
+    color: var(--success);
+    font-weight: 700;
+  }
+  .compare-table .no {
+    color: var(--danger);
+    font-weight: 700;
+  }
+  .highlight-row {
+    background: var(--success-bg) !important;
+    border-left: 4px solid var(--success);
+  }
+  .highlight-row td {
+    font-weight: 700;
+  }
+  .green-note {
+    color: var(--success);
+    font-weight: 700;
+    background: var(--success-bg);
+    padding: 8px 14px;
+    border-radius: 8px;
+    border-left: 4px solid var(--success);
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  /* ========== 3. Skill Cards ========== */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .skill-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 16px;
+    background: #fff;
+    transition: transform 0.2s;
+  }
+  .skill-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .skill-card .skill-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .skill-card .skill-desc {
+    font-size: 0.85rem;
+    color: #555;
+  }
+  .skill-card.important {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+  .skill-card.important .skill-name::before {
+    content: "\2605 ";
+    color: var(--success);
+  }
+  .skill-card.warning {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .skill-card.warning .skill-name {
+    color: var(--danger);
+  }
+
+  /* ========== 4. Field Attributes ========== */
+  .field-bar {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+  }
+  .field-bar .label {
+    padding: 10px 16px;
+    font-weight: 700;
+    color: #fff;
+    min-width: 140px;
+    font-size: 0.9rem;
+  }
+  .field-bar .desc {
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    color: #333;
+  }
+  .field-bar.searchable .label { background: var(--blue); }
+  .field-bar.filterable .label { background: var(--success); }
+  .field-bar.sortable .label { background: var(--orange); }
+  .field-bar.facetable .label { background: var(--primary); }
+  .field-bar.retrievable .label { background: var(--grey); }
+
+  /* ========== 5. Q&A Flowchart ========== */
+  .flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 20px 0;
+  }
+  .flow-node {
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-align: center;
+    font-size: 0.92rem;
+    min-width: 200px;
+  }
+  .flow-question {
+    background: var(--primary-bg);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+    padding: 18px 40px;
+  }
+  .flow-yes {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: var(--success);
+  }
+  .flow-no {
+    background: var(--danger-bg);
+    border: 2px solid var(--danger);
+    color: var(--danger);
+  }
+  .flow-arrow-down {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin: 4px 0;
+  }
+  .flow-branch {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .flow-branch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .flow-label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin: 4px 0;
+  }
+  .flow-label.yes-label { color: var(--success); background: var(--success-bg); }
+  .flow-label.no-label { color: var(--danger); background: var(--danger-bg); }
+
+  /* ========== 6. Cost 2-col ========== */
+  .cost-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .cost-col {
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .cost-col.affect {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+  }
+  .cost-col.no-affect {
+    background: var(--danger-bg);
+    border: 2px solid var(--danger);
+  }
+  .cost-col h4 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+  }
+  .cost-col.affect h4 { color: var(--success); }
+  .cost-col.no-affect h4 { color: var(--danger); }
+  .cost-col ul {
+    list-style: none;
+    padding: 0;
+  }
+  .cost-col ul li {
+    padding: 6px 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .cost-col.affect ul li::before { content: "\2714 "; color: var(--success); }
+  .cost-col.no-affect ul li::before { content: "\2718 "; color: var(--danger); }
+
+  /* ========== 7. Checklist ========== */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+  .checklist li {
+    padding: 10px 16px;
+    margin: 6px 0;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .checklist li.ok {
+    background: var(--success-bg);
+    border-left: 4px solid var(--success);
+    color: var(--success);
+  }
+  .checklist li.ng {
+    background: var(--danger-bg);
+    border-left: 4px solid var(--danger);
+    color: var(--danger);
+  }
+  .checklist li .mark {
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  /* ========== 8. Warning Box ========== */
+  .warning-box {
+    background: #fff8e1;
+    border: 2px solid #ffa000;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .warning-box .warn-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .warning-box .warn-text {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #e65100;
+  }
+
+  /* ========== 9. Quiz ========== */
+  details {
+    margin: 10px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  details[open] {
+    border-color: var(--primary);
+  }
+  summary {
+    padding: 14px 18px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--grey-bg);
+    font-size: 0.95rem;
+    user-select: none;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "\25B6 ";
+    color: var(--primary);
+    margin-right: 6px;
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  details[open] summary::before {
+    transform: rotate(90deg);
+  }
+  details .quiz-body {
+    padding: 16px 18px;
+    background: #fff;
+  }
+  .choices {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+  }
+  .choices li {
+    padding: 8px 14px;
+    margin: 4px 0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+  }
+  .choices li.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    font-weight: 700;
+    color: var(--success);
+  }
+  .answer-box {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--success-bg);
+    border-left: 4px solid var(--success);
+  }
+  .answer-box .ans-label {
+    font-weight: 800;
+    color: var(--success);
+    margin-bottom: 4px;
+  }
+  .answer-box .ans-explanation {
+    font-size: 0.9rem;
+    color: #333;
+  }
+
+  /* ========== Responsive ========== */
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.3rem; }
+    .pipeline-flow, .stage-flow { flex-direction: column; align-items: center; }
+    .pipeline-arrow, .stage-arrow { transform: rotate(90deg); }
+    .cost-grid { grid-template-columns: 1fr; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .flow-branch { flex-direction: column; align-items: center; gap: 16px; }
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ==================== Header ==================== -->
+<header>
+  <h1>AI Search &amp; Question Answering 補強資料</h1>
+  <p class="subtitle">AI-102: Designing and Implementing a Microsoft Azure AI Solution</p>
+  <div class="badge-row">
+    <span class="badge badge-score">正答率: 4 / 6 (67%)</span>
+    <span class="badge badge-topic">Azure AI Search</span>
+    <span class="badge badge-topic">Question Answering</span>
+  </div>
+</header>
+
+<!-- ==================== 1. AI Search Pipeline ==================== -->
+<div class="section">
+  <h2><span class="icon">1.</span> AI Search パイプライン全体図</h2>
+  <p>Azure AI Search のデータ取り込みからクエリまでの全体フローです。</p>
+
+  <div class="pipeline-flow">
+    <div class="pipeline-box">データソース</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-box highlight">インデクサー</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-box">スキルセット</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-box">インデックス</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-box">クエリ</div>
+  </div>
+
+  <div class="indexer-detail">
+    <div class="title">インデクサー内部実行ステージ（Q43 出題範囲）</div>
+    <div class="stage-flow">
+      <div class="stage-box">
+        <span class="num">&oplus;</span>
+        ドキュメント解析<br>(Cracking)
+      </div>
+      <span class="stage-arrow">&rarr;</span>
+      <div class="stage-box">
+        <span class="num">&oplus;</span>
+        フィールド<br>マッピング
+      </div>
+      <span class="stage-arrow">&rarr;</span>
+      <div class="stage-box">
+        <span class="num">&oplus;</span>
+        スキルセット<br>実行
+      </div>
+      <span class="stage-arrow">&rarr;</span>
+      <div class="stage-box">
+        <span class="num">&oplus;</span>
+        出力フィールド<br>マッピング
+      </div>
+    </div>
+    <p class="red-note">
+      注意: データソース作成やインデックス作成は「準備段階」であり、インデクサーの実行ステージには含まれない！
+    </p>
+  </div>
+</div>
+
+<!-- ==================== 2. queryType Comparison ==================== -->
+<div class="section">
+  <h2><span class="icon">2.</span> queryType 比較表（simple vs full）</h2>
+  <p>Q44: ワイルドカードクエリを使うには <code>queryType: "full"</code> が必要です。</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>機能</th>
+        <th>simple</th>
+        <th>full (Lucene)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>基本テキスト検索</td>
+        <td class="yes">&cir;</td>
+        <td class="yes">&cir;</td>
+      </tr>
+      <tr class="highlight-row">
+        <td>ワイルドカード (*, ?)</td>
+        <td class="no">&times;</td>
+        <td class="yes">&cir;</td>
+      </tr>
+      <tr>
+        <td>正規表現</td>
+        <td class="no">&times;</td>
+        <td class="yes">&cir;</td>
+      </tr>
+      <tr>
+        <td>近接検索</td>
+        <td class="no">&times;</td>
+        <td class="yes">&cir;</td>
+      </tr>
+      <tr>
+        <td>ファジー検索</td>
+        <td class="no">&times;</td>
+        <td class="yes">&cir;</td>
+      </tr>
+      <tr>
+        <td>ブール演算</td>
+        <td>基本</td>
+        <td class="yes">完全</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="green-note">
+    ワイルドカードが必要 = queryType: "full" を指定する！（simpleでは使えない）
+  </div>
+</div>
+
+<!-- ==================== 3. Built-in Skills ==================== -->
+<div class="section">
+  <h2><span class="icon">3.</span> 組み込みスキル一覧</h2>
+  <p>Q45: Wikipedia記事リンク生成は <strong>EntityLinkingSkill</strong>（組み込み）であり、Custom WebApiSkill ではありません。</p>
+
+  <div class="skill-grid">
+    <div class="skill-card important">
+      <div class="skill-name">EntityLinkingSkill</div>
+      <div class="skill-desc">テキスト内のエンティティをWikipedia記事にリンクする。Q45で出題された重要スキル。</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">EntityRecognitionSkill</div>
+      <div class="skill-desc">テキストから人名、場所、組織などの固有表現を認識・抽出する。</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">KeyPhraseExtractionSkill</div>
+      <div class="skill-desc">テキストからキーフレーズ（重要な語句）を自動抽出する。</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">SentimentSkill</div>
+      <div class="skill-desc">テキストの感情（ポジティブ/ネガティブ/ニュートラル）を分析する。</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">OcrSkill</div>
+      <div class="skill-desc">画像やPDFから光学文字認識（OCR）でテキストを抽出する。</div>
+    </div>
+    <div class="skill-card warning">
+      <div class="skill-name">Custom WebApiSkill</div>
+      <div class="skill-desc">カスタムAPIを呼び出すスキル。組み込みスキルではない！ カスタムで作成が必要。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 4. Field Attributes ==================== -->
+<div class="section">
+  <h2><span class="icon">4.</span> フィールド属性チートシート</h2>
+  <p>Azure AI Search インデックスのフィールドに設定できる主要な属性です。</p>
+
+  <div class="field-bar searchable">
+    <div class="label">searchable</div>
+    <div class="desc">全文検索の対象になる。テキスト分析（トークン化等）が適用される。</div>
+  </div>
+  <div class="field-bar filterable">
+    <div class="label">filterable</div>
+    <div class="desc"><code>$filter</code> 式で絞り込み条件に使用できる。</div>
+  </div>
+  <div class="field-bar sortable">
+    <div class="label">sortable</div>
+    <div class="desc"><code>$orderby</code> で検索結果の並べ替え基準に使用できる。</div>
+  </div>
+  <div class="field-bar facetable">
+    <div class="label">facetable</div>
+    <div class="desc">ファセット（カテゴリ別件数集計）のナビゲーションに使用できる。</div>
+  </div>
+  <div class="field-bar retrievable">
+    <div class="label">retrievable</div>
+    <div class="desc">検索結果にこのフィールドの値を含めるかどうかを制御する。</div>
+  </div>
+</div>
+
+<!-- ==================== 5. Q&A Flowchart ==================== -->
+<div class="section">
+  <h2><span class="icon">5.</span> Q&amp;A 適切性判断フローチャート</h2>
+  <p>Q39: Question Answering が適切なシナリオを判断するフローです。</p>
+
+  <div class="flowchart">
+    <div class="flow-node flow-question">情報は静的ですか？</div>
+    <div class="flow-branch" style="margin-top:8px;">
+      <div class="flow-branch-item">
+        <span class="flow-label yes-label">Yes</span>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node flow-question" style="font-size:0.85rem;">同じ回答で繰り返し対応できる？</div>
+        <div style="display:flex; gap:30px; margin-top:8px;">
+          <div class="flow-branch-item">
+            <span class="flow-label yes-label">Yes</span>
+            <div class="flow-arrow-down">&darr;</div>
+            <div class="flow-node flow-yes">Q&amp;A が適切</div>
+          </div>
+          <div class="flow-branch-item">
+            <span class="flow-label no-label">No</span>
+            <div class="flow-arrow-down">&darr;</div>
+            <div class="flow-node flow-no">LLM / CLU を検討</div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-branch-item">
+        <span class="flow-label no-label">No</span>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node flow-no">LLM / CLU を検討</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 6. Q&A Cost Factors ==================== -->
+<div class="section">
+  <h2><span class="icon">6.</span> Q&amp;A コスト要因</h2>
+  <p>Q40: Question Answering のコストに影響する要因と影響しない要因です。</p>
+
+  <div class="cost-grid">
+    <div class="cost-col affect">
+      <h4>コストに影響する</h4>
+      <ul>
+        <li>スループット（管理/運用トラフィック）</li>
+        <li>ナレッジベースのサイズと数</li>
+      </ul>
+    </div>
+    <div class="cost-col no-affect">
+      <h4>コストに影響しない</h4>
+      <ul>
+        <li>言語の数</li>
+        <li>Q&amp;Aペアの数</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 7. FAQ Import Data Types ==================== -->
+<div class="section">
+  <h2><span class="icon">7.</span> FAQ インポートで抽出されるデータ型</h2>
+  <p>Q41: FAQ ページからインポートする際に自動抽出されるデータの種類です。</p>
+
+  <ul class="checklist">
+    <li class="ok"><span class="mark">&cir;</span> 書式設定されたテキスト（見出し、太字など）</li>
+    <li class="ok"><span class="mark">&cir;</span> URL（ハイパーリンク）</li>
+    <li class="ok"><span class="mark">&cir;</span> 箇条書きリスト</li>
+    <li class="ok"><span class="mark">&cir;</span> 番号付きリスト</li>
+    <li class="ng"><span class="mark">&times;</span> 書式設定されていないテキスト（不正解！）</li>
+    <li class="ng"><span class="mark">&times;</span> 非構造化データ（不正解！）</li>
+  </ul>
+</div>
+
+<!-- ==================== 8. Warning Boxes ==================== -->
+<div class="section">
+  <h2><span class="icon">8.</span> 重要な警告ポイント</h2>
+
+  <div class="warning-box">
+    <div class="warn-icon">&#9888;</div>
+    <div class="warn-text">
+      queryType: "simple" ではワイルドカード検索は使えない！ ワイルドカード（*, ?）、正規表現、近接検索、ファジー検索を使うには queryType: "full"（Lucene構文）が必須。
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="warn-icon">&#9888;</div>
+    <div class="warn-text">
+      EntityLinkingSkill は Azure AI Search の組み込みスキル（Wikipediaリンク生成）。Custom WebApiSkill はカスタムスキルであり、組み込みスキルとは別物！ 混同しないこと。
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="warn-icon">&#9888;</div>
+    <div class="warn-text">
+      インデクサーの実行ステージ（ドキュメント解析 &rarr; フィールドマッピング &rarr; スキルセット実行 &rarr; 出力フィールドマッピング）は、リソース作成手順とは別物！ データソース作成やインデックス作成は「準備段階」であり、実行ステージには含まれない。
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 9. Quiz ==================== -->
+<div class="section">
+  <h2><span class="icon">9.</span> 確認クイズ</h2>
+  <p>理解度を確認しましょう。クリックして展開してください。</p>
+
+  <!-- Quiz 1 -->
+  <details>
+    <summary>Q1. インデクサーの初回実行ステージの正しい順序は？</summary>
+    <div class="quiz-body">
+      <ul class="choices">
+        <li>A. データソース作成 &rarr; インデックス作成 &rarr; スキルセット実行 &rarr; クエリ</li>
+        <li class="correct">B. ドキュメント解析 &rarr; フィールドマッピング &rarr; スキルセット実行 &rarr; 出力フィールドマッピング</li>
+        <li>C. スキルセット実行 &rarr; ドキュメント解析 &rarr; フィールドマッピング &rarr; インデックス作成</li>
+        <li>D. インデックス作成 &rarr; ドキュメント解析 &rarr; スキルセット実行 &rarr; データソース作成</li>
+      </ul>
+      <div class="answer-box">
+        <div class="ans-label">正解: B</div>
+        <div class="ans-explanation">
+          インデクサーの実行ステージは、ドキュメント解析（cracking）、フィールドマッピング、スキルセット実行、出力フィールドマッピングの4段階です。データソース作成やインデックス作成は準備段階であり、実行ステージには含まれません。
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 2 -->
+  <details>
+    <summary>Q2. ワイルドカード検索を使用するために必要な queryType は？</summary>
+    <div class="quiz-body">
+      <ul class="choices">
+        <li>A. queryType: "simple"</li>
+        <li class="correct">B. queryType: "full"</li>
+        <li>C. queryType: "semantic"</li>
+        <li>D. queryType: "wildcard"</li>
+      </ul>
+      <div class="answer-box">
+        <div class="ans-label">正解: B</div>
+        <div class="ans-explanation">
+          ワイルドカード検索（*, ?）はLucene構文の機能であり、queryType: "full" を指定する必要があります。"simple" では基本的なテキスト検索のみサポートされます。"wildcard" という queryType は存在しません。
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 3 -->
+  <details>
+    <summary>Q3. テキストからWikipedia記事へのリンクを生成する組み込みスキルは？</summary>
+    <div class="quiz-body">
+      <ul class="choices">
+        <li>A. EntityRecognitionSkill</li>
+        <li class="correct">B. EntityLinkingSkill</li>
+        <li>C. Custom WebApiSkill</li>
+        <li>D. KeyPhraseExtractionSkill</li>
+      </ul>
+      <div class="answer-box">
+        <div class="ans-label">正解: B</div>
+        <div class="ans-explanation">
+          EntityLinkingSkill はAzure AI Searchの組み込みスキルで、テキスト中のエンティティをWikipedia記事にリンクします。EntityRecognitionSkill はエンティティの認識・分類を行いますがリンクは生成しません。Custom WebApiSkill はカスタムスキルです。
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 4 -->
+  <details>
+    <summary>Q4. Question Answering が最も適切なシナリオはどれ？</summary>
+    <div class="quiz-body">
+      <ul class="choices">
+        <li>A. ユーザーごとに異なる動的な回答が必要な場合</li>
+        <li>B. リアルタイムデータに基づく分析が必要な場合</li>
+        <li class="correct">C. 静的なFAQに対して同じ回答を繰り返し提供する場合</li>
+        <li>D. 複雑な文脈理解と推論が必要な対話の場合</li>
+      </ul>
+      <div class="answer-box">
+        <div class="ans-label">正解: C</div>
+        <div class="ans-explanation">
+          Question Answering は、静的な情報源（FAQ等）から同じ回答を繰り返し提供するシナリオに最適です。動的な回答やユーザー固有の応答が必要な場合は、LLMやConversational Language Understanding（CLU）を検討すべきです。
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 5 -->
+  <details>
+    <summary>Q5. Question Answering のコストに影響しない要因はどれ？</summary>
+    <div class="quiz-body">
+      <ul class="choices">
+        <li>A. スループット（トラフィック量）</li>
+        <li>B. ナレッジベースのサイズ</li>
+        <li class="correct">C. サポートする言語の数</li>
+        <li>D. ナレッジベースの数</li>
+      </ul>
+      <div class="answer-box">
+        <div class="ans-label">正解: C</div>
+        <div class="ans-explanation">
+          Question Answering のコストはスループット（管理/運用トラフィック）とナレッジベースのサイズ・数によって決まります。サポートする言語の数はコストに影響しません。
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 6 -->
+  <details>
+    <summary>Q6. FAQ URLからインポート時に自動抽出されないデータ型は？</summary>
+    <div class="quiz-body">
+      <ul class="choices">
+        <li>A. 書式設定されたテキスト</li>
+        <li>B. URL（ハイパーリンク）</li>
+        <li>C. 箇条書きリスト</li>
+        <li class="correct">D. 書式設定されていないプレーンテキスト</li>
+      </ul>
+      <div class="answer-box">
+        <div class="ans-label">正解: D</div>
+        <div class="ans-explanation">
+          FAQ URLからのインポートでは、書式設定されたテキスト、URL、箇条書きリスト、番号付きリストが抽出されます。書式設定されていないプレーンテキストや非構造化データは自動抽出の対象外です。
+        </div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<footer>
+  AI-102 補強資料 | Azure AI Search &amp; Question Answering | 作成日: 2026-02-14
+</footer>
+
+</div>
+</body>
+</html>

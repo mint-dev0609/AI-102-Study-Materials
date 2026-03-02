@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生成AI 集中補強資料 - AI-102 (個人特化版)</title>
+<style>
+  :root {
+    --main: #c62828; --light: #ffebee; --dark: #b71c1c;
+    --red: #d32f2f; --light-red: #ffebee;
+    --green: #2e7d32; --light-green: #e8f5e9;
+    --blue: #1565c0; --light-blue: #e3f2fd;
+    --orange: #e65100; --light-orange: #fff3e0;
+    --purple: #6a1b9a; --light-purple: #f3e5f5;
+    --dark-text: #263238; --gray: #546e7a; --light-gray: #eceff1; --white: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: system-ui, -apple-system, 'Yu Gothic UI', 'Meiryo', sans-serif; background:#fafafa; color:var(--dark-text); line-height:1.8; }
+  .container { max-width:900px; margin:0 auto; padding:20px; }
+
+  header { background:linear-gradient(135deg,var(--main),var(--dark)); color:var(--white); padding:36px 0 28px; text-align:center; border-radius:0 0 18px 18px; box-shadow:0 4px 20px rgba(198,40,40,0.25); margin-bottom:32px; }
+  header h1 { font-size:1.7rem; letter-spacing:.04em; margin-bottom:6px; }
+  header .subtitle { font-size:.95rem; opacity:.9; }
+  header .score-drop { display:inline-block; background:#fff; color:var(--red); padding:4px 18px; border-radius:20px; font-weight:700; font-size:.9rem; margin-top:12px; }
+
+  .section { background:var(--white); border-radius:14px; padding:28px 26px; margin-bottom:28px; box-shadow:0 2px 12px rgba(0,0,0,.06); border-left:5px solid var(--main); }
+  .section.pattern-section { border-left:5px solid var(--purple); }
+  .section.deep-section { border-left:5px solid var(--blue); }
+  .section.trap-section { border-left:5px solid var(--orange); }
+  .section h2 { color:var(--main); font-size:1.25rem; margin-bottom:18px; padding-bottom:8px; border-bottom:2px solid var(--light); display:flex; align-items:center; gap:8px; }
+  .section.pattern-section h2 { color:var(--purple); border-bottom-color:var(--light-purple); }
+  .section.deep-section h2 { color:var(--blue); border-bottom-color:var(--light-blue); }
+  .section.trap-section h2 { color:var(--orange); border-bottom-color:var(--light-orange); }
+  .section h2 .num { background:var(--main); color:var(--white); width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0; }
+  .section.pattern-section h2 .num { background:var(--purple); }
+  .section.deep-section h2 .num { background:var(--blue); }
+  .section.trap-section h2 .num { background:var(--orange); }
+  .section h3 { font-size:1.05rem; color:var(--dark-text); margin:18px 0 10px; }
+
+  .persona-box { background:linear-gradient(135deg,#f3e5f5,#ede7f6); border:2px solid var(--purple); border-radius:14px; padding:22px 24px; margin-bottom:20px; }
+  .persona-box h3 { color:var(--purple); margin:0 0 12px; font-size:1.1rem; }
+  .persona-box .pattern-item { background:var(--white); border-radius:10px; padding:14px 16px; margin-bottom:10px; border-left:4px solid var(--purple); }
+  .persona-box .pattern-item:last-child { margin-bottom:0; }
+  .persona-box .pattern-label { font-weight:700; color:var(--purple); font-size:.95rem; }
+  .persona-box .pattern-detail { font-size:.88rem; color:var(--gray); margin-top:4px; }
+  .persona-box .pattern-evidence { font-size:.82rem; background:var(--light-purple); padding:6px 10px; border-radius:6px; margin-top:6px; display:inline-block; }
+
+  .analogy-box { background:linear-gradient(135deg,#e3f2fd,#e1f5fe); border:2px solid var(--blue); border-radius:14px; padding:22px 24px; margin:16px 0; }
+  .analogy-box h4 { color:var(--blue); font-size:1.05rem; margin-bottom:10px; }
+  .analogy-box .analogy-content { font-size:.92rem; }
+  .analogy-visual { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px; }
+  @media(max-width:640px){ .analogy-visual{grid-template-columns:1fr} }
+  .analogy-card { border-radius:12px; padding:18px 16px; text-align:center; }
+  .analogy-card h5 { font-size:.95rem; margin-bottom:8px; }
+  .analogy-card .items { font-size:.85rem; text-align:left; padding-left:16px; }
+  .analogy-card .items li { margin-bottom:3px; }
+
+  .think-box { background:#fff8e1; border:2px solid #f9a825; border-radius:12px; padding:18px 20px; margin:14px 0; }
+  .think-box h4 { color:#e65100; font-size:1rem; margin-bottom:8px; }
+  .think-box .thought { font-size:.9rem; color:var(--dark-text); }
+  .think-box .wrong-thought { background:var(--light-red); padding:8px 12px; border-radius:8px; margin:6px 0; font-size:.88rem; color:var(--red); }
+  .think-box .right-thought { background:var(--light-green); padding:8px 12px; border-radius:8px; margin:6px 0; font-size:.88rem; color:var(--green); }
+
+  .api-block { background:#263238; color:#eeffff; border-radius:12px; padding:22px 20px; font-family:'Consolas','Courier New',monospace; font-size:.85rem; line-height:1.8; overflow-x:auto; margin-top:8px; }
+  .api-block .comment { color:#78909c; }
+  .api-block .keyword { color:#c792ea; }
+  .api-block .string { color:#c3e88d; }
+  .api-block .url-part { color:#82aaff; }
+  .api-block .required { color:#ff5252; font-weight:700; }
+  .api-label { color:#ffcc80; font-weight:700; margin-bottom:4px; display:block; }
+
+  .comp-table { width:100%; border-collapse:collapse; font-size:.88rem; margin-top:8px; }
+  .comp-table th, .comp-table td { padding:10px 12px; border:1px solid #cfd8dc; text-align:center; vertical-align:middle; }
+  .comp-table thead th { background:var(--dark-text); color:var(--white); font-weight:600; }
+  .comp-table td:first-child { text-align:left; font-weight:600; background:var(--light-gray); }
+  .comp-table .yes { color:var(--green); font-weight:700; }
+  .comp-table .no { color:var(--red); font-weight:700; }
+
+  .alert-red { background:var(--light-red); border:2px solid var(--red); border-radius:10px; padding:14px 18px; margin-top:14px; font-weight:700; color:var(--red); font-size:.95rem; }
+  .alert-green { background:var(--light-green); border:2px solid var(--green); border-radius:10px; padding:14px 18px; margin-top:14px; font-weight:700; color:var(--green); font-size:.95rem; }
+  .alert-blue { background:var(--light-blue); border:2px solid var(--blue); border-radius:10px; padding:14px 18px; margin-top:14px; font-size:.9rem; }
+
+  .flow-steps { display:flex; align-items:center; justify-content:center; gap:0; padding:16px 0; flex-wrap:wrap; }
+  .flow-step { border-radius:14px; padding:16px 20px; text-align:center; font-weight:600; font-size:.9rem; min-width:160px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  .flow-step .step-num { display:block; font-size:1.8rem; font-weight:800; margin-bottom:4px; }
+  .flow-connector { font-size:1.5rem; color:var(--gray); font-weight:700; padding:0 8px; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; }
+  @media(max-width:640px){ .two-col{grid-template-columns:1fr} }
+  .col-box { border-radius:12px; padding:18px 16px; font-size:.88rem; }
+  .col-box h4 { font-size:1rem; margin-bottom:8px; }
+  .col-box ul { padding-left:20px; }
+  .col-box li { margin-bottom:4px; }
+
+  .strategy-cards { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:10px; }
+  @media(max-width:640px){ .strategy-cards{grid-template-columns:1fr} }
+  .scard { border-radius:12px; padding:16px; text-align:center; font-size:.88rem; }
+  .scard h4 { font-size:.95rem; margin-bottom:6px; }
+
+  .tag-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .tag { display:inline-block; padding:4px 14px; border-radius:20px; font-size:.82rem; font-weight:600; }
+  .tag-ok { background:var(--light-green); color:var(--green); border:1px solid var(--green); }
+  .tag-ng { background:var(--light-red); color:var(--red); border:1px solid var(--red); text-decoration:line-through; }
+
+  .timeline { position:relative; padding-left:40px; margin-top:12px; }
+  .timeline::before { content:''; position:absolute; left:14px; top:0; bottom:0; width:3px; background:var(--main); }
+  .tl-item { position:relative; margin-bottom:18px; padding:12px 16px; background:var(--white); border:1px solid #e0e0e0; border-radius:10px; font-size:.88rem; }
+  .tl-item::before { content:''; position:absolute; left:-33px; top:16px; width:14px; height:14px; border-radius:50%; background:var(--main); border:3px solid var(--white); box-shadow:0 0 0 2px var(--main); }
+  .tl-item.warning { border-color:var(--red); border-width:2px; }
+  .tl-item.warning::before { background:var(--red); box-shadow:0 0 0 2px var(--red); }
+
+  .quiz-item { margin-bottom:14px; }
+  .quiz-item summary { cursor:pointer; background:var(--light); border:1px solid #ef9a9a; border-radius:10px; padding:12px 16px; font-weight:600; font-size:.92rem; list-style:none; display:flex; align-items:center; gap:10px; transition:background .2s; }
+  .quiz-item summary:hover { background:#ffcdd2; }
+  .quiz-item summary::-webkit-details-marker { display:none; }
+  .quiz-item summary::before { content:"Q"; background:var(--main); color:var(--white); width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.78rem; flex-shrink:0; }
+  .quiz-item[open] summary { border-radius:10px 10px 0 0; border-bottom:none; }
+  .quiz-answer { background:var(--white); border:1px solid #ef9a9a; border-top:none; border-radius:0 0 10px 10px; padding:14px 16px; font-size:.88rem; }
+  .quiz-answer .correct-label { display:inline-block; background:var(--green); color:var(--white); padding:2px 12px; border-radius:10px; font-weight:700; font-size:.82rem; margin-bottom:6px; }
+  .quiz-answer .explain { color:var(--gray); margin-top:6px; font-size:.85rem; }
+
+  .keyword-map { display:grid; grid-template-columns:1fr auto 1fr; gap:6px; align-items:center; margin:8px 0; }
+  .keyword-map .kw { background:var(--light-blue); border:2px solid var(--blue); border-radius:10px; padding:10px; font-weight:700; text-align:center; font-size:.9rem; color:var(--blue); }
+  .keyword-map .arrow { font-size:1.2rem; color:var(--gray); text-align:center; }
+  .keyword-map .answer { background:var(--light-green); border:2px solid var(--green); border-radius:10px; padding:10px; font-weight:700; text-align:center; font-size:.9rem; color:var(--green); }
+
+  footer { text-align:center; padding:24px 0 16px; color:var(--gray); font-size:.78rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>生成AI 集中補強資料 (個人特化版)</h1>
+    <div class="subtitle">暗記ではなく理解する — あなたの思考パターンに基づいた教材</div>
+    <div class="score-drop">89% → 33% なぜ急落した？ その根本原因を解明する</div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ===== Section 0: 思考パターン分析 ===== -->
+<div class="section pattern-section">
+  <h2><span class="num">0</span>あなたの思考パターン分析</h2>
+
+  <div class="persona-box">
+    <h3>3回の試験から見えた「あなたの癖」</h3>
+
+    <div class="pattern-item">
+      <div class="pattern-label">癖①: 暗記依存 — 2回目で「答え」を覚えた</div>
+      <div class="pattern-detail">2回目で89%取れたのは、1回目の復習で「答え」を覚えたから。しかし3回目で問題の角度が変わると対応できなかった。これは概念を理解していない証拠。</div>
+      <div class="pattern-evidence">証拠: 同じ「DALL-E API」の問題なのに、聞かれ方が変わっただけで間違えた (Q19, Q20)</div>
+    </div>
+
+    <div class="pattern-item">
+      <div class="pattern-label">癖②: 「それっぽい」選択肢に引っかかる</div>
+      <div class="pattern-detail">「シンプルにする」はプログラマーとして直感的に正しそうに見える。しかしMicrosoftの公式ベストプラクティスは「わかりやすくする＝詳しく書く」。直感ではなく公式基準で判断する必要がある。</div>
+      <div class="pattern-evidence">証拠: Q15で「シンプルにする」を選択 — IT的に正しそうだが試験では不正解</div>
+    </div>
+
+    <div class="pattern-item">
+      <div class="pattern-label">癖③: プロセスの「なぜ」を考えていない</div>
+      <div class="pattern-detail">GPT-4のデプロイ手順を「3つのステップ」として覚えようとしているが、なぜカタログ選択が必要なのかを理解していない。理由がわかれば手順は自然に出てくる。</div>
+      <div class="pattern-evidence">証拠: Q14で「新しいサブスクリプション」という無関係な選択肢を選んだ</div>
+    </div>
+  </div>
+
+  <div class="alert-red">
+    この教材の目的: 「答え」を覚えるのではなく「なぜそうなるのか」を理解する。<br>
+    理解すれば、問い方が変わっても正解できる。
+  </div>
+</div>
+
+<!-- ===== Section 1: REST APIの根本理解 ===== -->
+<div class="section deep-section">
+  <h2><span class="num">1</span>REST APIの構造を「根本から」理解する (Q19, Q20)</h2>
+
+  <p style="font-size:.95rem;margin-bottom:16px">Q19とQ20を間違えた原因は「ヘッダーと本文に何が入るか」を暗記しようとしたこと。暗記ではなく、<strong>なぜそこに入るのか</strong>を理解すれば二度と間違えない。</p>
+
+  <div class="analogy-box">
+    <h4>アナロジー: REST API = 郵便</h4>
+    <div class="analogy-content">
+      APIリクエストは「手紙を送る」のと同じ構造を持っている。この対応関係を理解すれば、何がどこに入るか迷わなくなる。
+    </div>
+    <div class="analogy-visual">
+      <div class="analogy-card" style="background:var(--light-blue);border:2px solid var(--blue)">
+        <h5 style="color:var(--blue)">封筒の表面 = URL + ヘッダー</h5>
+        <p style="font-size:.85rem;margin-bottom:8px"><strong>配送に必要な情報だけ</strong>が書かれる</p>
+        <ul class="items">
+          <li><strong>宛先住所</strong> = リソース名 (どのサーバーへ？)</li>
+          <li><strong>受取人</strong> = デプロイ名 (どのモデルへ？)</li>
+          <li><strong>郵便番号</strong> = APIバージョン (どの窓口？)</li>
+          <li><strong>差出人の身分証</strong> = APIキー (認証情報)</li>
+        </ul>
+      </div>
+      <div class="analogy-card" style="background:var(--light-green);border:2px solid var(--green)">
+        <h5 style="color:var(--green)">手紙の中身 = ボディ (Body)</h5>
+        <p style="font-size:.85rem;margin-bottom:8px"><strong>実際にやってほしいこと</strong>が書かれる</p>
+        <ul class="items">
+          <li><strong>手紙の内容</strong> = prompt (何を生成して？)</li>
+          <li><strong>希望サイズ</strong> = size (オプション)</li>
+          <li><strong>品質指定</strong> = quality (オプション)</li>
+          <li><strong>何通欲しい</strong> = n (オプション)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="think-box">
+    <h4>あなたがQ19で間違えた思考過程</h4>
+    <div class="wrong-thought">
+      あなたの思考: 「DALL-Eのヘッダーに必要なもの… promptも画像生成に必要だからヘッダーに入るかも」<br>
+      → <strong>間違い!</strong> promptは「やってほしいこと」なので手紙の中身 = ボディに入る
+    </div>
+    <div class="right-thought">
+      正しい思考: 「ヘッダー/URLには<strong>配送情報</strong>しか入らない。promptは<strong>依頼内容</strong>だからボディ」<br>
+      → リソース名・デプロイ名・APIバージョンは全て「どこに届けるか」の情報
+    </div>
+  </div>
+
+  <div class="think-box">
+    <h4>あなたがQ20で間違えた思考過程</h4>
+    <div class="wrong-thought">
+      あなたの思考: 「HTTP本文に含めるプロパティ… APIバージョンも重要だから本文かも」<br>
+      → <strong>間違い!</strong> APIバージョンは「郵便番号」= どの窓口で処理するかの情報 → URL側
+    </div>
+    <div class="right-thought">
+      正しい思考: 「本文には<strong>生成指示</strong>だけ。配送情報はURL側。promptが唯一の必須プロパティ」
+    </div>
+  </div>
+
+  <h3>DALL-E APIの完全構造図</h3>
+  <div class="api-block">
+    <span class="api-label">==== 封筒の表面 (URL) ====</span>
+    <span class="keyword">POST</span> https://<span class="url-part">{リソース名}</span>.openai.azure.com<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;/openai/deployments/<span class="url-part">{デプロイ名}</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;/images/generations<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;?<span class="url-part">api-version={バージョン}</span><br><br>
+    <span class="api-label">==== 封筒に貼る認証シール (ヘッダー) ====</span>
+    api-key: <span class="string">{APIキー}</span><br>
+    Content-Type: <span class="string">application/json</span><br><br>
+    <span class="api-label">==== 手紙の中身 (ボディ) ====</span>
+    {<br>
+    &nbsp;&nbsp;<span class="required">"prompt"</span>: <span class="string">"描いてほしい内容"</span> <span class="comment">← 唯一の必須!</span><br>
+    &nbsp;&nbsp;<span class="comment">"size"</span>: <span class="string">"1024x1024"</span> <span class="comment">// オプション</span><br>
+    &nbsp;&nbsp;<span class="comment">"quality"</span>: <span class="string">"hd"</span> <span class="comment">// オプション</span><br>
+    &nbsp;&nbsp;<span class="comment">"n"</span>: <span class="string">1</span> <span class="comment">// オプション</span><br>
+    }
+  </div>
+
+  <h3>判断の原則: 迷ったらこう考える</h3>
+  <table class="comp-table">
+    <thead><tr><th>質問</th><th>答え</th><th>場所</th></tr></thead>
+    <tbody>
+      <tr><td>「どこに送る？」</td><td>リソース名、デプロイ名</td><td style="background:var(--light-blue)" class="yes">URL</td></tr>
+      <tr><td>「どのバージョン？」</td><td>api-version</td><td style="background:var(--light-blue)" class="yes">URLクエリ</td></tr>
+      <tr><td>「誰？(認証)」</td><td>api-key</td><td style="background:var(--light-blue)" class="yes">ヘッダー</td></tr>
+      <tr><td>「何をして？」</td><td>prompt, size, quality, n</td><td style="background:var(--light-green)" class="yes">ボディ</td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert-green">
+    <strong>判断基準:</strong> その情報は「配送」のため？ → URL/ヘッダー。「依頼内容」のため？ → ボディ。<br>
+    これはDALL-Eだけでなく、<strong>全てのAzure REST API</strong>に当てはまるルール。
+  </div>
+</div>
+
+<!-- ===== Section 2: GPT-4デプロイの「なぜ」 ===== -->
+<div class="section deep-section">
+  <h2><span class="num">2</span>GPT-4デプロイ: 各ステップは「なぜ」必要か？ (Q14)</h2>
+
+  <p style="font-size:.95rem;margin-bottom:16px">手順を「Foundry→カタログ→デプロイ」と暗記するのではなく、<strong>各ステップが存在する理由</strong>を理解する。理由がわかれば手順は自然に出てくる。</p>
+
+  <div class="analogy-box">
+    <h4>アナロジー: レストランで食事を注文するのと同じ</h4>
+    <div class="analogy-content">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:10px">
+        <div style="background:var(--light-blue);border:2px solid var(--blue);border-radius:12px;padding:16px;text-align:center">
+          <div style="font-size:1.5rem;margin-bottom:6px">1</div>
+          <strong style="color:var(--blue)">レストランに入る</strong>
+          <div style="font-size:.82rem;color:var(--gray);margin-top:6px">= Foundry リソースをプロビジョニング</div>
+          <div style="font-size:.8rem;margin-top:8px;background:var(--white);padding:6px 8px;border-radius:6px">
+            <strong>なぜ？</strong> まず「場所」がないと何も始まらない。サーバーとAPIエンドポイントの器を作る。
+          </div>
+        </div>
+        <div style="background:#fff9c4;border:3px solid #f9a825;border-radius:12px;padding:16px;text-align:center">
+          <div style="font-size:1.5rem;margin-bottom:6px">2</div>
+          <strong style="color:var(--orange)">メニューから選ぶ</strong>
+          <div style="font-size:.82rem;color:var(--orange);margin-top:6px;font-weight:700">= カタログからGPT-4を選択</div>
+          <div style="font-size:.8rem;margin-top:8px;background:var(--white);padding:6px 8px;border-radius:6px">
+            <strong>なぜ？</strong> Azure Foundryには何十種類ものモデルがある。<strong>どのモデルを使うか選ぶ</strong>必要がある。
+          </div>
+        </div>
+        <div style="background:var(--light-green);border:2px solid var(--green);border-radius:12px;padding:16px;text-align:center">
+          <div style="font-size:1.5rem;margin-bottom:6px">3</div>
+          <strong style="color:var(--green)">注文を確定する</strong>
+          <div style="font-size:.82rem;color:var(--gray);margin-top:6px">= GPT-4をデプロイ</div>
+          <div style="font-size:.8rem;margin-top:8px;background:var(--white);padding:6px 8px;border-radius:6px">
+            <strong>なぜ？</strong> 選んだモデルを実際に使えるように起動する。これでAPIエンドポイントが使える。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="think-box">
+    <h4>あなたがQ14で間違えた思考過程</h4>
+    <div class="wrong-thought">
+      あなたの思考: 「デプロイに必要なもの… 新しいAzureサブスクリプションも必要かも」<br>
+      → <strong>なぜ間違い？</strong> サブスクリプションはAzureの契約単位。既に持っているなら新しく作る理由がない。レストランに入るのに「新しい会員カード」は不要。
+    </div>
+    <div class="right-thought">
+      正しい判断: 「カタログ選択が必要なのは、Foundryが<strong>モデルのマーケットプレイス</strong>だから。買い物する前に商品を選ぶのは当然」
+    </div>
+  </div>
+
+  <h3>なぜこれ以外のステップは不要なのか</h3>
+  <div class="two-col">
+    <div class="col-box" style="background:var(--light-red);border:2px solid var(--red)">
+      <h4 style="color:var(--red)">不要なもの</h4>
+      <ul>
+        <li><strong>新しいサブスクリプション</strong> — 既存のサブスクリプションにFoundryリソースを作れる</li>
+        <li><strong>仮想マシン(VM)のセットアップ</strong> — Foundryはマネージドサービス。インフラ管理はAzureがやる</li>
+        <li><strong>DALL-Eの使用</strong> — GPT-4を使いたいのにDALL-Eは関係ない</li>
+      </ul>
+    </div>
+    <div class="col-box" style="background:var(--light-green);border:2px solid var(--green)">
+      <h4 style="color:var(--green)">不要と判断する思考法</h4>
+      <ul>
+        <li>「これは<strong>今の目的</strong>に必要か？」と自問する</li>
+        <li>目的 = GPT-4を使えるようにすること</li>
+        <li>サブスクリプション → 既にある前提</li>
+        <li>VM → マネージドだから不要</li>
+        <li>DALL-E → 別のモデル、関係なし</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Section 3: プロンプトエンジニアリングの罠 ===== -->
+<div class="section trap-section">
+  <h2><span class="num">3</span>罠: 「シンプルにする」が正解に見える理由 (Q15)</h2>
+
+  <p style="font-size:.95rem;margin-bottom:16px">プログラマーとして「シンプル・イズ・ベスト」は正しい信念。しかしプロンプトエンジニアリングでは<strong>逆</strong>。なぜか？</p>
+
+  <div class="think-box">
+    <h4>あなたの直感 vs Microsoftの回答</h4>
+    <div class="wrong-thought">
+      <strong>あなたの直感:</strong> 「プロンプトはシンプルな方がAIに伝わりやすいはず」<br>
+      → プログラミングでは正しい考え方。しかしAIは人間のように文脈を解釈する。
+    </div>
+    <div class="right-thought">
+      <strong>AIへの指示の現実:</strong> AIはコードではなく「人間」に近い。人間に仕事を頼む時「シンプルに」と言ったら、何をすればいいかわからない。<strong>詳しく、具体的に、正しい順序で</strong>伝えた方が良い結果が出る。
+    </div>
+  </div>
+
+  <h3>3つのベストプラクティスとその理由</h3>
+  <div class="strategy-cards">
+    <div class="scard" style="background:var(--light-green);border:2px solid var(--green)">
+      <h4 style="color:var(--green)">わかりやすくする</h4>
+      <div style="font-size:.85rem;margin-top:8px;text-align:left">
+        <strong>なぜ？</strong> AIは曖昧な指示を「一番ありがちな解釈」で処理する。類推や説明を使って意図を明確にすれば、想定通りの出力が得られる。
+      </div>
+    </div>
+    <div class="scard" style="background:var(--light-blue);border:2px solid var(--blue)">
+      <h4 style="color:var(--blue)">具体的にする</h4>
+      <div style="font-size:.85rem;margin-top:8px;text-align:left">
+        <strong>なぜ？</strong> 「良い文章を書いて」より「3段落で技術的なブログ記事を書いて」の方が期待通りの結果が出る。<strong>解釈の余地を減らす</strong>。
+      </div>
+    </div>
+    <div class="scard" style="background:#fff9c4;border:3px solid #f9a825">
+      <h4 style="color:var(--orange)">順序が重要</h4>
+      <div style="font-size:.85rem;margin-top:8px;text-align:left">
+        <strong>なぜ？</strong> LLMは入力をトークン列として順に処理する。最初に出した指示がコンテキストを作り、後の情報の解釈に影響する。<strong>重要な指示は先に</strong>。
+      </div>
+    </div>
+  </div>
+
+  <h3>なぜ「シンプルにする」「最小限にする」は不正解か</h3>
+  <div style="background:var(--light-red);border:2px solid var(--red);border-radius:12px;padding:18px;margin-top:10px">
+    <table style="width:100%;font-size:.88rem;border-collapse:collapse">
+      <tr>
+        <td style="padding:8px;border-bottom:1px solid #ef9a9a;width:30%"><strong style="color:var(--red)">「シンプルにする」</strong></td>
+        <td style="padding:8px;border-bottom:1px solid #ef9a9a">プロンプトを短くすると、AIは文脈不足で「推測」する。推測は間違いの元。プロンプトは<strong>必要な情報を全て含む</strong>べき。</td>
+      </tr>
+      <tr>
+        <td style="padding:8px"><strong style="color:var(--red)">「最小限にする」</strong></td>
+        <td style="padding:8px">同じ理由。最小限の情報では、AIが意図を正しく解釈できない。</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="alert-green">
+    <strong>プログラマーの常識を試験で使わない:</strong> コードは「シンプルが良い」。でもAIへの指示は「詳しく・具体的に・順序を考えて」。<br>
+    この違いを意識するだけで、プロンプト系の問題は全て解ける。
+  </div>
+</div>
+
+<!-- ===== Section 4: 試験テクニック — 初見問題への対処 ===== -->
+<div class="section trap-section">
+  <h2><span class="num">4</span>試験テクニック: 初見問題で慌てない方法</h2>
+
+  <p style="font-size:.95rem;margin-bottom:16px">2回目89%→3回目33%の急落は、「見たことない問題」が出た時にパニックになった可能性がある。初見問題への対処法を身につける。</p>
+
+  <h3>ステップ1: キーワードを拾う</h3>
+  <p style="font-size:.9rem;margin-bottom:10px">問題文の中から<strong>技術的なキーワード</strong>を見つけ、それが指し示すサービスや概念を特定する。</p>
+
+  <div class="keyword-map">
+    <div class="kw">HTTPヘッダー / URL</div>
+    <div class="arrow">→</div>
+    <div class="answer">接続情報 (リソース名, デプロイ名, APIバージョン)</div>
+  </div>
+  <div class="keyword-map">
+    <div class="kw">HTTP本文 / Body</div>
+    <div class="arrow">→</div>
+    <div class="answer">依頼内容 (prompt, size, quality)</div>
+  </div>
+  <div class="keyword-map">
+    <div class="kw">デプロイ / 展開</div>
+    <div class="arrow">→</div>
+    <div class="answer">リソース → カタログ選択 → デプロイの3ステップ</div>
+  </div>
+  <div class="keyword-map">
+    <div class="kw">ベストプラクティス / 戦略</div>
+    <div class="arrow">→</div>
+    <div class="answer">わかりやすく・具体的に・順序が重要</div>
+  </div>
+
+  <h3>ステップ2: 消去法で排除する</h3>
+  <div class="think-box">
+    <h4>消去法の使い方</h4>
+    <div class="thought">
+      <strong>まず明らかに間違いな選択肢を消す:</strong>
+      <ol style="padding-left:20px;margin-top:6px;font-size:.88rem">
+        <li>「目的と無関係な選択肢」を消す (GPT-4の問題にDALL-E)</li>
+        <li>「前提条件が既に満たされている選択肢」を消す (サブスクリプションは既にある)</li>
+        <li>「レイヤーが違う選択肢」を消す (APIキーはヘッダー、promptはボディ)</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Section 5: 他のトピック（正解した問題の深い理解） ===== -->
+<div class="section">
+  <h2><span class="num">5</span>正解した問題も「なぜ」を確認する</h2>
+
+  <h3>モデルバージョン管理 (Q13) — 「自動更新OFF」でも安心できない理由</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <strong>デプロイ時</strong>: 最新バージョンのモデルを選択<br>
+      <span style="font-size:.82rem;color:var(--gray)">この時点のバージョンで固定される</span>
+    </div>
+    <div class="tl-item">
+      <strong>自動更新をOFFに</strong>: 手動制御に切り替え<br>
+      <span style="font-size:.82rem;color:var(--gray)">新バージョンが出ても自動では変わらない</span>
+    </div>
+    <div class="tl-item warning">
+      <strong style="color:var(--red)">提供終了日に到達!</strong><br>
+      自動更新OFFでも<strong>強制アップグレード</strong>される。Microsoftがサポートを終了するため。<br>
+      <span style="font-size:.82rem">→ Windows 7のサポート終了と同じ仕組み</span>
+    </div>
+  </div>
+  <div class="alert-blue">
+    <strong>理解のポイント:</strong> 自動更新OFFは「<strong>日常の更新を止める</strong>」だけ。製品自体のサポートが終わる日は止められない。
+  </div>
+
+  <h3>システムメッセージ (Q12) — 「何を制御しているか」</h3>
+  <div class="two-col">
+    <div class="col-box" style="background:var(--light-green);border:2px solid var(--green)">
+      <h4 style="color:var(--green)">システムメッセージ = AIの「人格設定」</h4>
+      <ul>
+        <li><strong>ペルソナを定義</strong> — 「あなたは丁寧な顧客対応AIです」</li>
+        <li><strong>ルールを定義</strong> — 「政治的な話題には回答しないでください」</li>
+      </ul>
+    </div>
+    <div class="col-box" style="background:var(--light-red);border:2px solid var(--red)">
+      <h4 style="color:var(--red)">システムメッセージではないもの</h4>
+      <ul>
+        <li>ユーザーの質問を処理する → ユーザーメッセージの役割</li>
+        <li>temperature等のAPI設定 → コード側で設定</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>RAG — ベクター検索 (Q16) と サポートファイル形式 (Q42)</h3>
+  <div class="think-box">
+    <h4>なぜベクター検索が必要か？</h4>
+    <div class="thought">
+      通常のキーワード検索は「りんご」で検索すると「りんご」という文字が含まれる文書しか見つからない。<br>
+      ベクター検索は「果物」「フルーツ」「アップル」も見つけられる。<strong>意味的に近いもの</strong>を発見できる。
+    </div>
+  </div>
+
+  <h3>対応ファイル形式</h3>
+  <div class="tag-row">
+    <span class="tag tag-ok">TXT</span>
+    <span class="tag tag-ok">MD</span>
+    <span class="tag tag-ok">HTML</span>
+    <span class="tag tag-ok">PDF</span>
+    <span class="tag tag-ok">Word</span>
+    <span class="tag tag-ok">PowerPoint</span>
+    <span class="tag tag-ng">ZIP</span>
+    <span class="tag tag-ng">XML</span>
+  </div>
+  <div style="font-size:.85rem;color:var(--gray);margin-top:6px">
+    <strong>覚え方:</strong> 「人間が読めるドキュメント形式」は全てOK。「機械用の形式」(ZIP=圧縮, XML=データ記述)は不可。
+  </div>
+
+  <h3>Content Safety & ネットワーク (Q6, Q7)</h3>
+  <div class="two-col">
+    <div class="col-box" style="background:var(--light-blue);border:2px solid var(--blue)">
+      <h4 style="color:var(--blue)">Q6: Content Safety → Blob Storage</h4>
+      <ol style="padding-left:20px;font-size:.88rem">
+        <li><strong>システム割り当て</strong>マネージドIDを有効化</li>
+        <li>ストレージBlobデータ閲覧者ロールを付与</li>
+      </ol>
+      <div style="font-size:.82rem;color:var(--red);margin-top:8px">注意: 「ユーザー割り当て」ではなく「<strong>システム割り当て</strong>」!</div>
+    </div>
+    <div class="col-box" style="background:var(--light-purple);border:2px solid var(--purple)">
+      <h4 style="color:var(--purple)">Q7: サブスクリプション限定</h4>
+      <ol style="padding-left:20px;font-size:.88rem">
+        <li>ネットワークアクセスを<strong>無効</strong>に</li>
+        <li><strong>プライベートエンドポイント</strong>を構成</li>
+      </ol>
+      <div style="font-size:.82rem;color:var(--gray);margin-top:8px">「すべてのネットワーク許可」= インターネットに公開 → NG</div>
+    </div>
+  </div>
+
+  <h3>DALL-E画像パラメータ (Q17)</h3>
+  <div class="two-col">
+    <div class="col-box" style="background:var(--light-green);border:2px solid var(--green)">
+      <h4 style="color:var(--green)">品質に影響する</h4>
+      <ul>
+        <li><strong>quality: "hd"</strong> — 細部の精度とバランス向上</li>
+        <li><strong>size: "1024x1792"</strong> — ピクセル数が多い = 高解像度</li>
+      </ul>
+    </div>
+    <div class="col-box" style="background:var(--light-red);border:2px solid var(--red)">
+      <h4 style="color:var(--red)">品質に影響しない</h4>
+      <ul>
+        <li><strong>n</strong> — 何枚作るかは品質と無関係</li>
+        <li><strong>output_format</strong> — PNG/JPEGの違いは品質ではなく形式</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Section 6: 応用クイズ ===== -->
+<div class="section">
+  <h2><span class="num">6</span>応用クイズ — 問われ方を変えても答えられるか？</h2>
+  <p style="font-size:.9rem;margin-bottom:16px;color:var(--gray)">試験では同じ概念が違う角度から問われる。暗記ではなく理解を確認するクイズ。</p>
+
+  <details class="quiz-item">
+    <summary>DALL-E APIで「どのモデルにリクエストを送るか」を指定する情報は、リクエストのどこに含まれる？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>URL内のデプロイ名</strong>
+      <div class="explain">「どのモデルに送るか」は配送情報 = URL。ボディではない。<br>URLパターン: /openai/deployments/<strong>{deployment-name}</strong>/images/generations</div>
+    </div>
+  </details>
+
+  <details class="quiz-item">
+    <summary>Azure OpenAIのAPIで、リクエスト本文に唯一「必須」のプロパティは何か？またそれが本文にある理由は？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>prompt</strong>
+      <div class="explain">promptは「AIにやってほしいこと」= 依頼内容。手紙の中身に書く。URLやヘッダーには「どこに届けるか」の情報しか入らない。</div>
+    </div>
+  </details>
+
+  <details class="quiz-item">
+    <summary>プロンプトエンジニアリングで「背景情報を先に、質問を後に書く」ことが推奨される理由は？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>「順序が重要」— LLMは入力を順に処理するため、先に出した情報がコンテキストを形成し、後の解釈に影響する</strong>
+      <div class="explain">背景情報→質問の順序にすると、AIは背景を踏まえて質問に回答できる。逆だと、背景なしで質問を解釈しようとしてしまう。</div>
+    </div>
+  </details>
+
+  <details class="quiz-item">
+    <summary>GPT-4のデプロイで「カタログからモデルを選択」が必要な理由は？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>Azure Foundryは複数のモデル(GPT-4, GPT-3.5, DALL-Eなど)を提供するマーケットプレイスであり、使いたいモデルを明示的に選ぶ必要がある</strong>
+      <div class="explain">リソースを作っただけでは「器」しかない。メニューから料理を選ぶように、カタログからモデルを選ばないとデプロイできない。</div>
+    </div>
+  </details>
+
+  <details class="quiz-item">
+    <summary>「api-version」がURLクエリパラメータに含まれ、本文に含まれない理由は？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>api-versionは「APIの窓口のバージョン」であり、依頼内容ではなく接続先の指定情報だから</strong>
+      <div class="explain">本文は「何を作って」という依頼内容のみ。APIバージョンは「どの窓口で受け付けるか」のルーティング情報で、サーバー側が最初に読む必要がある。だからURLに含める。</div>
+    </div>
+  </details>
+
+  <details class="quiz-item">
+    <summary>自動更新を無効にしたGPT-3.5-Turboが突然新バージョンに変わった。原因は？</summary>
+    <div class="quiz-answer">
+      <span class="correct-label">正解</span>
+      <strong>使用中のモデルバージョンが提供終了日に達し、強制アップグレードされた</strong>
+      <div class="explain">自動更新OFFは「通常の更新を止める」だけ。モデルの提供終了(サポート終了)は止められない。事前に提供終了日を確認し、移行計画を立てるべき。</div>
+    </div>
+  </details>
+</div>
+
+</div>
+
+<footer>
+  AI-102 3回目試験 弱点克服シリーズ | 生成AI集中補強 (個人特化版)<br>
+  暗記ではなく理解 — 問われ方が変わっても答えられる力を身につける
+</footer>
+
+</body>
+</html>

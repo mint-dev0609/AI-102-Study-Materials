@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>補強_15: ナレッジマイニング補強 + Q40以降 用語完全ガイド</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1117;color:#c9d1d9;font-family:system-ui,'Yu Gothic UI','Meiryo',sans-serif;line-height:1.8;padding:20px 16px 60px}
+.container{max-width:900px;margin:0 auto}
+h1{font-size:1.8rem;color:#fff;text-align:center;margin-bottom:4px}
+.subtitle{text-align:center;color:#5c6bc0;font-size:1rem;margin-bottom:30px}
+h2{font-size:1.3rem;color:#7986cb;margin:40px 0 16px;padding-bottom:8px;border-bottom:2px solid #21262d}
+h3{font-size:1.1rem;color:#9fa8da;margin:24px 0 12px}
+
+.alert-box{background:linear-gradient(135deg,#1a1a3d,#0d1117);border:2px solid #5c6bc0;border-radius:12px;padding:20px 24px;margin:20px 0}
+.alert-box h3{color:#5c6bc0;margin-top:0}
+
+.think-box{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:18px;margin:14px 0}
+.think-wrong{border-left:4px solid #f85149}
+.think-right{border-left:4px solid #3fb950}
+.think-label{font-size:.78rem;font-weight:700;margin-bottom:6px}
+.think-label.wrong{color:#f85149}
+.think-label.right{color:#3fb950}
+
+.analogy-box{background:linear-gradient(135deg,#0d1f3c,#0d1117);border:2px solid #5c6bc0;border-radius:12px;padding:20px 24px;margin:18px 0}
+.analogy-box h4{color:#7986cb;margin-bottom:10px;font-size:1rem}
+
+.compare-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
+.compare-table th{background:#21262d;color:#7986cb;padding:10px 14px;text-align:left;font-weight:600}
+.compare-table td{padding:10px 14px;border-bottom:1px solid #21262d}
+.compare-table tr:nth-child(even) td{background:#161b2288}
+.compare-table .highlight{color:#f0e68c;font-weight:700}
+.compare-table .correct{color:#3fb950;font-weight:700}
+.compare-table .wrong{color:#f85149;font-weight:700}
+
+.keyword-box{display:inline-block;background:#5c6bc022;border:1px solid #5c6bc0;border-radius:6px;padding:3px 10px;margin:3px;font-size:.85rem;color:#7986cb}
+
+.vocab-section{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin:16px 0}
+.vocab-term{font-weight:700;color:#9fa8da;font-size:1rem}
+.vocab-reading{color:#8b949e;font-size:.82rem;margin-left:8px}
+.vocab-def{margin-top:6px;padding-left:16px;border-left:3px solid #30363d}
+.vocab-example{color:#8b949e;font-size:.85rem;font-style:italic;margin-top:4px}
+
+.quiz-section{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin:16px 0}
+.quiz-q{font-weight:700;color:#fff;margin-bottom:12px}
+details{margin:10px 0}
+details summary{cursor:pointer;color:#7986cb;font-weight:600;padding:6px 0;user-select:none}
+details summary:hover{color:#9fa8da}
+details .answer{padding:12px 16px;background:#0d1117;border-radius:8px;margin-top:8px;border:1px solid #21262d}
+
+.section-num{display:inline-block;background:#5c6bc0;color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:middle}
+
+.flow-diagram{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px;margin:16px 0;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.5;color:#8b949e;overflow-x:auto;white-space:pre}
+
+.pattern-card{background:#161b22;border-radius:10px;padding:16px 20px;margin:12px 0;border:1px solid #30363d}
+.pattern-card strong{color:#fff}
+
+.tip-box{background:linear-gradient(135deg,#0d2818,#0d1117);border:2px solid #3fb950;border-radius:12px;padding:18px 22px;margin:18px 0}
+.tip-box h4{color:#3fb950;margin-bottom:8px}
+
+.deep-dive{background:linear-gradient(135deg,#1a1a3d,#0d1117);border:2px solid #7986cb;border-radius:12px;padding:20px 24px;margin:20px 0}
+.deep-dive h4{color:#9fa8da;margin-bottom:12px;font-size:1.05rem}
+
+a{color:#7986cb;text-decoration:none}
+a:hover{text-decoration:underline}
+.back-link{display:inline-block;margin-bottom:20px;color:#8b949e;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="補強_00_ダッシュボード.html" class="back-link">&larr; ダッシュボードに戻る</a>
+
+<h1>補強_15: ナレッジマイニング補強</h1>
+<div class="subtitle">スキル名・モデル名の正確な区別 + Q40以降 用語完全ガイド</div>
+
+<!-- ===== Section 0: Overview ===== -->
+<h2><span class="section-num">0</span>4回目のナレッジマイニング分野の分析</h2>
+
+<div class="alert-box">
+<h3>10問中3問ミス (70%): スキル名とモデル名の混同</h3>
+<p>正解した問題も含め、Q40以降は問題文自体が難しかった。<br>
+ミスの原因は全て<strong>「似た名前のスキル/モデルの取り違え」</strong>。<br>
+さらにQ43は正解したが内容を理解できていなかったので、ここで根本から解説する。</p>
+</div>
+
+<!-- ===== Section 1: Q43 Deep Dive - Custom Skill / WebApiSkill ===== -->
+<h2><span class="section-num">1</span>Q43 詳細解説 — カスタムスキルと @odata.type の全貌</h2>
+
+<h3>まず「問題文が何を聞いているか」を日本語で整理</h3>
+
+<div class="deep-dive">
+<h4>Q43 の問題文を分解する</h4>
+<p>
+<strong>状況:</strong><br>
+- 「カスタム検索を実行する App1 という Web アプリ」がある<br>
+→ あなたは既に<strong>独自の検索機能</strong>を持つWebアプリを持っている<br><br>
+<strong>やりたいこと:</strong><br>
+- 「Azure AI 検索のソリューション」を構築している<br>
+- 「App1 をカスタムスキルとして含める」<br>
+→ Azure AI Search のパイプラインの中で、<strong>App1 (自分のWebアプリ) を呼び出したい</strong><br><br>
+<strong>質問:</strong><br>
+- 「App1 を呼び出すには、どの @odata.type を使用する必要がありますか?」<br>
+→ パイプライン設定で、<strong>どのスキルの種類名を指定するか</strong>
+</p>
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 工場の組み立てライン</h4>
+<p>
+Azure AI Search の<strong>スキルセット</strong> = 工場の組み立てライン<br><br>
+ラインには「組み込み機械」がある:<br>
+- 翻訳機 (TranslationSkill)<br>
+- 文字読み取り機 (OCRSkill)<br>
+- 個人情報検出機 (PIIDetectionSkill)<br>
+- エンティティリンク機 (EntityLinkingSkill)<br><br>
+でも、<strong>自社製の特殊な検査機</strong> (App1) もラインに入れたい!<br>
+→ 「外部機械の接続口」を使う = <strong>WebApiSkill</strong><br><br>
+<code>@odata.type</code> = <strong>「この接続口はどの種類の機械か」を示す名札</strong><br>
+→ <code>Microsoft.Skills.Custom.WebApiSkill</code> = 「外部Web API呼び出し用の接続口」
+</p>
+</div>
+
+<h3>@odata.type とは何か</h3>
+<div class="vocab-section">
+<div class="vocab-term">@odata.type <span class="vocab-reading">(OData タイプ)</span></div>
+<div class="vocab-def">
+Azure AI Search のスキルセット定義 (JSON) で使う<strong>スキルの種類を識別する文字列</strong>。<br>
+「このスキルはどういう機能を持つか」をシステムに教えるための<strong>ラベル</strong>。
+<div class="vocab-example">
+例: JSON 定義ファイルの中で以下のように書く<br>
+<code>{</code><br>
+<code>  "@odata.type": "Microsoft.Skills.Custom.WebApiSkill",</code><br>
+<code>  "uri": "https://app1.example.com/api/search",</code><br>
+<code>  ...</code><br>
+<code>}</code>
+</div>
+</div>
+</div>
+
+<h3>Azure AI Search の全スキル分類</h3>
+<table class="compare-table">
+<thead>
+<tr><th>カテゴリ</th><th>@odata.type</th><th>機能</th></tr>
+</thead>
+<tbody>
+<tr><td rowspan="5"><strong>テキスト系</strong></td>
+<td>Microsoft.Skills.Text.V3.<strong>EntityLinkingSkill</strong></td><td>エンティティを検出し<strong>Wikipedia記事にリンク</strong></td></tr>
+<tr><td>Microsoft.Skills.Text.<strong>PIIDetectionSkill</strong></td><td>個人情報 (PII) を検出</td></tr>
+<tr><td>Microsoft.Skills.Text.<strong>KeyPhraseExtractionSkill</strong></td><td>キーフレーズ抽出</td></tr>
+<tr><td>Microsoft.Skills.Text.<strong>EntityRecognitionSkill</strong></td><td>エンティティ認識 (人名、場所等)</td></tr>
+<tr><td>Microsoft.Skills.Text.<strong>TranslationSkill</strong></td><td>テキスト翻訳</td></tr>
+<tr><td><strong>画像系</strong></td>
+<td>Microsoft.Skills.Vision.<strong>OcrSkill</strong></td><td>画像からテキスト抽出 (OCR)</td></tr>
+<tr><td style="background:#1a1a3d"><strong>カスタム</strong></td>
+<td style="background:#1a1a3d" class="correct">Microsoft.Skills.<strong>Custom.WebApiSkill</strong></td><td style="background:#1a1a3d" class="correct">外部Web APIを呼び出す</td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<h4>Q43 の判断ポイント</h4>
+<p>
+「App1 を<strong>カスタムスキル</strong>として含める」→ App1 は自作のWebアプリ<br>
+→ Azure AI Search が App1 に HTTP リクエストを送って結果を受け取る<br>
+→ <strong>WebApiSkill</strong> (Web API を呼び出すスキル) が正解<br><br>
+名前に <code>Custom</code> が入っている唯一のスキル = <code>Microsoft.Skills.<strong>Custom</strong>.WebApiSkill</code>
+</p>
+</div>
+
+<!-- ===== Section 2: Q45 EntityLinkingSkill vs PIIDetectionSkill ===== -->
+<h2><span class="section-num">2</span>EntityLinkingSkill vs PIIDetectionSkill — 「Wikipedia」がキーワード</h2>
+
+<h3>Q45 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「Wikipedia 記事へのリンクを生成する」→ テキスト分析系のスキル<br>
+→ PIIDetectionSkill はテキストを分析するスキル → これかな<br>
+→ <strong>PIIDetectionSkill</strong> を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. 「Wikipedia 記事への<strong>リンク</strong>を生成する」→ <strong>リンク</strong> = <strong>Linking</strong><br>
+2. Entity<strong>Linking</strong>Skill → エンティティを外部知識 (Wikipedia) に<strong>リンク</strong>する<br>
+3. PIIDetectionSkill → PII (個人情報) を<strong>検出</strong>する → Wikipediaとは無関係
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 辞書の2つの使い方</h4>
+<p>
+<strong>EntityLinkingSkill</strong> = 「<strong>百科事典で調べる</strong>」<br>
+→ テキスト中の「東京タワー」を見つけて → Wikipedia の「東京タワー」ページにリンク<br>
+→ <span style="color:#f0e68c">「Wikipedia」が出てきたら EntityLinkingSkill 一択!</span><br><br>
+<strong>PIIDetectionSkill</strong> = 「<strong>個人情報チェッカー</strong>」<br>
+→ テキスト中の「田中太郎 090-1234-5678」を見つけて → 「これは個人情報です」と警告<br>
+→ 名前、電話番号、メールアドレス、クレジットカード番号などを検出
+</p>
+</div>
+
+<table class="compare-table">
+<thead>
+<tr><th>スキル</th><th>やること</th><th>キーワード</th></tr>
+</thead>
+<tbody>
+<tr><td class="correct">EntityLinkingSkill</td><td>エンティティを検出し、<strong>Wikipediaにリンク</strong></td><td class="highlight">「Wikipedia」「リンク生成」</td></tr>
+<tr><td>PIIDetectionSkill</td><td><strong>個人情報</strong>を検出・マスク</td><td>「個人情報」「PII」「マスク」</td></tr>
+<tr><td>EntityRecognitionSkill</td><td>エンティティの<strong>種類</strong>を認識</td><td>「人名」「場所」「組織」の分類</td></tr>
+<tr><td>KeyPhraseExtractionSkill</td><td><strong>キーフレーズ</strong>を抽出</td><td>「主要な概念」「キーワード」</td></tr>
+</tbody>
+</table>
+
+<!-- ===== Section 3: Q49 Layout vs General Document Model ===== -->
+<h2><span class="section-num">3</span>レイアウトモデル vs 一般ドキュメントモデル — 最も紛らわしい区別</h2>
+
+<h3>Q49 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「キーと値のペア、選択マーク、テーブルを抽出」<br>
+→ テーブルと選択マーク → 前回 (3回目Q48) でレイアウトモデルが正解だった<br>
+→ <strong>レイアウトモデル</strong>を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. 「<strong>キーと値のペア</strong>」が含まれている → これが決定的な判断材料<br>
+2. レイアウトモデル → テーブル・選択マーク・テキスト構造は得意だが、<strong>キーと値のペアの意味理解は弱い</strong><br>
+3. 一般ドキュメントモデル → キーと値のペア + 選択マーク + テーブル + エンティティ → <strong>全部対応</strong><br>
+4. 正解: <strong>一般的なドキュメントモデル</strong>
+</div>
+
+<div class="alert-box" style="border-color:#f85149">
+<h3 style="color:#f85149">重要: 3回目Q48 vs 4回目Q49の違い</h3>
+<p>
+<strong>3回目 Q48</strong>: 「テーブル + 選択マーク + テキスト構造を<strong>維持</strong>」→ <strong>レイアウトモデル</strong> が正解<br>
+<strong>4回目 Q49</strong>: 「<strong>キーと値のペア</strong> + 選択マーク + テーブル」→ <strong>一般ドキュメントモデル</strong> が正解<br><br>
+違いは<span style="color:#f0e68c;font-weight:700">「キーと値のペア」が含まれるかどうか</span>。<br>
+「キーと値のペア」= フォーム内の「名前: 田中太郎」のような構造化データ。<br>
+これはレイアウト (位置関係) ではなく<strong>意味の理解</strong>が必要 → 一般ドキュメントモデル。
+</p>
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 書類の2つの見方</h4>
+<p>
+<strong>レイアウトモデル</strong> = 「<strong>コピー機</strong>」<br>
+→ 書類の<strong>見た目どおりに写す</strong>。テーブルの形、チェックマーク、段落構造を維持<br>
+→ 「この書類はどういう見た目か」を理解する<br><br>
+<strong>一般ドキュメントモデル</strong> = 「<strong>秘書</strong>」<br>
+→ 書類の<strong>内容を理解して整理する</strong>。「名前は田中」「電話番号は090-XXX」と情報を抽出<br>
+→ 「この書類に何が書いてあるか」を理解する<br><br>
+<span style="color:#f0e68c"><strong>「キーと値のペア」が出たら → 秘書 (一般ドキュメントモデル)</strong></span>
+</p>
+</div>
+
+<table class="compare-table">
+<thead>
+<tr><th>能力</th><th>レイアウトモデル</th><th>一般ドキュメントモデル</th></tr>
+</thead>
+<tbody>
+<tr><td>テキスト抽出</td><td class="correct">対応</td><td class="correct">対応</td></tr>
+<tr><td>テーブル抽出</td><td class="correct">対応</td><td class="correct">対応</td></tr>
+<tr><td>選択マーク</td><td class="correct">対応</td><td class="correct">対応</td></tr>
+<tr><td>文書構造 (段落・見出し)</td><td class="correct">得意</td><td>対応</td></tr>
+<tr><td class="highlight">キーと値のペア</td><td class="wrong">非対応 (位置のみ)</td><td class="correct">対応 (意味を理解)</td></tr>
+<tr><td>エンティティ認識</td><td class="wrong">非対応</td><td class="correct">対応</td></tr>
+<tr><td><strong>使い分け</strong></td><td>構造・見た目の保持</td><td class="highlight">内容の理解・情報抽出</td></tr>
+</tbody>
+</table>
+
+<div class="flow-diagram">
+問題文に含まれる要件
+    │
+    ├─ 「テーブル + 選択マーク + テキスト構造」のみ → <span style="color:#3fb950">レイアウトモデル</span>
+    │     ★ 「構造を維持」「見た目を保持」がキーワード
+    │
+    ├─ 「キーと値のペア」が含まれる → <span style="color:#3fb950">一般ドキュメントモデル</span>
+    │     ★ 「キーと値」「情報抽出」がキーワード
+    │
+    ├─ 「請求書」「領収書」「名刺」「保険証」→ <span style="color:#3fb950">事前構築済みモデル (専用)</span>
+    │     ★ 特定のドキュメント種類名がキーワード
+    │
+    └─ 「自社固有のフォーム」→ <span style="color:#3fb950">カスタムモデル</span>
+          ★ 「カスタム」「独自のフォーマット」がキーワード
+</div>
+
+<!-- ===== Section 4: Q50 Invoice Processing ===== -->
+<h2><span class="section-num">4</span>Q50 請求書処理 — 「入力仕様の確認」を忘れない</h2>
+
+<h3>Q50 で何が起きたか (部分正解)</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの選択 (部分正解)</div>
+選んだ3つ: 請求書モデル + <span style="color:#f85149">読み取りモデル</span> + テキストベースPDF<br>
+→ <strong>「読み取りモデル」は不正解</strong>。「入力仕様の確認」が正解だった
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい3つのアクション</div>
+1. <strong>請求書モデル</strong>を選択 → 請求書専用の事前構築済みモデル<br>
+2. <strong>テキストベースの PDF ファイル</strong>を使用 → OCRエラーを排除<br>
+3. <strong>入力ファイルが必要な仕様を満たしていることを確認</strong> → 解像度、サイズ、形式の確認
+</div>
+
+<div class="analogy-box">
+<h4>なぜ「読み取りモデル」は不正解か</h4>
+<p>
+<strong>読み取りモデル (Read Model)</strong> = 汎用テキスト抽出 (OCR)<br>
+→ テキストを読み取るだけ。請求書の「請求番号」「合計金額」等の<strong>構造化データは理解しない</strong><br><br>
+<strong>請求書モデル (Invoice Model)</strong> = 請求書専用の事前構築済みモデル<br>
+→ 「請求番号はXXX」「合計金額はYYY円」と<strong>構造化データとして抽出</strong>する<br><br>
+請求書モデルを使うなら読み取りモデルは不要! 請求書モデルの中にテキスト読み取り機能が含まれている。
+</p>
+</div>
+
+<div class="tip-box">
+<h4>「入力仕様の確認」は見落としやすい罠</h4>
+<p>Document Intelligence のモデルには<strong>入力要件</strong>がある:</p>
+<ul style="padding-left:20px;margin-top:8px">
+<li>ファイル形式: PDF, JPEG, PNG, BMP, TIFF, HEIF</li>
+<li>ファイルサイズ: 最大500MB (有料)、4MB (無料)</li>
+<li>画像解像度: 50x50ピクセル以上</li>
+<li>PDF ページ数: 最大2000ページ</li>
+</ul>
+<p style="margin-top:8px;color:#f0e68c">これらを満たさないと正確な抽出ができない → <strong>入力仕様確認は必須ステップ</strong></p>
+</div>
+
+<!-- ===== Section 5: Q40以降 全問用語ガイド ===== -->
+<h2><span class="section-num">5</span>Q40以降 完全用語ガイド — 問題文の日本語を解読する</h2>
+
+<p style="color:#8b949e;margin-bottom:16px">Q40からQ50まで、問題文で使われた専門用語を全て解説します。正解した問題も含めて、意味を完全に理解することが目標です。</p>
+
+<!-- Q42 -->
+<div class="vocab-section" style="border-left:4px solid #3fb950">
+<div class="vocab-term">Q42: インデクサー (Indexer) の初期実行ステージ</div>
+<div class="vocab-def">
+<strong>インデクサー</strong> = データソースからドキュメントを読み取り、検索インデックスに登録する自動処理プログラム。<br><br>
+初期実行の4ステージ:
+<table class="compare-table" style="margin-top:10px">
+<thead><tr><th>ステージ</th><th>やること</th><th>たとえ</th></tr></thead>
+<tbody>
+<tr><td class="highlight">1. ドキュメント解析</td><td>ファイルを開いて内容を読む</td><td>封筒を開けて手紙を取り出す</td></tr>
+<tr><td class="highlight">2. フィールド マッピング</td><td>データの項目を検索インデックスの項目に対応づける</td><td>「差出人」→「名前」欄に記入</td></tr>
+<tr><td class="highlight">3. スキルセットの実行</td><td>AIスキルで内容を分析・強化 (翻訳、OCR等)</td><td>手紙を翻訳する、写真の文字を読む</td></tr>
+<tr><td class="highlight">4. 出力フィールド マッピング</td><td>AI分析の結果を検索インデックスに書き込む</td><td>翻訳結果を別の欄に記入</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- Q43 -->
+<div class="vocab-section" style="border-left:4px solid #f85149">
+<div class="vocab-term">Q43: カスタムスキル / @odata.type / WebApiSkill</div>
+<div class="vocab-def">
+<strong>カスタムスキル</strong> = Azure AI Search の組み込みスキルでは対応できない処理を、<strong>外部のWeb API</strong>で実行するスキル。<br><br>
+<strong>@odata.type</strong> = スキルの種類を識別するための<strong>型名ラベル</strong>。JSON設定ファイルで使う。<br><br>
+<strong>WebApiSkill</strong> = 外部のWebアプリ/APIにHTTPリクエストを送り、結果を受け取るスキル。<br>
+自作のWebアプリ (App1) をスキルセットに組み込みたい場合に使用する。
+<div class="vocab-example">
+正解: Microsoft.Skills.Custom.WebApiSkill<br>
+名前の構造: Microsoft.Skills.[カテゴリ].[スキル名]<br>
+Custom = カスタム (自作) カテゴリ → 外部API呼び出し用
+</div>
+</div>
+</div>
+
+<!-- Q44 -->
+<div class="vocab-section" style="border-left:4px solid #3fb950">
+<div class="vocab-term">Q44: ナレッジ ストア (Knowledge Store)</div>
+<div class="vocab-def">
+AI Search のスキルセットで<strong>分析・強化されたデータ</strong>を、検索インデックスとは<strong>別に</strong>Azure Storage に保存する仕組み。<br><br>
+<strong>なぜ必要か:</strong> 検索インデックスは「検索」のためのデータ構造。<br>
+でもデータサイエンスや分析ダッシュボードでは、別の形 (テーブル、JSON、画像) で使いたい。<br>
+→ ナレッジ ストアに保存すれば、Power BI や他のアプリから直接使える。
+<div class="vocab-example">
+「ダウンストリーム アプリ」= ナレッジストアのデータを利用する後続のアプリケーション<br>
+例: Power BI ダッシュボード、データ分析ツール、機械学習のトレーニングデータ
+</div>
+</div>
+</div>
+
+<!-- Q45 -->
+<div class="vocab-section" style="border-left:4px solid #f85149">
+<div class="vocab-term">Q45: EntityLinkingSkill / PIIDetectionSkill</div>
+<div class="vocab-def">
+<strong>EntityLinkingSkill</strong> = テキスト中のエンティティ (人名、場所、概念) を検出し、<strong>Wikipediaの該当記事にリンク</strong>を生成する。<br>
+例: 「東京タワー」→ https://ja.wikipedia.org/wiki/東京タワー<br><br>
+<strong>PIIDetectionSkill</strong> = PII (Personally Identifiable Information = 個人を特定できる情報) を検出する。<br>
+例: 電話番号、メールアドレス、クレジットカード番号 → 検出してマスク処理。
+<div class="vocab-example">
+判断基準: 「Wikipedia」→ EntityLinking / 「個人情報」「マスク」→ PIIDetection
+</div>
+</div>
+</div>
+
+<!-- Q46 -->
+<div class="vocab-section" style="border-left:4px solid #3fb950">
+<div class="vocab-term">Q46: 事前構築済みモデル (Prebuilt Model)</div>
+<div class="vocab-def">
+Document Intelligence に最初から用意されている、<strong>特定の文書タイプ専用</strong>のモデル。<br>
+自分でトレーニングする必要がない。
+<div class="vocab-example">
+利用可能な事前構築済みモデル:<br>
+- 請求書モデル (Invoice)<br>
+- 領収書モデル (Receipt)<br>
+- 名刺モデル (Business Card)<br>
+- 身分証明書モデル (ID Document)<br>
+- <strong>医療保険カードモデル (Health Insurance Card)</strong> ← Q46の正解<br>
+- W-2税務フォームモデル
+</div>
+</div>
+</div>
+
+<!-- Q47 -->
+<div class="vocab-section" style="border-left:4px solid #3fb950">
+<div class="vocab-term">Q47: 名刺モデル (Business Card Model)</div>
+<div class="vocab-def">
+名刺から<strong>構造化データ</strong>を抽出する専用モデル。<br>
+名前、メールアドレス、電話番号、会社名、役職などを自動認識して構造化データとして返す。
+<div class="vocab-example">
+入力: 名刺の画像/スキャン<br>
+出力: { 名前: "田中太郎", メール: "tanaka@example.com", 電話: "03-1234-5678" }<br>
+OCR (テキスト読み取りだけ) では構造化できない → 専用モデルが必要
+</div>
+</div>
+</div>
+
+<!-- Q48 -->
+<div class="vocab-section" style="border-left:4px solid #3fb950">
+<div class="vocab-term">Q48: Azure Content Understanding</div>
+<div class="vocab-def">
+<strong>マルチモーダル (複数の形式) のコンテンツから情報を抽出する統合サービス</strong>。<br>
+ドキュメント、画像、ビデオ、オーディオを<strong>1つのサービス</strong>で処理できる。
+<div class="vocab-example">
+「マルチモーダル」= 複数の情報形式 (テキスト + 画像 + 音声 + 動画) を扱えること<br>
+Document Intelligence → ドキュメントのみ<br>
+Azure Vision → 画像のみ<br>
+Azure Speech → 音声のみ<br>
+<strong>Content Understanding → 全部対応</strong> (開発作業最小限)
+</div>
+</div>
+</div>
+
+<!-- Q49 -->
+<div class="vocab-section" style="border-left:4px solid #f85149">
+<div class="vocab-term">Q49: レイアウトモデル vs 一般的なドキュメントモデル</div>
+<div class="vocab-def">
+<strong>レイアウトモデル</strong> = 文書の<strong>物理的な構造</strong> (テーブル、段落、チェックマーク) を抽出。「見た目」重視。<br>
+<strong>一般的なドキュメントモデル</strong> = 文書の<strong>意味的な内容</strong> (キーと値のペア、エンティティ) を抽出。「内容」重視。
+<div class="vocab-example">
+<strong>「キーと値のペア」</strong> = フォームの「ラベル: 値」構造<br>
+例: 「名前: 田中太郎」「日付: 2026-03-01」<br>
+→ 「名前」がキー、「田中太郎」が値<br><br>
+<strong>「選択マーク」</strong> = チェックボックスやラジオボタンの状態<br>
+例: ☑ 同意する / ☐ 同意しない<br><br>
+レイアウトモデルはチェックマークの「位置」は分かるが「名前:田中太郎」の意味理解は苦手
+</div>
+</div>
+</div>
+
+<!-- Q50 -->
+<div class="vocab-section" style="border-left:4px solid #e3b341">
+<div class="vocab-term">Q50: 請求書処理の3アクション</div>
+<div class="vocab-def">
+<strong>請求書モデル</strong> = 請求書から請求番号、日付、合計金額等を構造化抽出する専用モデル。<br><br>
+<strong>テキストベースの PDF</strong> = 文字データが埋め込まれたPDF (スキャン画像ではない)。<br>
+→ OCRのエラーが発生しないため、精度が向上する。<br><br>
+<strong>入力仕様の確認</strong> = ファイルサイズ、解像度、形式がモデルの要件を満たしているか確認。<br>
+→ 要件を満たさない入力は正確な結果を返さない。
+<div class="vocab-example">
+<strong>読み取りモデル (Read Model) は罠選択肢!</strong><br>
+読み取りモデル = 汎用テキスト抽出のみ。構造化データ抽出は不可。<br>
+請求書モデルの中に読み取り機能は既に含まれている。
+</div>
+</div>
+</div>
+
+<!-- ===== Section 6: Quiz ===== -->
+<h2><span class="section-num">6</span>確認クイズ</h2>
+
+<div class="quiz-section">
+<div class="quiz-q">Q1. Azure AI Search のスキルセットに、自社開発の感情分析APIを組み込みたい。使用すべき @odata.type は?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: Microsoft.Skills.Custom.WebApiSkill</strong><br><br>
+「自社開発のAPI」= 外部Web API = <strong>カスタムスキル</strong><br>
+カスタムスキル = WebApiSkill。Azure AI Search がそのAPIにHTTPリクエストを送って結果を取得する。<br>
+組み込みスキル (TranslationSkill, PIIDetectionSkill等) はMicrosoft製の機能のみ。
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q2. テキストから「マイクロソフト」を検出し、Microsoftの公式Wikipedia記事へのリンクを生成したい。どのスキルを使う?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: Microsoft.Skills.Text.V3.EntityLinkingSkill</strong><br><br>
+「Wikipedia記事へのリンク」→ <strong>EntityLinkingSkill</strong> 一択。<br>
+PIIDetectionSkill は個人情報検出用、EntityRecognitionSkill はエンティティの種類分類用。<br>
+<span style="color:#f0e68c">「Wikipedia」が出たら → EntityLinkingSkill!</span>
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q3. アンケートフォームから「名前: ___」「メール: ___」のペアと、チェックボックスの状態を抽出したい。Document Intelligenceのどのモデルを使う?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: 一般的なドキュメントモデル (General Document Model)</strong><br><br>
+「名前: ___」= <strong>キーと値のペア</strong> → 一般ドキュメントモデルの得意分野<br>
+チェックボックス = 選択マーク → 一般ドキュメントモデルも対応<br><br>
+レイアウトモデルではない! レイアウトは「位置」は分かるが「キーと値」の<strong>意味的な対応関係</strong>は理解しにくい。<br><br>
+<strong>判断基準:</strong> 「キーと値のペア」が要件に含まれたら → 一般ドキュメントモデル
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q4. 以下のDocument Intelligenceモデルの中で、請求書から「合計金額」「請求番号」を構造化データとして抽出するのに最適なものは?<br>A. 読み取りモデル  B. レイアウトモデル  C. 請求書モデル  D. 一般ドキュメントモデル</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: C. 請求書モデル</strong><br><br>
+「請求書」= 特定のドキュメント種類 → 専用の事前構築済みモデルがある<br>
+請求書モデルは「合計金額」「請求番号」「日付」「ベンダー名」等を直接抽出できる。<br><br>
+A. 読み取りモデル → テキスト抽出のみ、構造化しない<br>
+B. レイアウトモデル → 構造は取れるが請求書固有のフィールド名は理解しない<br>
+D. 一般ドキュメントモデル → 汎用。請求書専用モデルがあるならそちらが最適
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q5. 報告書のテーブル構造と段落の階層 (見出し→本文) を維持したまま抽出したい。キーと値のペアは不要。どのモデルを使う?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: レイアウトモデル</strong><br><br>
+「テーブル構造」「段落の階層 (見出し→本文)」= <strong>物理的な構造・見た目</strong><br>
+「キーと値のペアは不要」→ 一般ドキュメントモデルの強みは不要<br><br>
+レイアウトモデルの得意分野:<br>
+- テーブルの行列構造<br>
+- 段落・見出しの階層<br>
+- チェックマーク/選択マーク<br>
+- 文書のページ構成
+</div>
+</details>
+</div>
+
+<!-- ===== Section 7: Document Intelligence Model Decision Flowchart ===== -->
+<h2><span class="section-num">7</span>Document Intelligence モデル選択 完全フロー図</h2>
+
+<div class="flow-diagram">
+Document Intelligence: どのモデルを使う?
+    │
+    ├─ 文書の種類が特定できる?
+    │     ├─ 請求書 → <span style="color:#3fb950">請求書モデル (Invoice)</span>
+    │     ├─ 領収書 → <span style="color:#3fb950">領収書モデル (Receipt)</span>
+    │     ├─ 名刺 → <span style="color:#3fb950">名刺モデル (Business Card)</span>
+    │     ├─ 身分証明書 → <span style="color:#3fb950">IDモデル (ID Document)</span>
+    │     ├─ 医療保険カード → <span style="color:#3fb950">保険カードモデル</span>
+    │     └─ 自社固有のフォーム → <span style="color:#3fb950">カスタムモデル (トレーニング必要)</span>
+    │
+    └─ 汎用的な文書?
+          │
+          ├─ 「キーと値のペア」を抽出したい → <span style="color:#3fb950">一般ドキュメントモデル</span>
+          │
+          ├─ テーブル・構造・見た目を維持したい → <span style="color:#3fb950">レイアウトモデル</span>
+          │
+          └─ テキストだけ読み取りたい → <span style="color:#3fb950">読み取りモデル (Read)</span>
+</div>
+
+<!-- ===== Section 8: Key Rules ===== -->
+<h2><span class="section-num">8</span>鉄則まとめ</h2>
+
+<div class="tip-box" style="margin-bottom:14px">
+<h4>鉄則 1: 「Wikipedia」→ EntityLinkingSkill / 「個人情報」→ PIIDetectionSkill</h4>
+<p>スキル名の「Linking」と「PII (Personal)」に注目。Wikipedia = リンク = Linking。</p>
+</div>
+
+<div class="tip-box" style="border-color:#7986cb;margin-bottom:14px">
+<h4 style="color:#7986cb">鉄則 2: 「キーと値のペア」→ 一般ドキュメントモデル (レイアウトではない!)</h4>
+<p>レイアウトは「見た目」、一般ドキュメントは「内容の理解」。キーと値 = 内容の理解が必要。</p>
+</div>
+
+<div class="tip-box" style="border-color:#9fa8da;margin-bottom:14px">
+<h4 style="color:#9fa8da">鉄則 3: 「カスタムスキル」「自作API」→ WebApiSkill</h4>
+<p>外部Web APIをスキルセットに組み込む唯一の方法。@odata.typeに Custom が入っている。</p>
+</div>
+
+<div class="tip-box" style="border-color:#f0e68c">
+<h4 style="color:#f0e68c">鉄則 4: 特定文書 → 専用モデル / 入力仕様は常に確認</h4>
+<p>請求書、領収書、名刺 → 専用の事前構築済みモデル。読み取りモデルは「テキスト抽出だけ」。</p>
+</div>
+
+<div style="text-align:center;margin-top:40px;padding:20px;background:#161b22;border-radius:12px;border:1px solid #30363d">
+<p style="color:#3fb950;font-size:1.1rem;font-weight:700">ナレッジマイニング 70%→目標80%: スキル名とモデル選択の正確な理解で突破!</p>
+<p style="color:#8b949e;font-size:.85rem;margin-top:6px">Updated 2026-03-01 | 補強_15 v1.0</p>
+</div>
+
+</div>
+</body>
+</html>

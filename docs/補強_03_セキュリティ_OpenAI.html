@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-102 セキュリティ/認証 &amp; OpenAI API 補強資料</title>
+<style>
+  :root {
+    --main-orange: #e65100;
+    --light-orange: #fff3e0;
+    --dark-orange: #bf360c;
+    --red: #d32f2f;
+    --light-red: #ffebee;
+    --green: #2e7d32;
+    --light-green: #e8f5e9;
+    --blue: #1565c0;
+    --light-blue: #e3f2fd;
+    --dark: #263238;
+    --gray: #546e7a;
+    --light-gray: #eceff1;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #fafafa;
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* ===== Header ===== */
+  header {
+    background: linear-gradient(135deg, var(--main-orange), var(--dark-orange));
+    color: var(--white);
+    padding: 36px 0 28px;
+    text-align: center;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 4px 20px rgba(230,81,0,0.25);
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-size: 1.7rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 0.82rem;
+    margin-top: 10px;
+  }
+
+  /* ===== Section ===== */
+  .section {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 26px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--main-orange);
+  }
+  .section h2 {
+    color: var(--main-orange);
+    font-size: 1.25rem;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--light-orange);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section h2 .num {
+    background: var(--main-orange);
+    color: var(--white);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* ===== 不正解問題サマリー ===== */
+  .wrong-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .wrong-summary { grid-template-columns: 1fr; }
+  }
+  .wrong-item {
+    background: var(--light-orange);
+    border-radius: 10px;
+    padding: 12px 14px;
+    border-left: 4px solid var(--main-orange);
+    font-size: 0.88rem;
+  }
+  .wrong-item .q-num {
+    font-weight: 700;
+    color: var(--main-orange);
+    margin-right: 4px;
+  }
+  .wrong-item .correct {
+    color: var(--green);
+    font-weight: 700;
+  }
+  .wrong-item .incorrect {
+    color: var(--red);
+    font-size: 0.82rem;
+  }
+
+  /* ===== Flowchart ===== */
+  .flow-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 10px 0;
+  }
+  .flow-question {
+    background: var(--main-orange);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(230,81,0,0.3);
+  }
+  .flow-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--gray);
+    font-size: 0.82rem;
+    padding: 4px 0;
+  }
+  .flow-arrow .arrow-line {
+    width: 2px;
+    height: 18px;
+    background: var(--gray);
+  }
+  .flow-arrow .arrow-head {
+    width: 0; height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 8px solid var(--gray);
+  }
+  .flow-arrow .arrow-label {
+    margin-top: 2px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .flow-branches {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    width: 100%;
+    margin-top: 6px;
+  }
+  @media (max-width: 640px) {
+    .flow-branches { grid-template-columns: 1fr; }
+  }
+  .flow-card {
+    border-radius: 12px;
+    padding: 16px 14px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .flow-card::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 16px;
+    background: var(--gray);
+  }
+  .flow-card.blue {
+    background: var(--light-blue);
+    border: 2px solid var(--blue);
+    color: var(--blue);
+  }
+  .flow-card.orange {
+    background: var(--light-orange);
+    border: 2px solid var(--main-orange);
+    color: var(--main-orange);
+  }
+  .flow-card.green-card {
+    background: var(--light-green);
+    border: 2px solid var(--green);
+    color: var(--green);
+  }
+  .flow-card .card-title {
+    font-size: 0.78rem;
+    font-weight: 400;
+    opacity: 0.8;
+    margin-bottom: 4px;
+  }
+  .flow-card .card-answer {
+    font-size: 0.95rem;
+  }
+  .flow-card .card-ref {
+    display: inline-block;
+    margin-top: 8px;
+    background: rgba(0,0,0,0.08);
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* ===== Table ===== */
+  .auth-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-top: 8px;
+  }
+  .auth-table th, .auth-table td {
+    padding: 10px 12px;
+    border: 1px solid #cfd8dc;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .auth-table thead th {
+    background: var(--dark);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .auth-table thead th:first-child {
+    background: var(--gray);
+    text-align: left;
+    width: 22%;
+  }
+  .auth-table .col-managed {
+    background: var(--light-green) !important;
+  }
+  .auth-table .col-entra {
+    background: var(--light-blue) !important;
+  }
+  .auth-table .col-apikey {
+    background: var(--light-orange) !important;
+  }
+  .auth-table .col-managed-head {
+    background: var(--green) !important;
+  }
+  .auth-table .col-entra-head {
+    background: var(--blue) !important;
+  }
+  .auth-table .col-apikey-head {
+    background: var(--main-orange) !important;
+  }
+  .auth-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+    background: var(--light-gray);
+  }
+  .stars { color: #f9a825; font-size: 1.05rem; }
+
+  /* ===== Comparison 2-col ===== */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 10px;
+  }
+  @media (max-width: 640px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-box {
+    border-radius: 12px;
+    padding: 18px 16px;
+    font-size: 0.88rem;
+  }
+  .compare-box.system-box {
+    background: var(--light-green);
+    border: 2px solid var(--green);
+  }
+  .compare-box.user-box {
+    background: var(--light-gray);
+    border: 2px solid var(--gray);
+  }
+  .compare-box h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .compare-box.system-box h3 { color: var(--green); }
+  .compare-box.user-box h3 { color: var(--gray); }
+  .compare-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .compare-box ul li {
+    padding: 4px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .compare-box ul li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 11px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .compare-box.system-box ul li::before { background: var(--green); }
+  .compare-box.user-box ul li::before { background: var(--gray); }
+
+  .alert-critical {
+    background: var(--light-red);
+    border: 2px solid var(--red);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--red);
+    font-size: 0.95rem;
+  }
+
+  /* ===== DALL-E API Structure ===== */
+  .api-structure {
+    background: #263238;
+    color: #eeffff;
+    border-radius: 12px;
+    padding: 22px 20px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin-top: 8px;
+    position: relative;
+  }
+  .api-structure .comment {
+    color: #78909c;
+  }
+  .api-structure .keyword {
+    color: #c792ea;
+  }
+  .api-structure .string {
+    color: #c3e88d;
+  }
+  .api-structure .url-part {
+    color: #82aaff;
+  }
+  .api-structure .required {
+    color: #ff5252;
+    font-weight: 700;
+  }
+  .api-structure .note-red {
+    background: rgba(211,47,47,0.2);
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    padding: 2px 8px;
+    color: #ff8a80;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-left: 8px;
+  }
+  .api-structure .note-green {
+    background: rgba(46,125,50,0.2);
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    padding: 2px 8px;
+    color: #a5d6a7;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-left: 8px;
+  }
+  .api-label {
+    color: #ffcc80;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* ===== RAG Cards ===== */
+  .rag-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .rag-card {
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 0.9rem;
+  }
+  .rag-card h4 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .rag-card.strictness {
+    background: #fff3e0;
+    border: 2px solid var(--main-orange);
+  }
+  .rag-card.strictness h4 { color: var(--main-orange); }
+  .rag-card.search-mode {
+    background: var(--light-blue);
+    border: 2px solid var(--blue);
+  }
+  .rag-card.search-mode h4 { color: var(--blue); }
+  .rag-card.semantic {
+    background: var(--light-green);
+    border: 2px solid var(--green);
+  }
+  .rag-card.semantic h4 { color: var(--green); }
+  .rag-card .q-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-left: 6px;
+  }
+  .rag-card.strictness .q-badge { background: var(--main-orange); }
+  .rag-card.semantic .q-badge { background: var(--green); }
+
+  .diff-box {
+    background: var(--light-red);
+    border: 2px solid var(--red);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: var(--red);
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  /* ===== Warning Boxes ===== */
+  .warning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .warning-grid { grid-template-columns: 1fr; }
+  }
+  .warning-box {
+    background: var(--light-red);
+    border-left: 5px solid var(--red);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 0.86rem;
+  }
+  .warning-box .warn-title {
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+  }
+
+  /* ===== Quiz ===== */
+  .quiz-item {
+    margin-bottom: 14px;
+  }
+  .quiz-item summary {
+    cursor: pointer;
+    background: var(--light-orange);
+    border: 1px solid #ffcc80;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s;
+  }
+  .quiz-item summary:hover {
+    background: #ffe0b2;
+  }
+  .quiz-item summary::-webkit-details-marker { display: none; }
+  .quiz-item summary::before {
+    content: "Q";
+    background: var(--main-orange);
+    color: var(--white);
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+  .quiz-item[open] summary {
+    border-radius: 10px 10px 0 0;
+    border-bottom: none;
+  }
+  .quiz-choices {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 10px;
+  }
+  .quiz-choices li {
+    padding: 3px 0;
+    font-size: 0.88rem;
+  }
+  .quiz-choices li .label {
+    font-weight: 700;
+    color: var(--main-orange);
+    margin-right: 6px;
+  }
+  .quiz-answer {
+    background: var(--white);
+    border: 1px solid #ffcc80;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+  }
+  .quiz-answer .correct-label {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    padding: 2px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+  }
+  .quiz-answer .explain {
+    color: var(--gray);
+    margin-top: 6px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align: center;
+    padding: 24px 0 16px;
+    color: var(--gray);
+    font-size: 0.78rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container">
+    <h1>セキュリティ/認証 &amp; OpenAI API 補強資料</h1>
+    <div class="subtitle">AI-102: Designing and Implementing a Microsoft Azure AI Solution</div>
+    <div class="badge">対象: Q7 / Q8 / Q9 / Q10 / Q12 / Q13 / Q14 / Q16</div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ===== 不正解問題サマリー ===== -->
+<div class="section">
+  <h2><span class="num">0</span>不正解問題サマリー</h2>
+  <div class="wrong-summary">
+    <div class="wrong-item">
+      <span class="q-num">Q7</span> Azure VM + ファイアウォール + サービスエンドポイント<br>
+      <span class="correct">正解: VNetアクセス許可</span><br>
+      <span class="incorrect">誤答: 認証トークン</span>
+    </div>
+    <div class="wrong-item">
+      <span class="q-num">Q8</span> App Service + Entra ID + 管理最小・最小権限<br>
+      <span class="correct">正解: マネージドID + RBAC</span><br>
+      <span class="incorrect">誤答: 証明書認証</span>
+    </div>
+    <div class="wrong-item">
+      <span class="q-num">Q9</span> Content Safety + Blob Storage<br>
+      <span class="correct">正解: システム割り当てマネージドID</span><br>
+      <span class="incorrect">誤答: ユーザー割り当てマネージドID</span>
+    </div>
+    <div class="wrong-item">
+      <span class="q-num">Q10</span> インターネットホスト + ファイアウォール<br>
+      <span class="correct">正解: IP範囲許可</span><br>
+      <span class="incorrect">誤答: VNet</span>
+    </div>
+    <div class="wrong-item">
+      <span class="q-num">Q12</span> RAG関連性優先<br>
+      <span class="correct">正解: strictness高値</span><br>
+      <span class="incorrect">誤答: ハイブリッド検索</span>
+    </div>
+    <div class="wrong-item">
+      <span class="q-num">Q13</span> OpenAI + AI Search データ取得<br>
+      <span class="correct">正解: セマンティック検索</span><br>
+      <span class="incorrect">誤答: キーワード検索</span>
+    </div>
+    <div class="wrong-item">
+      <span class="q-num">Q14</span> DALL-E 画質・解像度<br>
+      <span class="correct">正解: quality:"hd" + size:"1024x1792"</span><br>
+      <span class="incorrect">誤答: パラメータ間違い</span>
+    </div>
+    <div class="wrong-item">
+      <span class="q-num">Q16</span> DALL-E HTTPボディ必須フィールド<br>
+      <span class="correct">正解: prompt（ボディ内）</span><br>
+      <span class="incorrect">誤答: リソース名（URLの一部）</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 1. ネットワークアクセス判断フロー ===== -->
+<div class="section">
+  <h2><span class="num">1</span>ネットワークアクセス判断フロー</h2>
+  <div class="flow-wrap">
+    <div class="flow-question">アプリはどこにデプロイ？</div>
+
+    <div class="flow-arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-head"></div>
+    </div>
+
+    <div class="flow-branches">
+      <!-- Azure VM -->
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="font-size:0.82rem;font-weight:600;color:var(--blue);margin-bottom:6px;">Azure VM</div>
+        <div class="flow-card blue">
+          <div class="card-title">ネットワーク設定</div>
+          <div class="card-answer">特定の仮想ネットワーク（VNet）への<br>アクセスを許可</div>
+          <div class="card-ref">Q7: VMはこっち</div>
+        </div>
+      </div>
+      <!-- インターネット上のホスト -->
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="font-size:0.82rem;font-weight:600;color:var(--main-orange);margin-bottom:6px;">インターネット上のホスト</div>
+        <div class="flow-card orange">
+          <div class="card-title">ネットワーク設定</div>
+          <div class="card-answer">インターネットIP範囲への<br>アクセスを許可</div>
+          <div class="card-ref">Q10: インターネットはこっち</div>
+        </div>
+      </div>
+      <!-- Azure内部(Private) -->
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="font-size:0.82rem;font-weight:600;color:var(--green);margin-bottom:6px;">Azure内部（Private）</div>
+        <div class="flow-card green-card">
+          <div class="card-title">ネットワーク設定</div>
+          <div class="card-answer">Private Endpoint</div>
+          <div class="card-ref">最もセキュア</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px; background:var(--light-orange); border-radius:10px; padding:12px 16px; font-size:0.86rem;">
+    <strong style="color:var(--main-orange);">覚え方:</strong>
+    VM = VNet、インターネット = IP範囲、完全閉域 = Private Endpoint。
+    ネットワーク制御と認証は<strong>別の話</strong> -- Q7では「認証トークン」を選ばないこと！
+  </div>
+</div>
+
+<!-- ===== 2. 認証方式比較表 ===== -->
+<div class="section">
+  <h2><span class="num">2</span>認証方式比較表</h2>
+  <table class="auth-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th class="col-managed-head">マネージドID</th>
+        <th class="col-entra-head">Entra アプリ登録</th>
+        <th class="col-apikey-head">APIキー</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>推奨度</td>
+        <td class="col-managed"><span class="stars">&#9733;&#9733;&#9733;</span></td>
+        <td class="col-entra"><span class="stars">&#9733;&#9733;</span></td>
+        <td class="col-apikey"><span class="stars">&#9733;</span></td>
+      </tr>
+      <tr>
+        <td>管理負荷</td>
+        <td class="col-managed"><strong>最小</strong><br><small>自動ローテーション</small></td>
+        <td class="col-entra">中<br><small>証明書管理が必要</small></td>
+        <td class="col-apikey">中<br><small>キー管理が必要</small></td>
+      </tr>
+      <tr>
+        <td>最小権限</td>
+        <td class="col-managed"><strong>RBAC対応</strong></td>
+        <td class="col-entra">RBAC対応</td>
+        <td class="col-apikey">全権限<br><small>（細分化不可）</small></td>
+      </tr>
+      <tr>
+        <td>シークレット管理</td>
+        <td class="col-managed"><strong>不要</strong></td>
+        <td class="col-entra">証明書/シークレット</td>
+        <td class="col-apikey">APIキー保管</td>
+      </tr>
+      <tr>
+        <td>試験キーワード</td>
+        <td class="col-managed"><strong>「管理最小」<br>「最小権限」</strong></td>
+        <td class="col-entra">「詳細制御」<br>「外部連携」</td>
+        <td class="col-apikey">「シンプル」<br>「開発テスト」</td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="margin-top:12px; background:var(--light-green); border-radius:10px; padding:10px 16px; font-size:0.86rem; border:1px solid var(--green);">
+    <strong style="color:var(--green);">Q8 ポイント:</strong>
+    「管理が最小」「最小権限」が問題文に出たら <strong>マネージドID + RBAC</strong> を選択。
+    証明書認証は管理負荷が高いため条件に合わない。
+  </div>
+</div>
+
+<!-- ===== 3. システム vs ユーザー割り当てマネージドID ===== -->
+<div class="section">
+  <h2><span class="num">3</span>システム vs ユーザー割り当てマネージドID</h2>
+  <div class="compare-grid">
+    <div class="compare-box system-box">
+      <h3>システム割り当て</h3>
+      <ul>
+        <li>Azureリソースに<strong>直接紐づく</strong></li>
+        <li>1リソースにつき<strong>1つだけ</strong></li>
+        <li>リソース削除で<strong>自動的に消える</strong></li>
+        <li>ライフサイクルがリソースと同一</li>
+        <li><strong style="color:var(--green);">Content Safety 対応: OK</strong></li>
+      </ul>
+    </div>
+    <div class="compare-box user-box">
+      <h3>ユーザー割り当て</h3>
+      <ul>
+        <li><strong>独立したリソース</strong>として作成</li>
+        <li><strong>複数リソースで共有</strong>可能</li>
+        <li>リソース削除後も<strong>残り続ける</strong></li>
+        <li>ライフサイクルを個別管理</li>
+        <li><strong style="color:var(--red);">Content Safety 対応: NG</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="alert-critical">
+    Content Safety は「システム割り当てマネージドID」のみ対応！<br>
+    ユーザー割り当てでは動作しない -- Q9 で出題
+  </div>
+</div>
+
+<!-- ===== 4. DALL-E APIリクエスト構造図 ===== -->
+<div class="section">
+  <h2><span class="num">4</span>DALL-E API リクエスト構造図</h2>
+  <div class="api-structure">
+    <span class="api-label">--- URL ---</span>
+    <span class="keyword">POST</span> <span class="url-part">https://<span style="color:#ffcc80;">{リソース名}</span>.openai.azure.com/openai/deployments/<span style="color:#ffcc80;">{デプロイ名}</span>/images/generations</span>
+    <span class="note-red">リソース名はURLの一部！ボディではない！</span>
+
+    <br><br>
+    <span class="api-label">--- HTTPボディ (JSON) ---</span>
+{
+  <span class="string">"prompt"</span>: <span class="string">"A futuristic cityscape at sunset"</span>,  <span class="required">&#9733; 必須フィールド（Q16の正解）</span>
+  <span class="string">"quality"</span>: <span class="string">"hd"</span>,       <span class="note-green">高画質（Q14）</span>
+  <span class="string">"size"</span>: <span class="string">"1024x1792"</span>,  <span class="note-green">高解像度・縦長（Q14）</span>
+  <span class="string">"n"</span>: <span style="color:#f78c6c;">1</span>               <span class="comment">// 生成枚数</span>
+}
+  </div>
+  <div style="margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+    <div style="background:var(--light-red); border-radius:10px; padding:12px 14px; font-size:0.86rem; border:1px solid var(--red);">
+      <strong style="color:var(--red);">ボディに入らないもの:</strong><br>
+      ・リソース名（URL内）<br>
+      ・デプロイ名（URL内）<br>
+      ・APIバージョン（クエリパラメータ）
+    </div>
+    <div style="background:var(--light-green); border-radius:10px; padding:12px 14px; font-size:0.86rem; border:1px solid var(--green);">
+      <strong style="color:var(--green);">ボディに入るもの:</strong><br>
+      ・<strong>prompt</strong>（必須）<br>
+      ・quality, size, n, style<br>
+      ・response_format
+    </div>
+  </div>
+</div>
+
+<!-- ===== 5. RAG検索設定比較 ===== -->
+<div class="section">
+  <h2><span class="num">5</span>RAG 検索設定の比較</h2>
+  <div class="rag-cards">
+    <div class="rag-card strictness">
+      <h4>strictness（厳密度）<span class="q-badge">Q12 正解</span></h4>
+      <p>値が高い = <strong>関連性の高いドキュメントのみ</strong>を返す。</p>
+      <p style="margin-top:6px;">1（ゆるい）〜 5（厳しい）の範囲で設定。
+      値を上げると検索結果から<strong>関連性の低いものが除外</strong>され、回答の精度が向上する。</p>
+      <p style="margin-top:6px; font-size:0.84rem; color:var(--gray);">
+        ※ strictnessは「検索後のフィルタリング閾値」であり、検索方法自体ではない。
+      </p>
+    </div>
+    <div class="rag-card search-mode">
+      <h4>検索モード（search type）</h4>
+      <p>検索の<strong>方法・アルゴリズム</strong>を決める設定:</p>
+      <ul style="margin-top:6px; padding-left:18px;">
+        <li><strong>keyword</strong> -- テキスト一致ベースの全文検索</li>
+        <li><strong>vector</strong> -- ベクトル埋め込みによる類似度検索</li>
+        <li><strong>hybrid</strong> -- keyword + vector の組み合わせ</li>
+      </ul>
+      <p style="margin-top:6px; font-size:0.84rem; color:var(--gray);">
+        ※ ハイブリッド検索は「検索方法」であり、関連性フィルタリングではない。
+      </p>
+    </div>
+    <div class="rag-card semantic">
+      <h4>セマンティック検索（Semantic Search）<span class="q-badge">Q13 正解</span></h4>
+      <p>AIが文脈・意味を理解して検索結果を<strong>ランク付け</strong>する機能。</p>
+      <p style="margin-top:6px;">Azure AI Searchの<strong>セマンティックランカー</strong>を使用し、
+      キーワードの一致ではなく<strong>意味的な関連性</strong>でスコアリングする。</p>
+      <p style="margin-top:6px; font-size:0.84rem; color:var(--gray);">
+        ※ キーワード検索はテキスト一致のみ。データの意味を理解した取得にはセマンティック検索が必要。
+      </p>
+    </div>
+  </div>
+  <div class="diff-box">
+    <span>strictness（フィルタリング閾値） &#8800; 検索モード（検索方法の種類）</span>
+    <span>セマンティック検索（意味理解） &#8800; キーワード検索（テキスト一致）</span>
+  </div>
+</div>
+
+<!-- ===== 6. 警告ボックス ===== -->
+<div class="section">
+  <h2><span class="num">6</span>試験で間違えやすいポイント（警告）</h2>
+  <div class="warning-grid">
+    <div class="warning-box">
+      <div class="warn-title">Q7: ネットワーク問題に認証で答えない</div>
+      ファイアウォール＋サービスエンドポイントの文脈では<strong>ネットワークアクセス制御</strong>が問われている。
+      「認証トークン」は認証の話であり、ネットワーク制限の答えにはならない。
+    </div>
+    <div class="warning-box">
+      <div class="warn-title">Q9: Content Safety = システム割り当てのみ</div>
+      Content SafetyサービスがサポートするマネージドIDは<strong>システム割り当てのみ</strong>。
+      ユーザー割り当てマネージドIDでは接続できない。
+    </div>
+    <div class="warning-box">
+      <div class="warn-title">Q16: prompt はボディ、リソース名はURL</div>
+      DALL-E APIのHTTPボディの<strong>必須フィールドはprompt</strong>。
+      リソース名やデプロイ名はURLパスの一部であり、ボディには含まれない。
+    </div>
+    <div class="warning-box">
+      <div class="warn-title">Q12: strictness &#8800; ハイブリッド検索</div>
+      「関連性の高い結果のみ」を求める場合は<strong>strictness値を高くする</strong>。
+      ハイブリッド検索は検索アルゴリズムの選択であり、関連性フィルタリングではない。
+    </div>
+  </div>
+</div>
+
+<!-- ===== 7. 確認クイズ ===== -->
+<div class="section">
+  <h2><span class="num">7</span>確認クイズ（6問）</h2>
+
+  <!-- Quiz 1 -->
+  <details class="quiz-item">
+    <summary>Azure VMからAzure Cognitive Servicesに安全にアクセスするため、ファイアウォール設定で何を許可すべきか？</summary>
+    <div class="quiz-answer">
+      <ul class="quiz-choices">
+        <li><span class="label">A.</span> 認証トークンを使用した接続を許可する</li>
+        <li><span class="label">B.</span> すべてのネットワークからのアクセスを許可する</li>
+        <li><span class="label">C.</span> 特定の仮想ネットワーク（VNet）からのアクセスを許可する</li>
+        <li><span class="label">D.</span> インターネットIP範囲からのアクセスを許可する</li>
+      </ul>
+      <span class="correct-label">正解: C</span>
+      <div class="explain">
+        Azure VMはVNet内に存在するため、サービスエンドポイント経由でVNetアクセスを許可するのが正解。
+        認証トークン（A）はネットワーク制御ではなく認証の設定。IP範囲（D）はインターネット上のホスト向け。
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 2 -->
+  <details class="quiz-item">
+    <summary>App ServiceからAzure AIサービスに「管理が最小」で「最小権限」のアクセスを実現するには？</summary>
+    <div class="quiz-answer">
+      <ul class="quiz-choices">
+        <li><span class="label">A.</span> APIキーをApp Serviceの環境変数に設定する</li>
+        <li><span class="label">B.</span> Entra IDのアプリ登録で証明書認証を構成する</li>
+        <li><span class="label">C.</span> マネージドIDを有効化し、RBACでロールを割り当てる</li>
+        <li><span class="label">D.</span> Shared Access Signature（SAS）トークンを使用する</li>
+      </ul>
+      <span class="correct-label">正解: C</span>
+      <div class="explain">
+        マネージドIDはシークレット管理が不要（=管理最小）で、RBACにより必要最小限の権限のみ付与可能（=最小権限）。
+        証明書認証（B）は証明書のローテーション管理が必要なため「管理最小」の条件に合わない。
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 3 -->
+  <details class="quiz-item">
+    <summary>Content SafetyサービスからBlob Storageにアクセスする際、どのマネージドIDを使うべきか？</summary>
+    <div class="quiz-answer">
+      <ul class="quiz-choices">
+        <li><span class="label">A.</span> ユーザー割り当てマネージドID</li>
+        <li><span class="label">B.</span> システム割り当てマネージドID</li>
+        <li><span class="label">C.</span> サービスプリンシパル</li>
+        <li><span class="label">D.</span> Shared Access Signature</li>
+      </ul>
+      <span class="correct-label">正解: B</span>
+      <div class="explain">
+        Content Safetyサービスは<strong>システム割り当てマネージドIDのみ</strong>をサポートしている。
+        ユーザー割り当てマネージドID（A）は一般的にはAzureで利用できるが、Content Safetyでは非対応。
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 4 -->
+  <details class="quiz-item">
+    <summary>DALL-E APIのHTTPリクエストボディに必須のフィールドはどれか？</summary>
+    <div class="quiz-answer">
+      <ul class="quiz-choices">
+        <li><span class="label">A.</span> resource_name（リソース名）</li>
+        <li><span class="label">B.</span> deployment_name（デプロイ名）</li>
+        <li><span class="label">C.</span> prompt（プロンプト）</li>
+        <li><span class="label">D.</span> api-version（APIバージョン）</li>
+      </ul>
+      <span class="correct-label">正解: C</span>
+      <div class="explain">
+        promptはHTTPボディ内の必須フィールド。リソース名（A）とデプロイ名（B）はURLパスの一部、
+        api-version（D）はクエリパラメータであり、いずれもボディには含まれない。
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 5 -->
+  <details class="quiz-item">
+    <summary>RAGパターンで「関連性の高いドキュメントのみ」を返すようにするには、どの設定を調整するか？</summary>
+    <div class="quiz-answer">
+      <ul class="quiz-choices">
+        <li><span class="label">A.</span> 検索モードをhybridに変更する</li>
+        <li><span class="label">B.</span> strictness（厳密度）の値を高くする</li>
+        <li><span class="label">C.</span> top_n_documentsの値を増やす</li>
+        <li><span class="label">D.</span> temperatureの値を下げる</li>
+      </ul>
+      <span class="correct-label">正解: B</span>
+      <div class="explain">
+        strictnessの値を高くすると、関連性スコアが低いドキュメントが除外され、
+        関連性の高い結果のみが返される。ハイブリッド検索（A）は検索方法の種類であり、
+        関連性フィルタリングの設定ではない。
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 6 -->
+  <details class="quiz-item">
+    <summary>Azure OpenAIとAzure AI Searchを連携してデータを取得する際、最も効果的な検索方法はどれか？</summary>
+    <div class="quiz-answer">
+      <ul class="quiz-choices">
+        <li><span class="label">A.</span> キーワード検索（テキスト一致）</li>
+        <li><span class="label">B.</span> ベクトル検索のみ</li>
+        <li><span class="label">C.</span> セマンティック検索</li>
+        <li><span class="label">D.</span> フルテキスト検索</li>
+      </ul>
+      <span class="correct-label">正解: C</span>
+      <div class="explain">
+        セマンティック検索はAIモデルによる意味理解を用いて検索結果をランク付けするため、
+        Azure OpenAIと連携したデータ取得に最も適している。キーワード検索（A）はテキストの
+        完全一致に依存し、意味的な関連性を理解できない。
+      </div>
+    </div>
+  </details>
+
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <div class="container">
+    AI-102 セキュリティ/認証 &amp; OpenAI API 補強資料 | 作成日: 2025年2月14日
+  </div>
+</footer>
+
+</body>
+</html>

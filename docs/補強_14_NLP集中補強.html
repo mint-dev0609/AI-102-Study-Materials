@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>補強_14: NLP 集中補強 — 用語の正確な理解で75%→85%へ</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1117;color:#c9d1d9;font-family:system-ui,'Yu Gothic UI','Meiryo',sans-serif;line-height:1.8;padding:20px 16px 60px}
+.container{max-width:900px;margin:0 auto}
+h1{font-size:1.8rem;color:#fff;text-align:center;margin-bottom:4px}
+.subtitle{text-align:center;color:#26a69a;font-size:1rem;margin-bottom:30px}
+h2{font-size:1.3rem;color:#4db6ac;margin:40px 0 16px;padding-bottom:8px;border-bottom:2px solid #21262d}
+h3{font-size:1.1rem;color:#80cbc4;margin:24px 0 12px}
+
+.alert-box{background:linear-gradient(135deg,#0d2818,#0d1117);border:2px solid #26a69a;border-radius:12px;padding:20px 24px;margin:20px 0}
+.alert-box h3{color:#26a69a;margin-top:0}
+
+.think-box{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:18px;margin:14px 0}
+.think-wrong{border-left:4px solid #f85149}
+.think-right{border-left:4px solid #3fb950}
+.think-label{font-size:.78rem;font-weight:700;margin-bottom:6px}
+.think-label.wrong{color:#f85149}
+.think-label.right{color:#3fb950}
+
+.analogy-box{background:linear-gradient(135deg,#0d1f3c,#0d1117);border:2px solid #4db6ac;border-radius:12px;padding:20px 24px;margin:18px 0}
+.analogy-box h4{color:#4db6ac;margin-bottom:10px;font-size:1rem}
+
+.compare-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
+.compare-table th{background:#21262d;color:#4db6ac;padding:10px 14px;text-align:left;font-weight:600}
+.compare-table td{padding:10px 14px;border-bottom:1px solid #21262d}
+.compare-table tr:nth-child(even) td{background:#161b2288}
+.compare-table .highlight{color:#f0e68c;font-weight:700}
+.compare-table .correct{color:#3fb950;font-weight:700}
+.compare-table .wrong{color:#f85149;font-weight:700}
+
+.keyword-box{display:inline-block;background:#26a69a22;border:1px solid #26a69a;border-radius:6px;padding:3px 10px;margin:3px;font-size:.85rem;color:#4db6ac}
+
+.vocab-section{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin:16px 0}
+.vocab-term{font-weight:700;color:#80cbc4;font-size:1rem}
+.vocab-reading{color:#8b949e;font-size:.82rem;margin-left:8px}
+.vocab-def{margin-top:6px;padding-left:16px;border-left:3px solid #30363d}
+.vocab-example{color:#8b949e;font-size:.85rem;font-style:italic;margin-top:4px}
+
+.quiz-section{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin:16px 0}
+.quiz-q{font-weight:700;color:#fff;margin-bottom:12px}
+details{margin:10px 0}
+details summary{cursor:pointer;color:#4db6ac;font-weight:600;padding:6px 0;user-select:none}
+details summary:hover{color:#80cbc4}
+details .answer{padding:12px 16px;background:#0d1117;border-radius:8px;margin-top:8px;border:1px solid #21262d}
+
+.section-num{display:inline-block;background:#26a69a;color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:middle}
+
+.flow-diagram{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px;margin:16px 0;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.5;color:#8b949e;overflow-x:auto;white-space:pre}
+
+.pattern-card{background:#161b22;border-radius:10px;padding:16px 20px;margin:12px 0;border:1px solid #30363d}
+.pattern-card strong{color:#fff}
+
+.tip-box{background:linear-gradient(135deg,#0d2818,#0d1117);border:2px solid #3fb950;border-radius:12px;padding:18px 22px;margin:18px 0}
+.tip-box h4{color:#3fb950;margin-bottom:8px}
+
+a{color:#4db6ac;text-decoration:none}
+a:hover{text-decoration:underline}
+.back-link{display:inline-block;margin-bottom:20px;color:#8b949e;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="補強_00_ダッシュボード.html" class="back-link">&larr; ダッシュボードに戻る</a>
+
+<h1>補強_14: NLP 集中補強</h1>
+<div class="subtitle">用語の正確な理解が得点力を決める — 75%→85%への道</div>
+
+<!-- ===== Section 0: Pattern Analysis ===== -->
+<h2><span class="section-num">0</span>あなたの思考パターン分析</h2>
+
+<div class="alert-box">
+<h3>4回目のNLP分野: 12問中3問を間違えた (75%)</h3>
+<p>合格ラインは超えたが、3問のミスは全て<strong>「用語の不正確な理解」</strong>が原因。似た概念を正確に区別できれば85%に到達できる。</p>
+</div>
+
+<div class="pattern-card" style="border-left:4px solid #f85149">
+<strong>共通の根本原因: 「なんとなく分かる」で選んでいる</strong><br>
+Q37: 「フレーズのカタログ」→ 正規表現っぽい → 不正解 (正解はリスト)<br>
+Q39: 「TP/(TP+FP)」→ BLEUっぽい → 不正解 (正解は精度=Precision)<br>
+Q41: 提案がない → ログ有効化が必要そう → 不正解 (正解は30分待つ)<br>
+→ 全て「なんとなく」ではなく「定義を正確に知っている」かが問われた
+</div>
+
+<!-- ===== Section 1: Q37 List vs Regex Entity ===== -->
+<h2><span class="section-num">1</span>リストエンティティ vs 正規表現エンティティ — 「カタログ」がキーワード</h2>
+
+<h3>Q37 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「パターン マッチング意図認識」→ パターン → 正規表現 (regex) でしょ<br>
+「フレーズのカタログで定義したエンティティのみ」→ 正規表現でフィルタリング<br>
+→ <strong>正規表現エンティティ</strong>を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. 「フレーズの<strong>カタログ</strong>で定義した」→ カタログ = <strong>リスト</strong> (項目の一覧表)<br>
+2. 「定義したエンティティ<strong>のみ</strong>を検出」→ リストに載っている項目だけにマッチ<br>
+3. <strong>リストエンティティ</strong> + <strong>厳密モード</strong> = リスト内の項目のみマッチ
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 学校の名簿</h4>
+<p>
+<strong>リストエンティティ</strong> = 出席簿 (名前のリスト)<br>
+→ 「田中」「佐藤」「鈴木」とリストに書いてある人だけ出席確認<br>
+→ リストにない「山田」が来ても無視 (厳密モード)<br><br>
+<strong>正規表現エンティティ</strong> = パターンルール<br>
+→ 「電話番号は090-XXXX-XXXX形式で検出」<br>
+→ 具体的な値ではなく<strong>形式のルール</strong>を定義<br><br>
+<span style="color:#f0e68c">「カタログ」「リスト」「一覧」→ リストエンティティ<br>
+「パターン」「形式」「書式」→ 正規表現エンティティ</span>
+</p>
+</div>
+
+<table class="compare-table">
+<thead>
+<tr><th></th><th>リストエンティティ (List)</th><th>正規表現エンティティ (Regex)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>定義方法</strong></td><td class="highlight">具体的な値のリスト</td><td class="highlight">パターン (正規表現)</td></tr>
+<tr><td><strong>例</strong></td><td>「東京」「大阪」「名古屋」</td><td><code>[0-9]{3}-[0-9]{4}</code></td></tr>
+<tr><td><strong>マッチ対象</strong></td><td>リストに載っている値だけ</td><td>パターンに合う任意の文字列</td></tr>
+<tr><td><strong>厳密モード</strong></td><td class="correct">リスト外は一切マッチしない</td><td>正規表現に合わなければマッチしない</td></tr>
+<tr><td><strong>キーワード</strong></td><td class="correct">「カタログ」「フレーズの一覧」</td><td>「形式」「パターン」「書式」</td></tr>
+<tr><td><strong>使用場面</strong></td><td>都市名、製品名、カテゴリ名</td><td>電話番号、郵便番号、メールアドレス</td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<h4>判断テクニック: 「カタログ」=「リスト」</h4>
+<p>問題文に<span class="keyword-box">フレーズのカタログ</span>と出たら → <strong>リストエンティティ</strong>一択。<br>
+「カタログ」は日本語で「目録」「一覧表」。具体的な項目の羅列 = リスト。</p>
+</div>
+
+<!-- ===== Section 2: Q39 Precision vs BLEU ===== -->
+<h2><span class="section-num">2</span>CLU メトリクス — 精度 (Precision) / 再現率 (Recall) / F1 / BLEU</h2>
+
+<h3>Q39 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「正しく識別された陽性と、すべての識別された陽性の比率」<br>
+→ 数式っぽくてよく分からない → BLEU は聞いたことある<br>
+→ <strong>BLEU</strong> を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. 「正しく識別された陽性 (真陽性)」= <strong>TP (True Positive)</strong><br>
+2. 「すべての識別された陽性」= TP + FP (True Positive + False Positive)<br>
+3. TP / (TP + FP) = <strong>精度 (Precision)</strong> の定義そのもの<br>
+4. BLEU は<strong>翻訳の品質評価</strong>メトリクス → CLU とは関係ない
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 魚釣りで理解するメトリクス</h4>
+<p>
+あなたは池で「鯛」を釣りたい。<br><br>
+<strong>精度 (Precision)</strong> = 釣った魚のうち、本当に鯛だった割合<br>
+→ 10匹釣って8匹が鯛 → 精度 80%<br>
+→ 「釣ったものの正確さ」= <strong>TP / (TP + FP)</strong><br><br>
+<strong>再現率 (Recall)</strong> = 池にいる鯛のうち、釣り上げられた割合<br>
+→ 池に20匹の鯛がいて8匹釣った → 再現率 40%<br>
+→ 「見逃さなかった割合」= <strong>TP / (TP + FN)</strong><br><br>
+<strong>F1</strong> = 精度と再現率のバランス指標<br>
+→ 両方のスコアを総合した評価値<br><br>
+<strong>BLEU</strong> = 翻訳の「自然さ」を測る指標 (Bilingual Evaluation Understudy)<br>
+→ 機械翻訳の結果が人間の翻訳にどれだけ近いか<br>
+→ <span style="color:#f85149">CLU (会話言語理解) とは全く無関係!</span>
+</p>
+</div>
+
+<table class="compare-table">
+<thead>
+<tr><th>メトリクス</th><th>数式</th><th>意味</th><th>使う場面</th></tr>
+</thead>
+<tbody>
+<tr><td class="correct">精度 (Precision)</td><td class="highlight">TP / (TP + FP)</td><td>判定の正確さ</td><td>CLU, Custom Vision</td></tr>
+<tr><td>再現率 (Recall)</td><td>TP / (TP + FN)</td><td>見逃さなかった割合</td><td>CLU, Custom Vision</td></tr>
+<tr><td>F1スコア</td><td>2 * P * R / (P + R)</td><td>精度と再現率の調和平均</td><td>CLU, Custom Vision</td></tr>
+<tr><td class="wrong">BLEU</td><td>n-gram一致率</td><td>翻訳の自然さ</td><td class="wrong">翻訳のみ (CLUには使わない!)</td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<h4>暗記カード: 「TP/(TP+FP)=精度」は鉄板</h4>
+<p>この公式は<strong>定義そのもの</strong>なので、暗記するしかない。</p>
+<div style="margin-top:10px;font-family:monospace;font-size:1rem;color:#f0e68c">
+TP/(TP+FP) = 精度 (Precision) = 「言い当てた正確さ」<br>
+TP/(TP+FN) = 再現率 (Recall) = 「見逃さなかった割合」
+</div>
+<p style="margin-top:10px">覚え方: <strong>P</strong>recision の分母は TP+<strong>F</strong><strong>P</strong> (Pが揃う)<br>
+<strong>R</strong>ecall の分母は TP+F<strong>N</strong> (Nが入る=見逃し=No detect)</p>
+</div>
+
+<!-- ===== Section 3: Q41 Active Learning ===== -->
+<h2><span class="section-num">3</span>アクティブ ラーニング — 30分の遅延ルール</h2>
+
+<h3>Q41 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「アクティブ ラーニングの提案が何もない」→ 機能が動いていないのでは?<br>
+→ 「プロジェクトのログ記録を有効にする」必要がありそう<br>
+→ <strong>ログ記録を有効化</strong>を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. アクティブ ラーニングは<strong>既定で有効</strong>になっている → 有効化は不要<br>
+2. 提案が表示されない理由 → <strong>約30分の遅延</strong>がある<br>
+3. これはシステムの仕様 (インデックス更新コストとパフォーマンスのバランス)<br>
+4. 正解: <strong>少なくとも30分待ってから提案を確認する</strong>
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: ネット注文の配送</h4>
+<p>
+Amazonで注文したら、「注文完了」画面は出るが、すぐに届かない。<br>
+「配送されてないじゃないか!」と怒る前に、<strong>配達時間を待つ</strong>必要がある。<br><br>
+アクティブ ラーニングも同じ:<br>
+1. 顧客が質問をする → 注文完了 (データは記録されている)<br>
+2. 約30分後 → 配達完了 (提案として表示される)<br>
+3. ログ記録の有効化 → 既に「店は営業中」(既定で有効)<br><br>
+<span style="color:#f0e68c"><strong>「提案が表示されない」→ まず30分待つ!</strong></span>
+</p>
+</div>
+
+<div class="tip-box">
+<h4>アクティブ ラーニングの重要ポイント3つ</h4>
+<ol style="padding-left:20px;margin-top:8px">
+<li><strong>既定で有効</strong> → 「有効にする」は罠選択肢</li>
+<li><strong>約30分の遅延</strong> → リアルタイムではない</li>
+<li>遅延の理由 = <strong>インデックス更新コストとパフォーマンスのバランス</strong></li>
+</ol>
+</div>
+
+<!-- ===== Section 4: Q40以降 用語解説 (NLP関連) ===== -->
+<h2><span class="section-num">4</span>Q40以降の問題で使われた用語解説</h2>
+
+<p style="color:#8b949e;margin-bottom:16px">4回目の試験Q40以降で登場した、理解しにくかった用語を解説します。</p>
+
+<!-- Q40 vocabulary -->
+<div class="vocab-section">
+<div class="vocab-term">オーケストレーション ワークフロー <span class="vocab-reading">(Orchestration Workflow)</span></div>
+<div class="vocab-def">
+複数のAIモデル/プロジェクトを<strong>指揮者のように統合・調整する仕組み</strong>。<br>
+例えば、1つのボットが「質問応答」「意図認識」「雑談」の3つのモデルを使い分ける場合、<br>
+どのモデルにリクエストを送るかを判断する<strong>交通整理役</strong>。
+<div class="vocab-example">
+Q40: 「複数のLanguage Understandingモデルと質問応答プロジェクトをボットで使用するために調整して接続する」<br>
+→ オーケストレーション = 複数サービスの交通整理
+</div>
+</div>
+</div>
+
+<div class="vocab-section">
+<div class="vocab-term">Language Understanding <span class="vocab-reading">(LUIS / CLU)</span></div>
+<div class="vocab-def">
+ユーザーの発話 (テキスト) から<strong>意図 (Intent)</strong> と <strong>エンティティ (Entity)</strong> を識別するAIモデル。<br>
+「東京から大阪への新幹線を予約して」→ 意図: 予約, エンティティ: 東京 (出発地), 大阪 (目的地)
+<div class="vocab-example">旧名称: LUIS → 新名称: CLU (Conversational Language Understanding)</div>
+</div>
+</div>
+
+<div class="vocab-section">
+<div class="vocab-term">質問応答プロジェクト <span class="vocab-reading">(Question Answering Project)</span></div>
+<div class="vocab-def">
+FAQ形式のナレッジベースを作成し、ユーザーの質問に自動回答するサービス。<br>
+「営業時間は?」→ 「9時から17時です」のように、登録済みのQ&Aペアから回答を返す。
+<div class="vocab-example">旧名称: QnA Maker → Azure Language の質問応答機能に統合</div>
+</div>
+</div>
+
+<div class="vocab-section">
+<div class="vocab-term">アクティブ ラーニング <span class="vocab-reading">(Active Learning)</span></div>
+<div class="vocab-def">
+ユーザーが実際に送ってきた質問のうち、<strong>既存のQ&Aペアに近いが完全一致しないもの</strong>を自動的に検出し、<br>
+「この質問を既存の回答にリンクしますか?」と<strong>提案</strong>してくれる機能。<br>
+モデルを自動改善するための仕組み。
+<div class="vocab-example">
+<strong>重要:</strong> 提案の表示には約30分の遅延あり (Q41の正解ポイント)<br>
+既定で有効 → 手動で有効にする必要なし
+</div>
+</div>
+</div>
+
+<div class="vocab-section">
+<div class="vocab-term">パターン マッチング意図認識 <span class="vocab-reading">(Pattern Matching Intent Recognition)</span></div>
+<div class="vocab-def">
+音声入力をリアルタイムで処理し、事前定義されたパターンに基づいて<strong>意図</strong>と<strong>エンティティ</strong>を認識する仕組み。<br>
+CLUのクラウド呼び出し不要で、<strong>ローカルで高速に動作</strong>する。
+<div class="vocab-example">
+エンティティの種類:<br>
+- <strong>リストエンティティ</strong>: 具体的な値の一覧 (「東京」「大阪」)<br>
+- <strong>正規表現エンティティ</strong>: パターン (電話番号形式 etc.)<br>
+- <strong>Any エンティティ</strong>: 任意のテキスト
+</div>
+</div>
+</div>
+
+<div class="vocab-section">
+<div class="vocab-term">厳密モード <span class="vocab-reading">(Strict Mode)</span></div>
+<div class="vocab-def">
+リストエンティティで使用するオプション。有効にすると、<br>
+<strong>リストに定義された値と完全に一致する場合のみ</strong>マッチする。<br>
+リストにない値は一切検出されない。
+<div class="vocab-example">
+リスト = [「東京」「大阪」]、厳密モード=ON<br>
+「東京に行きたい」→ 「東京」を検出 &#10004;<br>
+「名古屋に行きたい」→ 何も検出しない &#10004; (リストにないため)
+</div>
+</div>
+</div>
+
+<div class="vocab-section">
+<div class="vocab-term">CLU のトレーニング方法: 標準 と 高度 <span class="vocab-reading">(Standard / Advanced)</span></div>
+<div class="vocab-def">
+<strong>標準 (Standard)</strong>: 高速トレーニング。少ないデータでも動作。テスト用途に適する。<br>
+<strong>高度 (Advanced)</strong>: 深層学習を使用。より高精度だが時間がかかる。本番用途に適する。<br>
+<div class="vocab-example">
+Q38 (正解): 「標準および高度のみ」が使用可能。<br>
+「決定的 (Deterministic)」は旧LUIS のメソッドであり、CLU では使えない。
+</div>
+</div>
+</div>
+
+<div class="vocab-section">
+<div class="vocab-term">バイリンガル評価代役 (BLEU) <span class="vocab-reading">(Bilingual Evaluation Understudy)</span></div>
+<div class="vocab-def">
+<strong>機械翻訳</strong>の品質を評価するためのメトリクス。<br>
+機械翻訳の出力と人間の翻訳の参照テキストを比較し、n-gram (連続する単語列) の一致率を計算。
+<div class="vocab-example">
+<span style="color:#f85149"><strong>CLU (会話言語理解) のメトリクスではない!</strong></span><br>
+CLU のメトリクスは精度 (Precision)、再現率 (Recall)、F1スコア。<br>
+BLEU は Azure Translator のカスタムモデル評価に使用する。
+</div>
+</div>
+</div>
+
+<!-- ===== Section 5: Quiz ===== -->
+<h2><span class="section-num">5</span>確認クイズ — 用語の理解を確認</h2>
+
+<div class="quiz-section">
+<div class="quiz-q">Q1. パターンマッチング意図認識で「コーヒー」「紅茶」「ジュース」のいずれかだけを検出したい。どのエンティティ型を使用しますか?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: 厳密モードを使用したリストエンティティ</strong><br><br>
+「コーヒー」「紅茶」「ジュース」= 具体的な値のリスト = <strong>リストエンティティ</strong><br>
+「いずれかだけ」= リスト外は検出しない = <strong>厳密モード</strong><br><br>
+正規表現は「パターン」を定義するもの。「コーヒー」は形式ではなく具体的な値。
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q2. CLU モデルの評価で「実際に犬のもののうち、モデルが正しく犬と判定した割合」を知りたい。どのメトリクスを使いますか?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: 再現率 (Recall)</strong><br><br>
+「実際に犬のもののうち」→ 母集団が「実際の犬」→ TP / (TP + <strong>FN</strong>) = <strong>再現率</strong><br><br>
+精度 (Precision) ではない! 精度は「モデルが犬と言ったもののうち、本当に犬だった割合」。<br>
+母集団の違いがポイント:<br>
+- 精度: 母集団 = モデルが「犬」と判定した全て<br>
+- 再現率: 母集団 = 実際に犬である全て
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q3. カスタム質問応答プロジェクトでアクティブラーニングを使用しています。新しい質問が30件寄せられましたが、提案が1件も表示されません。管理作業を最小限に抑えて解決するには?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: 少なくとも30分待ってから提案を確認する</strong><br><br>
+アクティブ ラーニングは<strong>既定で有効</strong>。ログ記録や手動操作は不要。<br>
+提案の表示には<strong>約30分の遅延</strong>がある (仕様)。<br>
+「管理作業を最小限」→ 何もせずに待つのが最小限の作業。
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q4. Azure Translatorのカスタム翻訳モデルの品質を評価するメトリクスは?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: BLEU (Bilingual Evaluation Understudy)</strong><br><br>
+<strong>BLEU は翻訳品質の専用メトリクス</strong>。CLU (精度/再現率/F1) とは別物。<br>
+Q39の罠選択肢だったBLEUが、ここでは正解になる!<br><br>
+<span style="color:#f0e68c">ポイント: BLEU = 翻訳のみ。CLU = 精度/再現率/F1。使い分けを暗記!</span>
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q5. メールアドレスの形式 (xxx@yyy.zzz) にマッチするエンティティを検出したい。どのエンティティ型を使いますか?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: 正規表現エンティティ (Regex Entity)</strong><br><br>
+「メールアドレスの<strong>形式</strong>」→ 具体的な値ではなく<strong>パターン</strong>を定義<br>
+→ 正規表現: <code>[a-zA-Z]+@[a-zA-Z]+\.[a-zA-Z]+</code><br><br>
+リストエンティティではない! 世界中のメールアドレスをリストに全部書くのは不可能。<br>
+<span style="color:#f0e68c">具体値 = リスト、パターン/形式 = 正規表現</span>
+</div>
+</details>
+</div>
+
+<!-- ===== Section 6: Summary ===== -->
+<h2><span class="section-num">6</span>3つの鉄則まとめ</h2>
+
+<div class="tip-box" style="margin-bottom:14px">
+<h4>鉄則 1: 「カタログ」「一覧」→ リストエンティティ / 「形式」「パターン」→ 正規表現</h4>
+<p>問題文のキーワードで判断。具体的な値 = リスト、文字列パターン = regex。</p>
+</div>
+
+<div class="tip-box" style="border-color:#4db6ac;margin-bottom:14px">
+<h4 style="color:#4db6ac">鉄則 2: TP/(TP+FP) = 精度 / TP/(TP+FN) = 再現率 / BLEU = 翻訳のみ</h4>
+<p>CLU のメトリクスは精度・再現率・F1。BLEU は翻訳専用。混同しない。</p>
+</div>
+
+<div class="tip-box" style="border-color:#80cbc4">
+<h4 style="color:#80cbc4">鉄則 3: アクティブ ラーニング = 既定有効 + 30分遅延</h4>
+<p>「提案がない」→ 30分待つ。「有効にする」は罠。「管理作業を最小限」→ 待つだけ。</p>
+</div>
+
+<div style="text-align:center;margin-top:40px;padding:20px;background:#161b22;border-radius:12px;border:1px solid #30363d">
+<p style="color:#3fb950;font-size:1.1rem;font-weight:700">NLP 75%→目標85%: 用語の正確な理解で3問のミスをゼロに!</p>
+<p style="color:#8b949e;font-size:.85rem;margin-top:6px">Updated 2026-03-01 | 補強_14 v1.0</p>
+</div>
+
+</div>
+</body>
+</html>

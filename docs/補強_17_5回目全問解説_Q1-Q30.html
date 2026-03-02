@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5回目全問解説 Q1-Q30</title>
+<style>
+
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --text-dim: #8b949e;
+  --cyan: #00bcd4;
+  --green: #66bb6a;
+  --red: #ef5350;
+  --orange: #ffa726;
+  --blue: #42a5f5;
+  --purple: #ab47bc;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:"Segoe UI","Meiryo",sans-serif; line-height:1.7; padding:20px; max-width:960px; margin:0 auto; }
+
+.page-header { text-align:center; padding:30px 20px; margin-bottom:30px; background:linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-radius:16px; border:1px solid var(--cyan); }
+.page-header h1 { font-size:1.8em; color:var(--cyan); margin-bottom:8px; }
+.page-header .subtitle { color:var(--text-dim); font-size:0.95em; }
+.page-header .badge { display:inline-block; background:var(--cyan); color:#000; padding:4px 16px; border-radius:20px; font-weight:bold; margin-top:10px; }
+
+.toc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:30px; }
+.toc h2 { color:var(--cyan); font-size:1.2em; margin-bottom:12px; }
+.toc-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(100px, 1fr)); gap:8px; }
+.toc-item { display:block; text-align:center; padding:8px; border-radius:8px; text-decoration:none; font-weight:bold; transition:transform 0.2s; }
+.toc-item:hover { transform:scale(1.05); }
+.toc-correct { background:#1b3a1b; color:var(--green); border:1px solid var(--green); }
+.toc-incorrect { background:#3a1b1b; color:var(--red); border:1px solid var(--red); }
+.toc-partial { background:#3a2e1b; color:var(--orange); border:1px solid var(--orange); }
+
+.q-block { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:20px; }
+.q-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.q-num { font-size:1.4em; font-weight:bold; color:var(--cyan); min-width:50px; }
+.q-status { padding:4px 14px; border-radius:20px; font-size:0.85em; font-weight:bold; }
+.status-correct { background:#1b3a1b; color:var(--green); border:1px solid var(--green); }
+.status-incorrect { background:#3a1b1b; color:var(--red); border:1px solid var(--red); }
+.status-partial { background:#3a2e1b; color:var(--orange); border:1px solid var(--orange); }
+.q-text { color:var(--text-dim); font-size:0.95em; margin-bottom:20px; padding:12px; background:rgba(0,188,212,0.05); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; }
+
+.choices-analysis { display:flex; flex-direction:column; gap:14px; }
+.choice-item { padding:16px; border-radius:10px; border-left:4px solid transparent; }
+.choice-item.correct { background:rgba(102,187,106,0.08); border-left-color:var(--green); }
+.choice-item.wrong { background:rgba(239,83,80,0.06); border-left-color:var(--red); }
+.choice-label { font-weight:bold; font-size:1.05em; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.choice-mark { display:inline-block; padding:2px 10px; border-radius:12px; font-size:0.75em; font-weight:bold; }
+.correct-mark { background:var(--green); color:#000; }
+.wrong-mark { background:var(--red); color:#fff; }
+.user-mark, .your-answer { background:var(--orange); color:#000; }
+.choice-detail { padding-left:8px; }
+.choice-detail p { margin-bottom:10px; font-size:0.92em; line-height:1.7; }
+.why-correct { color:#a5d6a7; }
+.why-wrong { color:#ef9a9a; }
+.exam-intent { color:#90caf9; }
+.when-correct { color:#ce93d8; }
+
+.key-takeaway { margin-top:18px; padding:14px 18px; background:linear-gradient(135deg, rgba(0,188,212,0.1), rgba(66,165,245,0.08)); border:1px solid rgba(0,188,212,0.3); border-radius:10px; font-size:0.9em; line-height:1.8; }
+.key-takeaway strong { color:var(--cyan); }
+
+table { color:var(--text); }
+table th { background:rgba(0,188,212,0.15) !important; color:var(--cyan) !important; border-color:var(--border) !important; }
+table td { border-color:var(--border) !important; }
+table tr:nth-child(even) { background:rgba(255,255,255,0.03); }
+
+.legend { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-bottom:24px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+.legend-title { font-weight:bold; color:var(--cyan); margin-right:8px; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:0.85em; }
+.legend-dot { width:14px; height:14px; border-radius:50%; display:inline-block; }
+
+.nav-link { display:inline-block; background:var(--card); border:1px solid var(--cyan); color:var(--cyan); padding:10px 24px; border-radius:10px; text-decoration:none; font-weight:bold; margin:10px 8px; transition:background 0.2s; }
+.nav-link:hover { background:rgba(0,188,212,0.15); }
+
+.footer { text-align:center; padding:20px; color:var(--text-dim); font-size:0.8em; margin-top:30px; border-top:1px solid var(--border); }
+
+@media (max-width:600px) {
+  body { padding:10px; }
+  .q-block { padding:16px; }
+  .toc-grid { grid-template-columns:repeat(5, 1fr); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>5回目全問解説 Q1-Q30</h1>
+  <p class="subtitle">AI-102 模擬試験5回目 ── 全選択肢の正誤理由・出題意図・逆パターン</p>
+  <span class="badge">Part 1: Q1-Q30</span>
+</div>
+
+
+<div class="legend">
+  <span class="legend-title">凡例</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span> <span style="color:#a5d6a7">なぜ正解か</span></span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span> <span style="color:#ef9a9a">なぜ不正解か</span></span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span> <span style="color:#90caf9">出題意図</span></span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span> <span style="color:#ce93d8">正解になる問題</span></span>
+</div>
+
+
+<div class="toc"><h2>目次</h2><div class="toc-grid">
+  <a href="#q1" class="toc-item toc-incorrect">Q1 ✗</a>
+  <a href="#q2" class="toc-item toc-correct">Q2 ○</a>
+  <a href="#q3" class="toc-item toc-correct">Q3 ○</a>
+  <a href="#q4" class="toc-item toc-correct">Q4 ○</a>
+  <a href="#q5" class="toc-item toc-correct">Q5 ○</a>
+  <a href="#q6" class="toc-item toc-correct">Q6 ○</a>
+  <a href="#q7" class="toc-item toc-correct">Q7 ○</a>
+  <a href="#q8" class="toc-item toc-correct">Q8 ○</a>
+  <a href="#q9" class="toc-item toc-correct">Q9 ○</a>
+  <a href="#q10" class="toc-item toc-correct">Q10 ○</a>
+  <a href="#q11" class="toc-item toc-correct">Q11 ○</a>
+  <a href="#q12" class="toc-item toc-correct">Q12 ○</a>
+  <a href="#q13" class="toc-item toc-correct">Q13 ○</a>
+  <a href="#q14" class="toc-item toc-correct">Q14 ○</a>
+  <a href="#q15" class="toc-item toc-correct">Q15 ○</a>
+  <a href="#q16" class="toc-item toc-incorrect">Q16 ✗</a>
+  <a href="#q17" class="toc-item toc-correct">Q17 ○</a>
+  <a href="#q18" class="toc-item toc-correct">Q18 ○</a>
+  <a href="#q19" class="toc-item toc-correct">Q19 ○</a>
+  <a href="#q20" class="toc-item toc-correct">Q20 ○</a>
+  <a href="#q21" class="toc-item toc-correct">Q21 ○</a>
+  <a href="#q22" class="toc-item toc-correct">Q22 ○</a>
+  <a href="#q23" class="toc-item toc-correct">Q23 ○</a>
+  <a href="#q24" class="toc-item toc-partial">Q24 △</a>
+  <a href="#q25" class="toc-item toc-correct">Q25 ○</a>
+  <a href="#q26" class="toc-item toc-correct">Q26 ○</a>
+  <a href="#q27" class="toc-item toc-correct">Q27 ○</a>
+  <a href="#q28" class="toc-item toc-correct">Q28 ○</a>
+  <a href="#q29" class="toc-item toc-correct">Q29 ○</a>
+  <a href="#q30" class="toc-item toc-correct">Q30 ○</a>
+</div></div>
+<!-- ============================================================
+     Exam 5 — Q1〜Q10 全選択肢解説フラグメント
+     ============================================================ -->
+
+<!-- ==================== Q1 ==================== -->
+<div class="q-block" id="q1">
+  <div class="q-header">
+    <span class="q-num">Q1</span>
+    <span class="q-status status-incorrect">不正解</span>
+  </div>
+  <div class="q-text">ユーザーがアップロードした画像に成人向けコンテンツが含まれないようにするサービスを、開発作業を最小限に抑えて選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> Azure Vision による Foundry Tools の画像分析</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure Vision の Image Analysis サービスは、画像からさまざまな視覚的特徴を抽出でき、その中に「成人向けコンテンツの検出（Adult Content Detection）」機能が組み込まれています。APIを呼び出すだけで成人向け・わいせつ・暴力的なコンテンツを検出でき、カスタムモデルのトレーニングが不要なため、開発作業が最小限で済みます。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: 空間分析 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure Vision の Foundry Tools における空間分析 <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>空間分析（Spatial Analysis）は、カメラからのストリーミングビデオを取り込み、物理空間内での人の動きや存在を分析するサービスです。静止画像の成人向けコンテンツ検出には対応していません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「Azure Vision」という同じブランド名の中にある異なるサービスの目的を混同させる狙いがあります。空間分析はビデオ解析であり、画像分析とは用途が全く異なることを理解しているかを問うています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「小売店舗のカメラ映像から、特定エリアに何人の人がいるかリアルタイムで検出する必要がある」という問題なら、空間分析が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Azure AI Face（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure AI Face サービス</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure AI Face は、画像に含まれる人の顔を検出・認識・分析するための専用サービスです。顔の位置、属性（年齢推定など）、顔の照合などが可能ですが、成人向けコンテンツの検出機能は備えていません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「画像を分析する」という点で Face サービスと Image Analysis を混同させる狙いがあります。Face は顔に特化しており、画像全体のコンテンツ分類は行いません。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「社員証の写真と本人の顔をリアルタイムで照合して本人確認を行うシステムを構築する」という問題なら、Azure AI Face が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Custom Vision（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure AI Custom Vision</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Custom Vision は独自の画像分類・物体検出モデルを構築できるサービスです。成人向けコンテンツの検出も技術的には可能ですが、トレーニングデータの準備やモデル構築が必要であり、「開発作業を最小限に抑える」という要件に反します。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「可能ではあるが最適ではない」選択肢として、受験者が要件（開発作業の最小化）を見落とすことを狙っています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「製造ラインで特定の製品の欠陥パターンを独自に学習させ、不良品を自動検出するシステムを構築する」という問題なら、Custom Vision が正解になります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 成人向けコンテンツ検出は Azure Vision Image Analysis の組み込み機能であり、空間分析（ビデオ解析用）・Face（顔認識用）・Custom Vision（カスタムモデル構築用）とは目的が異なる。
+  </div>
+</div>
+
+<!-- ==================== Q2 ==================== -->
+<div class="q-block" id="q2">
+  <div class="q-header">
+    <span class="q-num">Q2</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">ビデオファイルから分析情報を抽出し、使用する言語モデルをカスタマイズできるサービスを選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> Azure AI Video Indexer <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure AI Video Indexer は、ビデオから音声のトランスクリプション、顔認識、感情分析、キーワード抽出などの多様な分析情報を抽出できるサービスです。さらに、言語モデルのカスタマイズ機能を提供しており、特定の業界用語や専門用語を認識できるようにモデルを調整可能です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Azure Vision Image Analysis（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure Vision の Foundry Tools の画像分析</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Image Analysis は静止画像の分析に特化しており、ビデオファイルの処理や言語モデルのカスタマイズ機能を持っていません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「ビデオ」と「画像」の違いを混同させ、画像分析サービスでビデオも処理できると誤解させる狙いがあります。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「アップロードされた静止画像にタグやキャプションを自動付与するアプリを構築する」という問題なら、Image Analysis が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Azure AI Speech（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure AI Speech サービス</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Speech サービスは音声をテキストに変換（STT）したり、テキストを音声に変換（TTS）することが主な機能です。ビデオ全体の分析情報（顔認識、シーン検出、キーワード抽出など）を統合的に提供する機能はありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>ビデオには音声が含まれるため、Speech サービスでビデオ分析ができると誤解させる狙いがあります。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「コールセンターの音声通話をリアルタイムでテキストに書き起こすシステムを構築する」という問題なら、Azure AI Speech が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Azure AI Language（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure AI Language サービス</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure AI Language はテキストに対するNLP（自然言語処理）機能（感情分析、エンティティ認識、キーフレーズ抽出など）を提供しますが、ビデオファイルの直接処理はできません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「言語モデルのカスタマイズ」というキーワードに反応させ、Language サービスを選ばせる狙いがあります。しかし、ビデオ分析の文脈では Video Indexer が正解です。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「カスタマーレビューのテキストから感情分析とキーフレーズ抽出を行うアプリを構築する」という問題なら、Azure AI Language が正解になります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Azure AI Video Indexer はビデオ分析に特化した唯一のサービスであり、言語モデルのカスタマイズ機能を提供する。ビデオ + 言語カスタマイズ = Video Indexer と覚える。
+  </div>
+</div>
+
+<!-- ==================== Q3 ==================== -->
+<div class="q-block" id="q3">
+  <div class="q-header">
+    <span class="q-num">Q3</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">道路標識をスキャンしてテキストを読み上げるモバイルアプリに使用するサービスを、開発作業を最小限に抑えて選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> Foundry Tools の Azure Vision <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure Vision は OCR（光学文字認識）機能を内蔵しており、画像内のテキストを自動的に検出・抽出できます。道路標識のような実世界の画像からテキストを読み取るのに最適であり、追加のカスタムモデル構築なしにすぐ利用可能なため、開発作業が最小限で済みます。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Custom Vision（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure AI Custom Vision</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Custom Vision は画像の分類や物体検出のためのカスタムモデルを構築するサービスです。OCR（テキスト認識）機能は提供していないため、道路標識のテキストを読み取ることはできません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「画像認識」と「テキスト認識（OCR）」を混同させる狙いがあります。Custom Vision は画像のカテゴリ分けはできますが、画像内の文字を読み取る機能はありません。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「独自のデータセットで学習させ、特定ブランドのロゴを画像から識別するモデルを構築する」という問題なら、Custom Vision が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Azure AI Face（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure AI Face サービス</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure AI Face は人の顔の検出・認識・分析に特化したサービスです。テキストの読み取り（OCR）機能は一切提供していません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Azure AI の画像関連サービスの中で、各サービスの専門領域を正確に区別できるかを試しています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「セキュリティカメラの映像から特定の人物を識別して入退室管理を行うシステムを構築する」という問題なら、Azure AI Face が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Document Intelligence（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Foundry Tools の Azure ドキュメント インテリジェンス</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Document Intelligence はドキュメント（請求書、領収書、契約書など）からの構造化データ抽出に特化して設計されています。道路標識のような一般的な画像内のテキスト認識には適していません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Document Intelligence も OCR 技術を使用していますが、対象が「ドキュメント」であり「一般的な画像」ではないという違いを理解しているかを問うています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「請求書や領収書をスキャンし、金額・日付・取引先名などのフィールドを自動抽出するアプリを構築する」という問題なら、Document Intelligence が正解になります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 一般的な画像からのOCR（テキスト読み取り）は Azure Vision が担当。Document Intelligence はドキュメント専用、Custom Vision と Face にはOCR機能がない。
+  </div>
+</div>
+
+<!-- ==================== Q4 ==================== -->
+<div class="q-block" id="q4">
+  <div class="q-header">
+    <span class="q-num">Q4</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Azure AI 言語を使用してドキュメントの主要な概念を識別するために使用すべきエンドポイントを選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> キー フレーズ抽出 <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>キーフレーズ抽出（Key Phrase Extraction）エンドポイントは、テキストから主要な概念やトピックを表すフレーズを自動的に識別して抽出する機能です。「ドキュメントの主要な概念を識別する」という要件に直接対応しています。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: カスタムNER（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> カスタム NER（固有表現認識）エンドポイント</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>カスタム NER（Named Entity Recognition）はテキスト内の固有表現（人名、地名、組織名など）を独自に定義したカテゴリで抽出するためのものです。「主要な概念」の識別とは異なり、キーフレーズの抽出は行いません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「概念の識別」と「固有表現の認識」は似ているようで異なります。NER はあくまで特定のカテゴリに属するエンティティ（人名・場所名など）を抽出するものであり、文書の要旨を表すキーフレーズとは異なることを理解しているかを問うています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「医療文書から独自に定義した薬品名・症状・治療法といったカテゴリのエンティティを抽出するモデルを構築する」という問題なら、カスタム NER が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Azure Vision API（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Foundry Tools API の Azure Vision</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Vision API は画像解析のためのサービスであり、PDF ファイルの処理は可能ですが、テキストのキーフレーズ検出機能はありません。テキスト分析タスクには Azure AI Language サービスを使用する必要があります。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Azure Vision が PDF 処理に対応していることから、「ドキュメント分析 = Vision」と誤解させる狙いがあります。しかし、Vision が PDF から抽出できるのはテキストや画像情報であり、NLP 的な概念抽出はできません。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「PDF 文書からテキスト部分を OCR で読み取り、画像内の文字を抽出する」という問題なら、Azure Vision が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: 感情分析（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 感情分析（Sentiment Analysis）エンドポイント</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>感情分析はテキストのポジティブ/ネガティブ/ニュートラルな感情傾向を判定する機能です。ドキュメントの主要な概念やトピックの識別とは目的が異なります。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Azure AI Language サービスの複数のエンドポイント（キーフレーズ抽出、感情分析、エンティティ認識など）の違いを正確に区別できるかを問うています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「カスタマーレビューが肯定的か否定的かを自動判定するシステムを構築する」という問題なら、感情分析が正解になります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 「主要な概念の識別」= キーフレーズ抽出。NER（エンティティ認識）や感情分析とは目的が異なることを区別する。
+  </div>
+</div>
+
+<!-- ==================== Q5 ==================== -->
+<div class="q-block" id="q5">
+  <div class="q-header">
+    <span class="q-num">Q5</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Microsoft Foundry Service（Azure AI サービス）に対する認証に使用できる2つの方法を選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解1 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> サブスクリプション キー <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure AI サービスでは、単一サービスまたは複数サービスのサブスクリプションキーを使用して認証を行えます。リソース作成時に2つのキー（Key1, Key2）が発行され、HTTP リクエストのヘッダー（Ocp-Apim-Subscription-Key）にキーを含めることで認証できます。最もシンプルな認証方法です。</p>
+      </div>
+    </div>
+
+    <!-- 正解2 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> Microsoft Entra ID <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Microsoft Entra ID（旧 Azure Active Directory）のサービスプリンシパルとロールベースのアクセス制御（RBAC）を使用して、Azure AI サービスに対する認証を行えます。より安全なエンタープライズ向けの認証方法であり、きめ細かなアクセス制御が可能です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: SAML トークン（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> SAML トークン</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>SAML（Security Assertion Markup Language）トークンは、主に Web ブラウザベースのシングルサインオン（SSO）に使用されるプロトコルです。Azure AI サービスの API 認証では SAML トークンはサポートされていません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>SAML は Azure AD（Entra ID）と統合できるため、間接的に Azure 認証に関連すると思わせる狙いがあります。しかし、AI サービスの API 認証には使用できません。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「社内の Web アプリケーションに対してフェデレーション認証によるシングルサインオンを構成する」という問題なら、SAML が関連します。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Kerberos（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Kerberos</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Kerberos はオンプレミスの Active Directory 環境で使用されるネットワーク認証プロトコルです。クラウドベースの Azure AI サービス API への認証には対応していません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Kerberos は Windows ドメイン環境で広く使われる認証プロトコルであり、Microsoft 技術に詳しい人が「Microsoft の認証 = Kerberos も使える」と誤解することを狙っています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「オンプレミスの Active Directory ドメイン内でのネットワークリソースへのシングルサインオン認証を設定する」という問題なら、Kerberos が関連します。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Azure AI サービスの認証方法は「サブスクリプションキー」と「Microsoft Entra ID（サービスプリンシパル + RBAC）」の2つ。SAML や Kerberos はサポートされない。
+  </div>
+</div>
+
+<!-- ==================== Q6 ==================== -->
+<div class="q-block" id="q6">
+  <div class="q-header">
+    <span class="q-num">Q6</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Content Safety が Azure Blob Storage の画像にアクセスできるようにするために実行すべき2つのアクションを選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解1 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> Content Safety インスタンスのシステム割り当てマネージド ID を有効にします。 <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Content Safety リソースがBlobストレージにアクセスするには、まずシステム割り当てマネージド ID を有効にする必要があります。これにより、Content Safety リソースに Azure AD 上の ID が付与され、他の Azure リソースへの認証が可能になります。</p>
+      </div>
+    </div>
+
+    <!-- 正解2 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> ストレージ BLOB データ共同作成者/所有者/閲覧者ロールをシステム割り当てマネージド ID に割り当てます。 <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>マネージド ID を有効にした後、そのIDに対して Blob ストレージへのアクセス権限（ストレージ BLOB データ共同作成者/所有者/閲覧者のいずれか）を RBAC で割り当てる必要があります。これにより、Content Safety がストレージ内の画像を読み取ることが可能になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: ユーザー割り当てマネージド ID（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> ユーザー割り当てマネージド ID を作成して Content Safety インスタンスに関連付けます。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Content Safety リソースから Blob Storage へのアクセスでは、ユーザー割り当てマネージド ID は許可されていません。このシナリオではシステム割り当てマネージド ID のみが有効です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>マネージド ID には「システム割り当て」と「ユーザー割り当て」の2種類がありますが、Content Safety のこの構成ではシステム割り当てのみが使用可能であることを理解しているかを問うています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「複数の Azure リソース間で同一の ID を共有し、一元管理する必要がある」という問題なら、ユーザー割り当てマネージド ID が選択肢になり得ます。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: SAS トークン（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Blob Storage の SAS トークンを生成して Content Safety の接続文字列に設定します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>SAS（Shared Access Signature）トークンはストレージアクセスの一般的な方法ですが、Content Safety から Blob Storage へのアクセス構成では、マネージド ID を使用した RBAC ベースのアクセス制御が公式にサポートされている方法です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>ストレージアクセスの一般的な知識として SAS トークンを知っている受験者に、Content Safety 固有のアクセス構成方法を正確に理解しているかを問うています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「外部の第三者アプリケーションに対して、期限付きで特定のBlobコンテナへの読み取りアクセスを一時的に付与する」という問題なら、SAS トークンが正解になります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Content Safety から Blob Storage へのアクセスは「システム割り当てマネージド ID の有効化」+「BLOB データロールの割り当て」の2ステップ。ユーザー割り当てマネージド ID は使用不可。
+  </div>
+</div>
+
+<!-- ==================== Q7 ==================== -->
+<div class="q-block" id="q7">
+  <div class="q-header">
+    <span class="q-num">Q7</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Azure OpenAI リソースが Azure サブスクリプション内のアプリケーションでのみ使用できるようにするネットワークセキュリティ設定を選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> 無効、プライベート エンドポイント接続でアクセスの確立を許可します <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>ネットワークオプションを「無効」に設定すると、パブリックインターネットからのアクセスが遮断されます。その上でプライベートエンドポイントを構成することで、Azure サブスクリプション内の仮想ネットワーク（VNet）からのみアクセスが可能になります。これにより、Azure サブスクリプション内のアプリケーションに限定したアクセスが実現できます。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: すべてのネットワーク（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> すべてのネットワーク（インターネットを含む）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>「すべてのネットワーク」を選択すると、インターネットを含むあらゆるネットワークからリソースにアクセスできてしまいます。「Azure サブスクリプション内のアプリケーションでのみ使用」という要件を満たしません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>最も制限の緩い設定を選択肢に含めることで、セキュリティ要件を正確に読み取れるかを問うています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「開発フェーズでネットワーク制限なくどこからでも Azure OpenAI サービスにアクセスできるようにする」という問題なら、この設定が適切です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: 選択したネットワーク（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 選択したネットワークとプライベート エンドポイント</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>「選択したネットワーク」を構成する場合、IP アドレス範囲や VNet サブネットを指定してアクセスを制限できます。しかし、この構成では Azure 外部のネットワーク（特定の IP アドレス）からのアクセスも許可できてしまうため、「Azure サブスクリプション内のアプリケーションのみ」という厳密な要件を確実には満たしません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「選択したネットワーク」は一見すると制限的に見えますが、Azure 外部の IP アドレスも追加可能です。「無効 + プライベートエンドポイント」との違いを理解しているかを問うています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Azure VNet 内のアプリケーションと、特定のオフィスの固定 IP アドレスからのみアクセスを許可する」という問題なら、選択したネットワークが正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: ファイアウォール無効（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> ネットワーク制限なし（既定の設定）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>既定のネットワーク設定では、認証キーを持つ任意のクライアントからアクセスが可能です。ネットワークレベルでの制限が行われないため、要件を満たしません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>既定設定のまま運用することのセキュリティリスクを認識しているかを問うています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「迅速なプロトタイピングのため、ネットワーク制限なしでAzure OpenAI にアクセスできるようにする」というシナリオでは既定設定が使われます。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Azure 内部のみにアクセスを制限するには「無効 + プライベートエンドポイント」。「すべてのネットワーク」は全公開、「選択したネットワーク」は外部IPも追加可能。
+  </div>
+</div>
+
+<!-- ==================== Q8 ==================== -->
+<div class="q-block" id="q8">
+  <div class="q-header">
+    <span class="q-num">Q8</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Content Safety が画像に不適切なフラグを付けすぎている（一部の画像がアップロード後に表示されない）場合に、適切なコンテンツフラグを割り当てるための対処法を選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> 重大度レベルを調整します。 <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Content Safety はコンテンツを重大度レベル（0〜6の段階）で分類します。ブロックの重大度しきい値を調整することで、過検出（誤って安全な画像をブロック）や見逃し（有害な画像を通過）のバランスを最適化できます。ユーザーが安全な画像を表示できないと報告している場合、重大度しきい値を上げる（より寛容にする）ことで解決できます。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: カスタムモデルを再トレーニング（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> カスタム分類モデルを再トレーニングします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Content Safety は事前構築済みの AI モデルを使用しており、カスタムモデルの再トレーニングによって重大度判定の精度を直接制御する方法は、この問題の要件に対して過剰です。まずは重大度レベルのしきい値調整が適切な対処です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>問題を複雑に考えさせ、シンプルな設定調整を見落とさせる狙いがあります。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「特定の業界固有のコンテンツポリシーに合わせて、Content Safety のカスタムカテゴリを定義する必要がある」という問題なら、カスタムカテゴリの構成が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: ブロックリストを構成（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> ブロックリストを構成します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>ブロックリストは特定のテキストパターンをブロックするための機能であり、画像のコンテンツ分類の精度調整には使用しません。画像が過剰にブロックされている問題の解決には重大度レベルの調整が適切です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Content Safety の複数の構成オプションを混同させ、画像モデレーションに関連しない機能を選ばせる狙いがあります。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「テキストモデレーションにおいて、特定の不適切な単語やフレーズを明示的にブロックする」という問題なら、ブロックリストの構成が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: 画像サイズ変更（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> アップロードされる画像の最大サイズを増やします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>画像の最大サイズの変更は、アップロード可能なファイルサイズの制限に関するものであり、Content Safety によるコンテンツ分類の精度や判定結果には影響しません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「画像が表示されない」という問題を、コンテンツモデレーションではなく技術的なファイルサイズ制限の問題と誤解させる狙いがあります。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ユーザーが高解像度の画像をアップロードしようとするとエラーが発生する」という問題なら、ファイルサイズの設定変更が正解になります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Content Safety の過検出・見逃しの調整は「重大度レベル（しきい値）の調整」で行う。ユーザーフィードバックに基づいて定期的に監視・調整するのがベストプラクティス。
+  </div>
+</div>
+
+<!-- ==================== Q9 ==================== -->
+<div class="q-block" id="q9">
+  <div class="q-header">
+    <span class="q-num">Q9</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">会社のドキュメント内の有害なコンテンツを検出する AI ソリューションに含めるべき Microsoft Foundry サービスを選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> コンテンツの安全性（Content Safety） <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Content Safety は、テキストまたは画像内のコンテンツに自動的に有害フラグを設定する機能を提供する唯一のサービスです。4つのカテゴリ（嫌悪と公平性、性的、暴力、自傷）で不快なコンテンツを認識し、重大度レベルで分類します。ドキュメント内の有害コンテンツ検出に最適です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Azure AI Language（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure AI Language サービス</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure AI Language は感情分析、エンティティ認識、キーフレーズ抽出などの NLP 機能を提供しますが、有害コンテンツの検出・フラグ設定は専門外です。感情分析で「ネガティブ」と判定されたテキストが必ずしも有害とは限りません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「テキスト分析」と「有害コンテンツ検出」を混同させる狙いがあります。テキストの分析はできても、安全性の判定は Content Safety の専門領域です。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ドキュメントからキーフレーズや名前付きエンティティを抽出し、メタデータとして保存する」という問題なら、Azure AI Language が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Azure Vision（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Foundry Tools の Azure Vision</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Vision は画像解析に特化しており、成人向けコンテンツの検出機能はありますが、テキストドキュメント内の有害コンテンツ（ヘイトスピーチ、暴力的表現など）の検出は行えません。ドキュメント全体の有害性判定には Content Safety が必要です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Azure Vision の成人向けコンテンツ検出機能を知っている受験者が、テキストの有害コンテンツ検出にも使えると誤解することを狙っています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ユーザーがアップロードした画像に成人向けまたは暴力的な視覚コンテンツが含まれないかチェックする」という問題なら、Azure Vision も選択肢になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Document Intelligence（推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Foundry Tools の Azure ドキュメント インテリジェンス</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Document Intelligence はドキュメントから構造化データ（フィールド、テーブル、キー・バリューペアなど）を抽出するサービスです。コンテンツの「有害性」を判定する機能はありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「ドキュメント」というキーワードに反応させ、ドキュメント処理の専門サービスである Document Intelligence を選ばせる狙いがあります。しかし、有害コンテンツの検出は Content Safety の役割です。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「受信した請求書から金額、日付、取引先名などの構造化データを自動抽出する」という問題なら、Document Intelligence が正解になります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 有害コンテンツの検出 = Content Safety。4カテゴリ（嫌悪/公平性、性的、暴力、自傷）を覚える。Language は NLP、Vision は画像解析、Document Intelligence はデータ抽出であり、安全性判定ではない。
+  </div>
+</div>
+
+<!-- ==================== Q10 ==================== -->
+<div class="q-block" id="q10">
+  <div class="q-header">
+    <span class="q-num">Q10</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">AI を利用した e ラーニングプラットフォームで、不適切または誤解を招く教材の生成を防ぎ、学術基準に準拠させるために実装すべきソリューションを選択する問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> Microsoft Foundry Content Safety を実装します。 <span class="choice-mark user-mark">あなたの回答</span></div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Content Safety は、ユーザー入力と参照ドキュメントを分析して有害またはポリシー違反のコンテンツを検出・ブロックし、生成された教材が安全で準拠していることを確認できます。AI が生成するコンテンツの品質管理と安全性確保に最適なソリューションです。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Text Analytics（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure AI Services Text Analytics を実装します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Text Analytics はセンチメント（感情傾向）を評価する機能を持っていますが、コンテンツの安全性やコンプライアンスへの対処は行いません。「ポジティブ/ネガティブ」の判定と「有害/安全」の判定は全く異なる機能です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>テキストの分析ができるという点で、Text Analytics でコンテンツの安全性も判定できると誤解させる狙いがあります。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「学生のフィードバックテキストの感情傾向を分析し、コースの満足度を定量化する」という問題なら、Text Analytics が正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: カスタムモデルのトレーニング（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> カスタムモデルをトレーニングします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>カスタムモデルのトレーニングはコンテンツの関連性や品質を向上させる可能性がありますが、不適切な出力や誤解を招く出力から保護する機能は提供しません。コンテンツの安全性とコンプライアンスの確保は別の仕組みが必要です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「モデルを良くすれば不適切なコンテンツも出なくなる」という誤解を狙っています。しかし、モデルの精度向上とコンテンツ安全性の確保は別のレイヤーの対策です。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「特定の教科・分野に特化した、より正確な教育コンテンツを生成するためにモデルを最適化する」という問題なら、カスタムモデルのトレーニングが正解になります。</p>
+      </div>
+    </div>
+
+    <!-- 不正解: Azure Translator（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure Translator を実装します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Translator は多言語サポートを通じてアクセシビリティを強化するサービスです。テキストの翻訳や言語検出は可能ですが、コンテンツの安全性とコンプライアンスの確保に関する主要な問題には一切対処できません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>e ラーニングプラットフォームの「国際化」ニーズと「安全性」ニーズを混同させる狙いがあります。多言語対応は重要ですが、この問題の要件（不適切コンテンツの防止）とは無関係です。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「e ラーニングプラットフォームの教材を複数の言語に自動翻訳し、グローバルな学習者に対応する」という問題なら、Azure Translator が正解になります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> AI 生成コンテンツの安全性・コンプライアンス確保 = Content Safety。モデル精度向上（カスタムトレーニング）、感情分析（Text Analytics）、翻訳（Translator）はそれぞれ別の目的のサービス。
+  </div>
+</div>
+<!-- Q11-Q20 全選択肢解説 HTMLフラグメント -->
+
+<!-- ===== Q11 ===== -->
+<div class="q-block" id="q11">
+  <div class="q-header">
+    <span class="q-num">Q11</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">ソーシャルメッセージングプラットフォームで、ヘイトスピーチや不適切な表現を特定・制限するために Microsoft Foundry Content Safety を構成する。カスタマイズも必要。2つ選択。</div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> カスタム カテゴリ API を使用して有害なパターンを構成します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>カスタム カテゴリ API を使用すると、組織固有のニーズに合った有害パターン（例：特定のスラング、業界固有の不適切表現）をカスタム定義でき、「特定のパターンのカスタマイズを許可しながら」という要件に直接対応する。標準の組み込みカテゴリ（暴力・性的・ヘイト・自傷）だけでは対応しきれない独自のモデレーションルールを実装できる。</p>
+      </div>
+    </div>
+
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> Content Safety Studio で組み込みのブロックリストを有効にします。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>組み込みブロックリストには、不適切な表現やヘイトスピーチに関する定義済みの用語が含まれており、有効にするだけで即座に有害テキストのフィルタリングを開始できる。「有害なテキストコンテンツを特定して制限する」という基本要件を満たす最も効率的な方法。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> カスタマー マネージド キーを使用して保存時の暗号化を有効にします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>カスタマー マネージド キー（CMK）による暗号化は、保存データのセキュリティ（データ保護）に関する機能であり、コンテンツの有害性検出やテキストモデレーションとは無関係。暗号化はデータの機密性を保護するが、コンテンツの内容を分析・フィルタリングする機能ではない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「セキュリティ」と「コンテンツモデレーション」を混同させる狙い。Content Safety の設定画面にはセキュリティ関連の項目も存在するため、受験者がセキュリティ設定をモデレーション機能と誤解することを期待している。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Content Safety リソースに保存されるデータを、組織が管理する暗号化キーで保護する必要がある」という問題なら、これが正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Analyze Image API を使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Analyze Image API は画像コンテンツのモデレーション用であり、テキストコンテンツのモデレーションには適用できない。問題は明確に「有害なテキストコンテンツ」の特定と制限を求めている。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Content Safety にはテキスト分析 API と画像分析 API の両方が存在するため、どちらのAPIがどの種類のコンテンツに対応するかの理解を問うている。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ユーザーがアップロードした画像に暴力的・性的なコンテンツが含まれていないか検出する必要がある」という問題なら、これが正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Content Safety のテキストモデレーションは「組み込みブロックリスト（即座に有効）」+「カスタム カテゴリ API（独自パターン定義）」の組み合わせで、標準＋カスタマイズの両方を実現する。
+  </div>
+</div>
+
+<!-- ===== Q12 ===== -->
+<div class="q-block" id="q12">
+  <div class="q-header">
+    <span class="q-num">Q12</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">生成的な Microsoft Foundry モデルに基づくアシスタントのプロンプトにおいて、システムメッセージがモデルに提供する2つの機能を選択する問題。</div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> モデルで実行すべきことと、実行すべきでないことを定義します</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>システムメッセージの主要な役割の一つは、モデルの行動範囲を定義すること。「〜について回答してください」「〜については回答しないでください」のように、モデルが何をすべきか（Do）と何をすべきでないか（Don't）を明示的に指定できる。これにより安全性やトピック制限を実現する。</p>
+      </div>
+    </div>
+
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> アシスタントのペルソナを定義するのに役立ちます</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>システムメッセージでは「あなたは親切なカスタマーサポート担当者です」のようにアシスタントの人格・役割・トーンを定義できる。これはペルソナ定義と呼ばれ、一貫した応答スタイルを確保するための基本的な機能。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> モデルの最大トークン数を設定します</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>最大トークン数（max_tokens）は API パラメーターで設定するものであり、システムメッセージの機能ではない。システムメッセージはテキストベースの指示であり、技術的なパラメーター設定を行う場所ではない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>システムメッセージと API パラメーターの役割を混同させる狙い。プロンプト設計と API 設定は別レイヤーであることの理解を問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「モデルの応答の長さを制限するために、APIリクエストのどのパラメーターを設定するか」という問題なら max_tokens が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> モデルのトレーニングデータを更新します</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>システムメッセージは推論時（inference time）に適用されるものであり、モデルのトレーニングデータを変更する機能はない。モデルの重みやトレーニングデータは、ファインチューニングによってのみ変更可能。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>システムメッセージによる「振る舞いの制御」と「モデルの再トレーニング」を混同させる狙い。システムメッセージはプロンプト内の指示であり、モデル自体を変更するものではない。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「モデルの基礎知識を拡張して特定の領域に特化させたい場合、どの手法を使うか」という問題なら、ファインチューニングが正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> システムメッセージの3大機能は「ペルソナ定義」「Do/Don'tの行動指示」「応答フォーマットの指定」であり、APIパラメーターやモデル学習とは別物。
+  </div>
+</div>
+
+<!-- ===== Q13 ===== -->
+<div class="q-block" id="q13">
+  <div class="q-header">
+    <span class="q-num">Q13</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Foundry Models で Azure OpenAI を使用してテキスト生成用のモデルを選択する必要がある。何を推奨すべきか。</div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> GPT-4</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>GPT-4 は自然言語テキスト生成に特化した大規模言語モデルであり、詳細でコンテキストに応じた正確なテキスト応答を生成する能力を持つ。Azure OpenAI で利用可能なモデルの中で、テキスト生成タスクに最も適している。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Foundry Tools の Azure Vision</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Vision は画像分析（物体検出、OCR、画像分類など）のためのサービスであり、テキスト生成機能を一切持たない。視覚的なコンテンツの分析に特化しており、言語生成とは全く異なる用途。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Azure AI サービス群の中で、各サービスの「入力と出力」の種類を正確に理解しているかを問う。Vision は「画像入力 → 分析結果出力」であり、テキスト生成ではない。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「アップロードされた画像から物体を検出し、タグ付けする必要がある」という問題なら、Azure Vision が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Code-Davinci-003</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Code-Davinci はコード生成タスク用に最適化されたモデルであり、一般的な自然言語テキスト生成には向いていない。また、Codexモデルファミリーは現在非推奨（deprecated）であり、GPT-4 がコード生成も含む汎用タスクに対応している。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>モデルの名前に含まれる「Davinci」（以前の最上位モデル）という名称に惑わされないかを確認。モデルの世代と用途の違いを理解しているかがポイント。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>現在ではコード生成にも GPT-4 が推奨されるため、Code-Davinci が正解となるシナリオは限定的。レガシーシステムでの互換性が必要な場合のみ。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> DALL-E</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>DALL-E はテキストの説明から画像を生成するモデルであり、テキスト生成モデルではない。入力がテキストである点は共通しているが、出力は画像であってテキストではない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「生成AI」というカテゴリの中で、テキスト生成と画像生成の違いを理解しているかを確認。どちらも「生成」だが、出力の種類が異なる。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「テキストの説明から視覚的なコンテンツ（画像）を作成する必要がある」という問題なら、DALL-E が正解。（Q17参照）</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Azure OpenAI のモデル選択は「何を生成するか」で決まる。テキスト生成=GPT-4、画像生成=DALL-E、コード生成=GPT-4（Codex系は非推奨）。
+  </div>
+</div>
+
+<!-- ===== Q14 ===== -->
+<div class="q-block" id="q14">
+  <div class="q-header">
+    <span class="q-num">Q14</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">GPTベースのチャットアプリで「データの使用」機能を利用中、応答の正確性が不十分。関連性の低いドキュメントを除外するために構成すべきパラメーターを問う。</div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> 厳密度</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>厳密度（Strictness）パラメーターは、クエリに関連するドキュメントの分類に使用するしきい値を設定する。値を上げると、関連性のしきい値が高くなり、関連性の低いドキュメントがフィルタリングされるため、応答精度が向上する。Azure OpenAI の「データの使用」機能特有の重要なパラメーター。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 取得したドキュメント（Retrieved documents）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>「取得したドキュメント」パラメーターは、応答の生成に使用されるデータインデックスの上位スコアドキュメントの数を指定する。数を増やすと参照範囲は広がるが、関連性の低いドキュメントを「除外」する機能ではない。むしろ、数を増やすと関連性の低いドキュメントも含まれる可能性がある。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「取得するドキュメント数を減らせば関連性の低いものが減る」という安易な推論を狙っている。しかし、問題は「関連性の低いドキュメントを除外する」ことであり、量ではなく質のフィルタリングが必要。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「応答生成時に参照するドキュメントの数を調整して、より多くのコンテキストを提供したい」という問題なら、取得したドキュメント数の調整が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> コンテンツ データ（Content data）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>コンテンツ データは、各ドキュメントのメインテキストコンテンツを含むインデックスのフィールドを指定するためのパラメーター。データソースのマッピング設定であり、検索結果の関連性フィルタリングとは無関係。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「データの使用」機能のフィールドマッピング設定と検索品質パラメーターを混同させる狙い。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Azure AI Search インデックスのどのフィールドをモデルの参照データとして使用するか指定する必要がある」という問題なら、コンテンツ データの設定が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> ファイル名（Filename）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>ファイル名パラメーターは、各ドキュメントの元のファイル名を含むインデックスのフィールドを指定するもの。引用元の表示やソース参照のために使われるが、検索精度や関連性フィルタリングとは無関係。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>メタデータフィールドの設定をフィルタリング機能と混同させる狙い。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「チャットの応答で参照元のドキュメント名を表示する必要がある場合、どのフィールドマッピングを設定するか」という問題なら、ファイル名が正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Azure OpenAI「データの使用」機能で検索結果の品質を制御するには「厳密度（Strictness）」パラメーターを調整する。値を上げる＝関連性しきい値が高くなる＝ノイズが減る。
+  </div>
+</div>
+
+<!-- ===== Q15 ===== -->
+<div class="q-block" id="q15">
+  <div class="q-header">
+    <span class="q-num">Q15</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">GPTベースのチャットアプリのテスト時に考慮すべきプロンプトエンジニアリング戦略を3つ選択する問題。Microsoftのベストプラクティスに基づく。</div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> わかりやすくする</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>「わかりやすくする（Be clear）」は Microsoft が定義するプロンプトエンジニアリングのベストプラクティスの一つ。類推（アナロジー）やわかりやすい例を使ってモデルに意図を伝えることで、より正確な応答を得られる。</p>
+      </div>
+    </div>
+
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> 具体的にする</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>「具体的にする（Be specific）」は、解釈の幅をできるだけ狭めることを意味する。曖昧な指示ではなく、具体的な条件・形式・制約を明示することで、モデルの出力品質が向上する。</p>
+      </div>
+    </div>
+
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> 順序が重要</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>「順序が重要（Order matters）」は、モデルに情報を提示する順序が出力に影響を与えることを示す。例えば、指示の前に例を置くか後に置くかで結果が変わり得る。プロンプト構造の設計において重要な原則。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> シンプルにする（Keep it simple）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>「シンプルにする」は一見合理的に聞こえるが、Microsoft の公式ベストプラクティスには含まれていない。むしろ、プロンプトは必要に応じて詳細に記述すべきであり、過度な簡略化はモデルの理解を妨げる場合がある。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>一般的なソフトウェア開発原則（KISS原則など）をプロンプトエンジニアリングに適用する誤解を狙っている。プロンプトは「簡潔」よりも「明確で具体的」であることが重要。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「短いプロンプトで効率的にトークンを使用するためのコスト最適化手法は何か」という問題であれば、簡潔さが重要になる。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 最小限にする（Be minimal）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>「最小限にする」も Microsoft のベストプラクティスには含まれない。十分なコンテキスト・例・制約を提供することがプロンプトの品質を高めるため、最小限にすることは必ずしも良い結果をもたらさない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「少なく書く方が良い」という直感的な発想を利用した引っ掛け。実際には、Few-shot例やCoT（Chain of Thought）のように情報を追加するほど精度が向上するケースが多い。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「プロンプトのトークン使用量を削減してコストを抑える方法は」という問題なら、不要な情報を最小限にすることが有効。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Microsoft のプロンプトエンジニアリング3大原則は「わかりやすくする（Be clear）」「具体的にする（Be specific）」「順序が重要（Order matters）」。シンプル・最小限は公式ベストプラクティスではない。
+  </div>
+</div>
+
+<!-- ===== Q16 ===== -->
+<div class="q-block" id="q16" style="border-left: 4px solid #e74c3c;">
+  <div class="q-header">
+    <span class="q-num">Q16</span>
+    <span class="q-status status-incorrect">不正解</span>
+  </div>
+  <div class="q-text">Foundry Models の Azure OpenAI と Azure AI Search インデックスを使用する顧客向けアプリで、検索インデックスから関連データを取得するための構成方法を問う。<strong>（重要問題 - 詳細解説）</strong></div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> セマンティック検索を有効にします。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>セマンティック検索（Semantic Search）は、Azure AI Search の機能で、クエリ用語の背後にある<strong>意味（セマンティクス）</strong>を解釈して検索結果の精度と関連性を向上させる。従来のキーワードマッチングでは「車」と「自動車」が別の単語として扱われるが、セマンティック検索では同義語や文脈を理解し、より関連性の高い結果を返す。</p>
+        <p class="why-correct" style="margin-top: 8px;"><strong>なぜこれが最適解か（詳細）：</strong></p>
+        <ul style="margin: 8px 0; padding-left: 24px; line-height: 1.8;">
+          <li><strong>意味理解</strong>：Microsoft の言語理解モデルを使用して、検索クエリの意図を深く理解する</li>
+          <li><strong>リランキング</strong>：初期検索結果をセマンティックに再ランク付けし、最も関連性の高い結果を上位に配置</li>
+          <li><strong>キャプション生成</strong>：検索結果の関連部分をハイライトしたキャプションを自動生成</li>
+          <li><strong>RAGパターンとの相性</strong>：Azure OpenAI の「データの使用」機能（RAG: Retrieval-Augmented Generation）では、検索品質が応答品質に直結するため、セマンティック検索の有効化が推奨される</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span><span class="choice-mark your-answer">あなたの回答</span> データ インジェストのチャンク サイズを増やします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>チャンクサイズの増加は<strong>データ処理（インジェスト）</strong>の段階に影響するが、取得されたデータの<strong>精度や関連性</strong>には直接影響しない。チャンクサイズを増やすと各チャンクに含まれる情報量は増えるが、それは「より多くの情報を含むチャンクを作成する」だけであり、「関連するデータをより正確に見つける」こととは異なる。</p>
+        <p class="why-wrong" style="margin-top: 8px;"><strong>チャンクサイズ vs セマンティック検索の違い（詳細）：</strong></p>
+        <table style="width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.92em;">
+          <tr style="background: #f8f9fa;">
+            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">観点</th>
+            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">チャンクサイズ増加</th>
+            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">セマンティック検索</th>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 8px;">影響する段階</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">データインジェスト（取り込み）</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">クエリ実行（検索）</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 8px;">主な効果</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">各チャンクの情報量が増える</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">検索結果の関連性が向上</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 8px;">精度への影響</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">間接的（大きすぎるとノイズ増加）</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">直接的（意味理解による精度向上）</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 8px;">副作用</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">トークン消費増加、無関係情報混入</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">追加コスト（セマンティックプラン）</td>
+          </tr>
+        </table>
+        <p class="exam-intent"><strong>出題意図：</strong>RAGパターンにおいて「検索精度の向上」と「データ処理の最適化」を混同させる狙い。チャンクサイズは確かにRAGの性能に影響する要素だが、問題が求めているのは「関連データの取得精度」であり、それはクエリ側（セマンティック検索）で対処すべき課題。受験者がRAGアーキテクチャの各レイヤーの役割を正しく理解しているかを試している。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「長い技術文書をインデックスに取り込む際、各チャンクに十分なコンテキストが含まれるようにしたい。インジェストパイプラインのどの設定を調整すべきか」という問題なら、チャンクサイズの増加が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 追加の Azure OpenAI モデルをデプロイします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>追加モデルのデプロイは、モデルの処理能力やスループットを向上させるが、検索インデックスからのデータ取得精度を向上させる機能ではない。検索の品質は Azure AI Search 側の構成で決まるため、OpenAI モデルの追加では解決しない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「モデルを増やせば精度が上がる」という誤解を狙っている。RAGにおける精度は「検索の質」と「モデルの質」の掛け算だが、この問題は検索側の改善を求めている。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「同時リクエスト数の増加に対応するためにスケーリングが必要」という問題なら、追加モデルデプロイが選択肢になる。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> キーワード検索を使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>キーワード検索（全文検索）は、BM25 アルゴリズムに基づく従来型の検索であり、クエリに含まれるキーワードの完全一致・部分一致で結果を返す。しかし、同義語や文脈の理解ができないため、セマンティック検索と比較して精度が劣る。「関連データを取得する」という目的には不十分。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>セマンティック検索とキーワード検索の違いを理解しているかを問う。キーワード検索はデフォルトで利用可能だが、意味理解が必要な場面では限界がある。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「正確なキーワード（製品コード、型番など）で検索する必要があり、コストを最小限に抑えたい」という問題なら、キーワード検索が適切。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> RAGパターンで検索精度を向上させるには「セマンティック検索の有効化」が最も直接的。チャンクサイズはインジェスト段階の設定であり、検索精度の改善には直接影響しない。覚え方：精度の問題 → 検索方法（セマンティック）を変える、情報量の問題 → チャンクサイズを変える。
+  </div>
+</div>
+
+<!-- ===== Q17 ===== -->
+<div class="q-block" id="q17">
+  <div class="q-header">
+    <span class="q-num">Q17</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Azure OpenAI を使用してテキストの説明から視覚的なコンテンツを作成するために使用すべきモデルを選択する問題。</div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> DALL-E</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>DALL-E は OpenAI が開発した画像生成モデルで、テキストプロンプト（自然言語の説明）から画像を生成することに特化している。Azure OpenAI Service を通じて利用可能で、「テキスト → 画像」変換の唯一の選択肢。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure Cognitive Search</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Cognitive Search（現 Azure AI Search）は情報検索サービスであり、コンテンツの作成・生成機能はない。インデックス作成とクエリ実行が主な機能で、画像生成とは全く異なる用途。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「Azure AI」と名前の付くサービスを混同させる狙い。検索サービスは生成サービスではない。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「大量のドキュメントから特定のキーワードやフレーズを高速に検索する必要がある」という問題なら、Azure AI Search が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> GPT-4</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>GPT-4 はテキスト生成に最適化された言語モデルであり、画像を生成する機能を持たない。GPT-4V（Vision）は画像の理解・分析ができるが、画像の生成はできない点に注意。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>GPT-4 が最も高性能なモデルだから何でもできるという誤解を狙っている。モデルごとの出力形式の違いを理解しているかがポイント。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ユーザーの質問に対して詳細で文脈に応じたテキスト応答を生成する必要がある」という問題なら、GPT-4 が正解。（Q13参照）</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> テキスト埋め込みモデル（Text Embedding Model）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>テキスト埋め込みモデル（例：text-embedding-ada-002）は、テキストをベクトル表現に変換するためのモデル。検索やクラスタリング、類似性計算に使用されるが、コンテンツを生成する機能は一切ない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>埋め込みモデルは「テキスト」を処理するという点で関連があるように見えるが、出力はベクトル（数値配列）であり、画像でもテキストでもない。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Azure AI Search でベクトル検索を実装するために、ドキュメントのテキストを数値ベクトルに変換する必要がある」という問題なら、テキスト埋め込みモデルが正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Azure OpenAI の各モデルの「出力形式」を覚える。GPT系=テキスト出力、DALL-E=画像出力、Embedding=ベクトル出力、Whisper=テキスト出力（音声から）。
+  </div>
+</div>
+
+<!-- ===== Q18 ===== -->
+<div class="q-block" id="q18">
+  <div class="q-header">
+    <span class="q-num">Q18</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">DALL-E モデルの REST API レスポンスから画像URLを取得するために確認すべきJSON要素を問う。</div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> result 要素</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>DALL-E の REST API は非同期処理を使用する。最初のPOSTリクエストでは operation-location ヘッダーでポーリング用URLが返され、画像生成完了後にGETリクエストで取得するレスポンスの <code>result</code> 要素内に、生成された PNG 画像ファイルを参照する URL コレクションが含まれている。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> data 要素</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong><code>data</code> 要素は OpenAI の公開 API（非 Azure）のレスポンス構造で使用されるが、Azure OpenAI の DALL-E REST API では <code>result</code> 要素が使用される。Azure 版と OpenAI 公開版で API レスポンス構造が異なる点に注意。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>OpenAI の公式ドキュメントで見慣れた <code>data</code> 要素と Azure OpenAI の <code>result</code> 要素を混同させる狙い。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「OpenAI の公開APIを直接使用して画像を生成する場合、画像URLはレスポンスのどの要素に含まれるか」という問題なら、<code>data</code> 要素が正解になり得る。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> operation-location ヘッダー</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong><code>operation-location</code> ヘッダーは最初のPOSTリクエストのレスポンスに含まれるが、これは画像URLそのものではなく、画像生成の進行状況をポーリングするためのコールバックURLである。画像URLを取得するには、このURLに対してGETリクエストを行い、<code>result</code> 要素を参照する必要がある。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>非同期処理の2段階（1.リクエスト送信→operation-location取得、2.ポーリング→result取得）を理解しているかを確認。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「DALL-E APIの最初のPOSTリクエストのレスポンスから、画像生成の完了を確認するためにポーリングすべきURLをどこから取得するか」という問題なら、operation-location ヘッダーが正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> status 要素</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong><code>status</code> 要素は画像生成の処理状態（running, succeeded, failed など）を示すが、画像URLは含まれていない。ポーリング時に処理の完了を判断するために使用する要素。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>ポーリングレスポンスの各要素の役割（status=状態確認、result=結果取得）を区別できるかを確認。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「DALL-E の画像生成が完了したかどうかをプログラムで判断するために、レスポンスのどの要素を確認するか」という問題なら、status 要素が正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Azure OpenAI DALL-E API は非同期処理。POSTで operation-location 取得 → GETでポーリング → status が succeeded なら result 要素内の url で画像取得。
+  </div>
+</div>
+
+<!-- ===== Q19 ===== -->
+<div class="q-block" id="q19">
+  <div class="q-header">
+    <span class="q-num">Q19</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">DALL-E 3 Azure OpenAI API へのHTTPリクエストで画像を正常に生成するために必要な3つのHTTPヘッダー（URL構成要素）プロパティを選択する問題。</div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> この操作に使用される API バージョン</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure OpenAI REST API のエンドポイントURL には <code>api-version</code> クエリパラメーターが必須。例：<code>?api-version=2024-02-01</code>。API バージョンによって利用可能な機能やレスポンス形式が異なるため、明示的な指定が必要。</p>
+      </div>
+    </div>
+
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> Azure OpenAI Service リソースの名前。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>エンドポイントURL にリソース名が含まれる。形式：<code>https://{resource-name}.openai.azure.com/</code>。どの Azure OpenAI リソースに対してリクエストを送るかを識別するために必須。</p>
+      </div>
+    </div>
+
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> DALL-E 3 モデル デプロイの名前</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>エンドポイントURL のパス部分にデプロイ名が含まれる。形式：<code>/openai/deployments/{deployment-name}/images/generations</code>。同一リソース内に複数のモデルデプロイが存在する可能性があるため、対象のデプロイを明示する必要がある。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 生成する画像のサイズ（size）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>画像サイズ（size）は HTTP リクエストの本文（body）内の JSON パラメーターとして指定するものであり、ヘッダー（URL構成要素）ではない。<code>{"prompt": "...", "size": "1024x1024", "n": 1}</code> のように body に含まれる。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>HTTPリクエストの構造（ヘッダー/URL vs ボディ）の違いを理解しているかを問う。DALL-E のパラメーターがどこに配置されるかの知識を確認。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「DALL-E の REST API リクエストのJSON本文に含めるべきパラメーターは何か」という問題なら、size が正解の一つ。（Q20参照）</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 生成する画像の数（n）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>生成する画像の数（n）も HTTP リクエストの本文（body）内の JSON パラメーターである。ヘッダーやURL構成要素ではない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>API リクエストのどの部分にどのパラメーターが配置されるかを正確に把握しているかを確認。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「1回のAPIリクエストで複数の画像バリエーションを生成するために、JSON本文のどのパラメーターを設定するか」という問題なら、n パラメーターが正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 画像を生成するためのプロンプト（prompt）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>プロンプト（prompt）も HTTP リクエストの本文（body）内の JSON パラメーター。画像生成に不可欠な要素だが、ヘッダーやURLに含めるものではない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「プロンプトがないと画像生成できないから必須」という論理で選ばせようとしているが、問われているのは「HTTPヘッダープロパティ」であり、ボディパラメーターではない。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「DALL-E のリクエストボディに必須で含めるべきパラメーターは何か」という問題なら、prompt が正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> DALL-E API のURL構成は <code>https://{リソース名}.openai.azure.com/openai/deployments/{デプロイ名}/images/generations?api-version={バージョン}</code>。prompt/n/size はボディに入る。ヘッダー vs ボディの区別が重要。
+  </div>
+</div>
+
+<!-- ===== Q20 ===== -->
+<div class="q-block" id="q20">
+  <div class="q-header">
+    <span class="q-num">Q20</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">DALL-E モデルへの REST 呼び出しにおける3つのパラメーター（prompt, n, size）のうち、size パラメーターが何を示すかを問う。</div>
+
+  <div class="choices-analysis">
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="choice-mark your-answer">あなたの回答</span> 画像のサイズ (ピクセル解像度)</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>size パラメーターは生成される画像のピクセル解像度を指定する。利用可能な値は <code>256x256</code>、<code>512x512</code>、<code>1024x1024</code>（DALL-E 2の場合）。DALL-E 3 では <code>1024x1024</code>、<code>1792x1024</code>、<code>1024x1792</code> がサポートされる。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 生成する画像の数</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>生成する画像の数は <code>n</code> パラメーターで指定する。size と n は明確に異なるパラメーター。n=3 なら3枚の画像が生成される（ただし DALL-E 3 では n=1 のみサポート）。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>DALL-E API の各パラメーター（prompt, n, size）の役割を正確に理解しているかを確認する基本問題。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「DALL-E API の n パラメーターは何を示すか」という問題なら、生成する画像の数が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> プロンプトテキストの最大文字数</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>プロンプトの最大文字数は size パラメーターとは無関係。プロンプトの長さ制限は API の仕様によって暗黙的に決まっており、別途パラメーターで指定するものではない（DALL-E 3では最大4000文字）。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「size」という英単語から「テキストのサイズ（長さ）」を連想させる狙い。実際には画像の物理的なサイズを意味する。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>このパラメーターが正解となる問題は通常出題されない。プロンプト長の制限はAPIドキュメントの仕様として把握する知識。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 画像ファイルのサイズ（バイト数）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>size パラメーターは「ピクセル解像度」を指定するものであり、「ファイルサイズ（バイト数）」ではない。生成される画像のファイルサイズは解像度や画像内容によって変動するため、事前に指定できるパラメーターではない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「サイズ」の解釈を「ピクセル解像度」と「ファイル容量（バイト）」で混同させる狙い。画像処理において size は通常「解像度（幅x高さ）」を意味する。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「アップロードする画像ファイルの最大ファイルサイズ制限を確認する必要がある」という問題なら、バイト数としてのサイズが関係する。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> DALL-E REST API の3パラメーター：prompt=画像の説明テキスト、n=生成枚数、size=ピクセル解像度（256x256/512x512/1024x1024）。
+  </div>
+</div>
+<!-- ========== Q21〜Q30 全選択肢解説 ========== -->
+
+<!-- ==================== Q21 ==================== -->
+<div class="q-block" id="q21">
+  <div class="q-header">
+    <span class="q-num">Q21</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Microsoft Foundry Agent Service でエージェントをデプロイし、会議スケジュール設定や通知送信などのアクションをプログラムで実行できるようにするツールを統合する必要がある。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. カスタム関数を追加します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>カスタム関数（Function Calling）は、AI エージェントが外部システムと動的にやり取りするための仕組みです。エージェントがユーザーのリクエストを解析し、適切な関数を選択・呼び出すことで、会議のスケジュール設定や通知送信といった具体的なアクションをプログラムで実行できます。Foundry Agent Service の4つのツール（カスタム関数、AI Search、Bing検索、ファイル検索）の中で、外部APIの呼び出しやアクション実行に対応するのはカスタム関数のみです。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 B -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> B. 静的テンプレートを構成します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>静的テンプレートは固定的な応答パターンを定義するものであり、ユーザーの動的なリクエスト（「明日の10時に会議を設定して」など）に対して柔軟にアクションを実行する能力がありません。テンプレートはあくまで定型文の出力であり、外部システムとの連携やプログラム実行は行えません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「テンプレート」と「関数」の違いを理解しているかを問う選択肢。テンプレートベースのボットと、Function Calling を備えたエージェントの根本的な違いを混同させる狙い。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「エージェントが常に同じフォーマットで定型的な挨拶文やFAQ応答を返すように構成したい」という問題なら、静的テンプレートが正解になり得る。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 C -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> C. 既定のモデル機能を使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>GPT モデルの既定機能はテキスト生成・会話応答であり、外部システムへのアクション実行（APIコール、会議作成、通知送信）はモデル単体では行えません。モデルは「会議を設定しました」というテキストを生成できますが、実際にカレンダーAPIを呼び出すことはできません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>LLMの「テキスト生成能力」と「実際のアクション実行能力」を混同させる狙い。モデルが「やります」と回答することと、実際にプログラムでアクションを実行することは別物であることを理解しているか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「エージェントがユーザーの質問に対して自然言語で回答を生成するように構成したい」という問題なら、既定のモデル機能で十分。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 D -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> D. カスタマイズなしで事前トレーニング済みのチャットボット フレームワークを使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>事前トレーニング済みのチャットボットフレームワーク（カスタマイズなし）では、汎用的な会話対応しかできません。会議スケジュール設定や通知送信といった組織固有のアクションを実行するには、カスタム関数の定義が必須です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「既成のフレームワークで十分」という安易な発想を狙った選択肢。Foundry Agent Service を使う以上、ツール統合（特にカスタム関数）が必要であることを理解しているか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「最小限の開発コストで一般的なFAQ対応チャットボットをデプロイしたい」という問題なら、事前トレーニング済みフレームワークが適切な場合がある。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Foundry Agent Service で外部システムと連携してアクションを実行するには「カスタム関数（Function Calling）」が必要。モデル単体やテンプレートではプログラム的なアクション実行はできない。
+  </div>
+</div>
+
+<!-- ==================== Q22 ==================== -->
+<div class="q-block" id="q22">
+  <div class="q-header">
+    <span class="q-num">Q22</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Microsoft Foundry Agent Service でカスタム AI エージェントを開発し、GPT-35-Turbo モデルを効果的に使用するように構成する必要がある。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. GPT-35-Turbo デプロイ名を指定します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Foundry Agent Service でエージェントを構成する際、使用するモデルは「デプロイ名」で指定します。Azure OpenAI リソースにデプロイされたモデルは一意のデプロイ名を持ち、エージェントはこの名前を通じて正しいモデルエンドポイントと通信します。モデル名（gpt-35-turbo）ではなく、デプロイ名（例: my-gpt35-deployment）を指定する点が重要です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 B -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> B. 完了エンドポイント（Completions endpoint）を使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>GPT-35-Turbo はチャットモデルであり、ChatCompletion エンドポイントを使用します。旧来の Completions エンドポイントはこのモデルには適していません。さらに、エージェント構成ではエンドポイントの種類を直接指定するのではなく、デプロイ名を指定します。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Completions API と ChatCompletions API の違いを混同させる狙い。GPT-35-Turbo はチャットベースのモデルであり、Completions エンドポイントではないことを理解しているか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「text-davinci-003 のような旧来のGPTモデルでテキスト補完を行いたい」という場合は Completions エンドポイントが正解になり得る（ただし現在は非推奨）。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 C -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> C. GPT-4 モデルをデプロイします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>問題はGPT-35-Turbo を使用することが要件です。GPT-4 をデプロイすることは要件を満たしません。より高性能なモデルが常に正解というわけではなく、指定されたモデルを正しく構成することが求められます。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「より高性能なモデルを使えばいい」という思考に誘導する選択肢。問題の要件を正確に読み取れるかをテスト。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「より高い推論能力が求められるエージェントを構成したい」という問題なら、GPT-4 のデプロイが正解になる。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 D -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> D. 埋め込みエンドポイント（Embeddings endpoint）を使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>埋め込みエンドポイントはテキストをベクトル表現に変換するためのもので、応答の生成には使用できません。text-embedding-ada-002 などの埋め込みモデル用であり、チャットエージェントの応答生成とは目的が根本的に異なります。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Azure OpenAI の3つの主要エンドポイント（ChatCompletions, Completions, Embeddings）の用途を混同させる狙い。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ドキュメントの類似度検索やセマンティック検索のためにテキストをベクトル化したい」という問題なら、埋め込みエンドポイントが正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Foundry Agent Service でモデルを使うには「デプロイ名」を指定する。モデル名やエンドポイント種別ではなく、Azure OpenAI リソースに作成したデプロイメントの名前が鍵。
+  </div>
+</div>
+
+<!-- ==================== Q23 ==================== -->
+<div class="q-block" id="q23">
+  <div class="q-header">
+    <span class="q-num">Q23</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Microsoft Foundry Agent Service で AI エージェントを開発し、外部データソースと効果的に対話してデータの取得と分析を行う必要がある。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. Azure AI Search を構成します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure AI Search は Foundry Agent Service の組み込みツールの1つであり、外部データソースに対するインデックス作成とクエリ機能を提供します。エージェントが社内ドキュメントや外部データベースから情報を検索・取得・分析するのに最適です。Foundry Agent Service のツールとして直接統合でき、エージェントがユーザーの質問に対して関連データを検索して回答を生成できます。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 B -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> B. Azure Machine Learning でカスタム モデルをデプロイします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Machine Learning のカスタムモデルデプロイは、モデルのホスティングと推論に焦点を当てた機能です。外部データソースとの対話やデータ検索・取得という要件には直接対応しません。データの「分析」にはMLモデルが有用ですが、「外部データソースとの効果的な対話」が主要件の場合は不適切です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「データ分析」というキーワードからML系サービスを連想させる狙い。データの「取得」と「分析」は異なるタスクであることを理解しているか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「カスタムトレーニングした予測モデルをエージェントから呼び出せるようにデプロイしたい」という問題なら、Azure ML でのデプロイが正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 C -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> C. Foundry Tools で Azure ドキュメント インテリジェンスを使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure ドキュメント インテリジェンスはPDF・画像・フォームなどのドキュメントから構造化データを抽出するサービスです。特定のドキュメント形式の処理には優れていますが、幅広い外部データソースに対するデータ検索・取得・分析という汎用的な要件には範囲が狭すぎます。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「データの取得」を「ドキュメントからのデータ抽出」と混同させる狙い。ドキュメント処理と汎用データ検索は異なる概念。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「エージェントがアップロードされた請求書PDFからフィールドを自動抽出する必要がある」という問題なら、ドキュメントインテリジェンスが正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 D -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> D. Azure Bot Framework を実装します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Bot Framework は会話型インターフェイスの構築を目的としたフレームワークであり、データの検索・取得・分析機能は提供しません。ボットの「フロントエンド」（チャットUI）と、「バックエンド」（データ検索）は異なる層であり、Bot Framework は前者に該当します。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「AI エージェント＝ボット」という連想から Bot Framework を選ばせる狙い。エージェントのツール構成とボットフレームワークは別の概念。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「エージェントをTeamsやWebチャットなど複数のチャネルに公開するためのインターフェースを構築したい」という問題なら、Bot Framework が正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Foundry Agent Service のツールで外部データの検索・取得を行うには「Azure AI Search」を構成する。ドキュメント処理、ML推論、ボットUIは別の役割。
+  </div>
+</div>
+
+<!-- ==================== Q24（部分正解・詳細解説） ==================== -->
+<div class="q-block" id="q24">
+  <div class="q-header">
+    <span class="q-num">Q24</span>
+    <span class="q-status status-partial">部分正解</span>
+  </div>
+  <div class="q-text">Microsoft Foundry Agent Service でカスタマーサポートワークフローを自動化するエージェントを構成し、外部APIとの対話とリアルタイムデータの利用を実現する必要がある。正しい3つのアクションを選ぶ問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解1 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. API アクセス用のツールを定義します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>エージェントが外部APIと対話するためには、まずアクセスするAPIのツール定義（関数スキーマ）が必要です。これにより、エージェントはどのAPIをどのパラメータで呼び出すかを理解し、ユーザーのリクエストに応じて適切なAPI呼び出しを行えます。Foundry Agent Service の「カスタム関数」ツールに相当し、関数名・パラメータ・戻り値の定義を含みます。</p>
+      </div>
+    </div>
+
+    <!-- 正解2 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> B. Azure SDK を使用してエージェントをデプロイします。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Foundry Agent Service のエージェントは Azure SDK（Python SDK や REST API）を使用してプログラム的にデプロイ・構成します。SDKを通じてエージェントの作成、ツールの紐付け、スレッドの管理、実行の制御が行われ、Azure環境内でAPIとの対話を可能にするインフラストラクチャが整備されます。</p>
+      </div>
+    </div>
+
+    <!-- 正解3（選択漏れ） -->
+    <div class="choice-item correct" style="border-left: 4px solid #e74c3c;">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:4px;margin-left:6px;font-size:0.85em;">選択漏れ</span> C. Bing検索ツールを構成します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>問題文の「応答にリアルタイムデータを使用する」という要件がポイントです。Bing Search ツールは Foundry Agent Service の組み込みツールの1つであり、<strong>インターネット上のリアルタイム情報を検索・取得</strong>する機能を提供します。外部APIとの対話（カスタム関数）に加えて、リアルタイムのWeb情報へのアクセスを保証するためにBing検索ツールの構成が必要です。</p>
+        <p style="background: #fff3cd; padding: 12px; border-radius: 6px; margin-top: 10px; border-left: 4px solid #ffc107;">
+          <strong>間違えた原因の分析：</strong><br>
+          「リアルタイムデータ」＝「Azure AI Searchで最新のインデックスデータを検索する」と解釈しがちですが、Foundry Agent Service の文脈では：<br>
+          &bull; <strong>Azure AI Search</strong> = 事前にインデックス化された社内データ・ドキュメントの検索（静的データ）<br>
+          &bull; <strong>Bing Search</strong> = インターネット上のリアルタイム情報の検索（動的データ）<br>
+          この違いを正確に把握することが重要です。「リアルタイム」というキーワードが出たらBing検索を想起すべきです。
+        </p>
+      </div>
+    </div>
+
+    <!-- 不正解（自分が選択） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span><span class="your-answer">あなたの回答</span> D. Azure AI Search リソースを設定します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure AI Search は社内ドキュメントや構造化データのインデックス検索には適していますが、この問題の要件は「外部APIとの対話」と「リアルタイムデータ」です。AI Search はインデックスに事前登録されたデータを検索するものであり、リアルタイムの外部情報取得には対応しません。rationaleでも「省略可能であり、エージェントの API 操作の有効化には直接影響しない」と明記されています。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Foundry Agent Service の4つのツールの使い分けを正確に理解しているかを問う、非常に重要な出題。特に以下の混同を狙っている：<br>
+          &bull; Azure AI Search（事前インデックス化されたデータの検索）vs Bing Search（リアルタイムWeb検索）<br>
+          &bull; 「データ検索」が必要なら何でもAI Searchを選んでしまう思考パターン
+        </p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「エージェントが社内のナレッジベース（事前に取り込み済みの社内文書）から関連情報を検索して回答する必要がある」という問題なら、Azure AI Search が正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 E -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> E. API 応答を手動で解析します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Foundry Agent Service はツール呼び出しと応答処理を自動化する機能を備えています。APIの応答をパース・処理する仕組みがサービスに組み込まれているため、手動での解析コードは不要です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Foundry Agent Service が自動的に行う処理を、開発者が手動で実装すべきと思わせる選択肢。マネージドサービスの利点を理解しているか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Foundry Agent Service を使わず、独自のエージェントフレームワークでAPIレスポンスをカスタム処理したい」という場合は手動解析が必要になる。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 F -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> F. 会話状態の保存に Blob Storage を使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Foundry Agent Service はスレッド（Thread）を通じて会話状態を自動管理します。各スレッドにメッセージ履歴が保持されるため、別途 Blob Storage を設定して会話状態を保存する必要はありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Bot Framework などの他フレームワークでは状態管理にストレージが必要な場合があるが、Foundry Agent Service はスレッドで自動管理するため不要。サービス間の仕組みの違いを問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Azure Bot Framework を使って構築したボットの会話状態を永続化したい」という問題なら、Blob Storage が正解の1つになる。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q24 追加解説：Foundry Agent Service ツール比較表 -->
+  <div style="background: #eef6ff; padding: 16px; border-radius: 8px; margin-top: 12px; border: 1px solid #b8d4f0;">
+    <strong>Foundry Agent Service の4つのツール比較：</strong>
+    <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:0.92em;">
+      <thead>
+        <tr style="background:#d0e4f7;">
+          <th style="padding:8px; border:1px solid #b8d4f0; text-align:left;">ツール</th>
+          <th style="padding:8px; border:1px solid #b8d4f0; text-align:left;">用途</th>
+          <th style="padding:8px; border:1px solid #b8d4f0; text-align:left;">データの性質</th>
+          <th style="padding:8px; border:1px solid #b8d4f0; text-align:left;">キーワード</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px; border:1px solid #b8d4f0;"><strong>カスタム関数</strong></td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">外部API呼び出し、アクション実行</td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">動的（API応答）</td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">プログラム実行、外部API、アクション</td>
+        </tr>
+        <tr style="background:#fff3cd;">
+          <td style="padding:8px; border:1px solid #b8d4f0;"><strong>Bing 検索</strong></td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">Web上のリアルタイム情報検索</td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">リアルタイム（インターネット）</td>
+          <td style="padding:8px; border:1px solid #b8d4f0;"><strong>リアルタイムデータ</strong>、最新情報、Web検索</td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid #b8d4f0;"><strong>Azure AI Search</strong></td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">インデックス化済みデータの検索</td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">静的（事前インデックス）</td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">社内データ、ナレッジベース、ドキュメント検索</td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid #b8d4f0;"><strong>ファイル検索</strong></td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">アップロード済みファイルの内容検索</td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">静的（アップロード済みファイル）</td>
+          <td style="padding:8px; border:1px solid #b8d4f0;">添付ファイル、アップロード、ファイル内検索</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 「リアルタイムデータ」→ Bing Search ツール。「社内データ検索」→ Azure AI Search。この使い分けを確実に覚える。Foundry Agent Service の4つのツールの役割を正確に区別すること。
+  </div>
+</div>
+
+<!-- ==================== Q25 ==================== -->
+<div class="q-block" id="q25">
+  <div class="q-header">
+    <span class="q-num">Q25</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Microsoft Foundry Agent Service で会社の AI エージェントを開発する際、Microsoftの責任ある AI の原則に準拠した適切なユースケースを3つ特定する必要がある。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 A -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. 市の事務員が受信サービス要求を分類・部門割り当て・状態更新をコンパイルする。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>サービス要求の分類とルーティングは、低リスク・支援型・生産性向上のタスクです。人間の事務員が最終判断を行い、AIはその補助をする形であり、責任あるAI原則（公平性、透明性、説明責任）に合致します。規制された専門判断を置き換えるものではなく、業務効率を向上させる適切なユースケースです。</p>
+      </div>
+    </div>
+
+    <!-- 正解 B（推定） -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> B. オンボーディングのための内部運用情報を要約する。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>社内ドキュメントの要約は、人間の意思決定を支援する説明可能なタスクです。オンボーディング資料の作成補助は低リスクであり、新入社員が最終的に内容を確認するため、人間による監視が確保されています。</p>
+      </div>
+    </div>
+
+    <!-- 正解 C（推定） -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> C. 顧客に責任を持って製品を推奨する。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>製品推奨は一般的なビジネスシナリオであり、人間の監視の下で行われる場合、責任あるAI原則に準拠します。推奨の根拠が説明可能であり、最終的な購買判断は顧客自身が行うため、適切なユースケースです。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 D（推定） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> D. エージェントを展開して法的リスク分析を実行する。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>法的リスク分析はライセンスを取得した法律専門家が行うべき高リスク・規制対象の専門判断です。AIエージェントが法的リスクの最終判断を行うことは、安全性・信頼性・公平性の観点から責任あるAI原則に違反します。誤った法的分析は深刻な経済的・法的損害をもたらし得ます。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>AIの「能力」と「適切性」の違いを問う。技術的にはLLMが法的文書を分析できるが、責任あるAIの観点から適切ではないユースケースを識別できるか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「法務担当者が契約書レビューの補助ツールとしてAIを活用し、最終判断は法務担当者が行う」という問題なら、人間の監視下での補助的使用として適切。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 E（推定） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> E. 患者を診断して薬を処方する。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>医療診断と処方は、医師免許を持つ医療専門家のみが行うべき最もリスクの高い規制対象領域です。AIによる自動診断・処方は患者の生命に直接影響し、責任あるAI原則の安全性・信頼性・公平性に深刻に違反します。医療過誤の法的責任も問題となります。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>医療AIの可能性と、責任あるAI原則の制約を混同させる狙い。AI技術が進歩しても、人命に関わる最終判断を自動化するのは不適切。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「医師が画像診断の補助としてAIの提案を参照し、最終的な診断は医師が行う」という問題なら、補助的使用として適切なユースケースになる。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 責任あるAI原則に準拠するユースケースの判断基準は「低リスク・支援型・人間による監視あり」。高リスクの規制領域（医療診断・法的判断）でAIが最終判断を下すのは不適切。
+  </div>
+</div>
+
+<!-- ==================== Q26 ==================== -->
+<div class="q-block" id="q26">
+  <div class="q-header">
+    <span class="q-num">Q26</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Foundry Tools の Azure Face サービスでぼやけた顔を含む画像用にアプリを最適化する必要がある。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. 検出モデルを detection_03 に設定します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>detection_03 は Face API の最新の検出モデルであり、<strong>小さい顔、側面図、ぼやけた顔</strong>に対する精度が大幅に向上しています。ぼやけた画像の処理という要件に直接対応する唯一の選択肢です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 B -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> B. 認識モデルを recognition_04 に変更します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>recognition_04 は顔認識（誰の顔か特定する）の精度を向上させるモデルであり、顔検出（画像内の顔を見つける）の精度向上には影響しません。ぼやけた顔の「検出」を改善するには、検出モデル（detection系）を変更する必要があります。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Face API の「検出（Detection）」と「認識（Recognition）」の違いを混同させる狙い。<br>
+          &bull; <strong>検出 (Detection)</strong>: 画像内の顔の位置を特定する → detection_01, detection_03<br>
+          &bull; <strong>認識 (Recognition)</strong>: 検出された顔が誰かを特定する → recognition_01〜recognition_04<br>
+          ぼやけた顔の「検出」問題は Detection モデルで対処。
+        </p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Face API での顔認識（本人確認・顔照合）の精度を向上させたい」という問題なら、recognition_04 が正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 C -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> C. faceIdTimeToLive の値を調整します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>faceIdTimeToLive は検出された顔IDがキャッシュされる秒数を制御するパラメータです。これはパフォーマンス最適化のための設定であり、ぼやけた顔の検出精度とは無関係です。キャッシュの有効期限を変えても画像認識の品質は変わりません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「最適化」というキーワードからパフォーマンスパラメータを連想させる狙い。アプリの「最適化」が検出精度の改善を意味するのか、パフォーマンスチューニングを意味するのかを正しく判断できるか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Face API で検出した顔IDの有効期限が切れてしまうので、後続の処理で再利用できるように保持時間を延長したい」という問題なら、faceIdTimeToLive の調整が正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 D -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> D. 検出モデルを detection_01 に設定します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>detection_01 は初期バージョンの検出モデルであり、基本的な正面顔の検出には対応していますが、ぼやけた顔、小さい顔、側面図への対応が不十分です。detection_03 が明示的にこれらのケースの精度向上を目的として設計されています。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>検出モデルのバージョン間の違いを理解しているか。detection_01 と detection_03 のどちらも「検出モデル」だが、性能特性が異なることを把握しているか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>detection_01 が現在のシナリオで推奨されるケースは基本的にありません。detection_03 が detection_01 の上位互換です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Face API モデル比較 -->
+  <div style="background: #f0f7ee; padding: 16px; border-radius: 8px; margin-top: 12px; border: 1px solid #c3dbb5;">
+    <strong>Face API モデル比較表：</strong>
+    <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:0.92em;">
+      <thead>
+        <tr style="background:#d4ebc8;">
+          <th style="padding:8px; border:1px solid #c3dbb5; text-align:left;">カテゴリ</th>
+          <th style="padding:8px; border:1px solid #c3dbb5; text-align:left;">モデル</th>
+          <th style="padding:8px; border:1px solid #c3dbb5; text-align:left;">特徴</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px; border:1px solid #c3dbb5;" rowspan="2"><strong>検出 (Detection)</strong></td>
+          <td style="padding:8px; border:1px solid #c3dbb5;">detection_01</td>
+          <td style="padding:8px; border:1px solid #c3dbb5;">基本的な顔検出、正面顔向け</td>
+        </tr>
+        <tr style="background:#fff3cd;">
+          <td style="padding:8px; border:1px solid #c3dbb5;"><strong>detection_03</strong></td>
+          <td style="padding:8px; border:1px solid #c3dbb5;"><strong>小さい顔・側面図・ぼやけた顔に強い（推奨）</strong></td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid #c3dbb5;" rowspan="2"><strong>認識 (Recognition)</strong></td>
+          <td style="padding:8px; border:1px solid #c3dbb5;">recognition_01〜03</td>
+          <td style="padding:8px; border:1px solid #c3dbb5;">旧バージョンの顔認識モデル</td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid #c3dbb5;"><strong>recognition_04</strong></td>
+          <td style="padding:8px; border:1px solid #c3dbb5;"><strong>最高精度の顔認識（本人特定・照合用）</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> ぼやけた顔・小さい顔・側面図の検出には detection_03。顔の特定（誰の顔か）には recognition_04。「検出」と「認識」は別の処理。
+  </div>
+</div>
+
+<!-- ==================== Q27 ==================== -->
+<div class="q-block" id="q27">
+  <div class="q-header">
+    <span class="q-num">Q27</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Image Analysis API で画像の主要な背景色として返される色を特定する必要がある。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. 青緑 (Teal)</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Image Analysis API のカラー分析機能は、定義済みの12色セットからのみ背景色を返します。青緑（Teal）はこの12色に含まれています。返される色のセット：<strong>黒、青、茶、グレー、緑、オレンジ、ピンク、紫、赤、青緑、白、黄</strong>の12色です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 B（推定） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> B. マゼンタ (Magenta)</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>マゼンタは Image Analysis API の定義済み12色セットに含まれていません。類似色としてはピンクまたは紫が返されます。APIは任意のRGB値ではなく、限定された色名のみを返す仕組みです。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>一般的に知られている色名がすべてAPIで返されると思い込ませる狙い。定義済みカラーセットを暗記しているかを問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>Image Analysis API の定義済みセットにマゼンタは含まれないため、この選択肢が正解になる問題は存在しない。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 C（推定） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> C. シアン (Cyan)</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>シアンは12色セットに含まれていません。「青緑（Teal）」と「シアン（Cyan）」は類似色ですが、APIが返すのは「Teal（青緑）」であり「Cyan（シアン）」ではありません。この微妙な違いに注意が必要です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>青緑（Teal）とシアン（Cyan）を混同させる狙い。両方とも青と緑の中間色だが、APIの定義済みセットにはTealのみが含まれる。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>定義済みセットにシアンは含まれないため、この選択肢が正解になるImage Analysis APIの問題は存在しない。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 D（推定） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> D. ゴールド (Gold)</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>ゴールドは12色セットに含まれていません。類似色としては黄色（Yellow）またはオレンジ（Orange）が返されます。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>一般的に使われる色名とAPIの定義済みセットの違いを理解しているか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>定義済みセットにゴールドは含まれないため、この選択肢が正解になるImage Analysis APIの問題は存在しない。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Image Analysis API の背景色は12色限定：黒・青・茶・グレー・緑・オレンジ・ピンク・紫・赤・青緑(Teal)・白・黄。この12色を暗記する。
+  </div>
+</div>
+
+<!-- ==================== Q28 ==================== -->
+<div class="q-block" id="q28">
+  <div class="q-header">
+    <span class="q-num">Q28</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Foundry Tools の Azure Vision を使用して画像内の動物を分析・検出するアプリを構築する際に使用すべきプロジェクトの種類を特定する必要がある。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. 物体検出 (Object Detection)</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>「画像内の動物を検出する」ということは、画像のどの位置に動物がいるかを特定する必要があります。物体検出は画像内の特定のオブジェクトの位置（バウンディングボックス座標）とラベルの両方を返すため、動物の「検出」に最適です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 B -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> B. 画像分類 (Image Classification)</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>画像分類は画像全体に対して「この画像には猫が含まれている」といったラベルを付与しますが、画像内のどこに動物がいるかの位置情報（座標）は返しません。問題文の「検出」には位置の特定が含まれるため不十分です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「分類 (Classification)」と「検出 (Detection)」の違いを理解しているか。<br>
+          &bull; <strong>分類</strong>：画像全体にラベルを付ける（「これは猫の画像」）<br>
+          &bull; <strong>検出</strong>：画像内のオブジェクトの位置を特定する（「x=100,y=200に猫がいる」）
+        </p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「アップロードされた画像が動物の画像かどうかを判定し、動物の種類を分類したい（位置情報は不要）」という問題なら、画像分類が正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 C（推定） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> C. 画像タグ付け (Image Tagging)</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>画像タグ付けは画像の内容に基づいて関連するタグ（キーワード）を返す機能ですが、オブジェクトの位置情報は提供しません。「動物」「屋外」「犬」などのタグは得られますが、画像のどこに動物がいるかは分かりません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「分析」というキーワードからタグ付けを連想させる狙い。タグ付けは画像の内容理解には有用だが、「検出」（位置特定）とは異なる機能。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「画像に含まれるオブジェクトや概念のリストを取得したい（位置情報は不要）」という問題なら、画像タグ付けが正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分類 vs 検出 比較 -->
+  <div style="background: #f5f0ff; padding: 16px; border-radius: 8px; margin-top: 12px; border: 1px solid #d4c5f0;">
+    <strong>画像分類 vs 物体検出：</strong>
+    <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:0.92em;">
+      <thead>
+        <tr style="background:#e8ddf5;">
+          <th style="padding:8px; border:1px solid #d4c5f0; text-align:left;">項目</th>
+          <th style="padding:8px; border:1px solid #d4c5f0; text-align:left;">画像分類</th>
+          <th style="padding:8px; border:1px solid #d4c5f0; text-align:left;">物体検出</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px; border:1px solid #d4c5f0;">出力</td>
+          <td style="padding:8px; border:1px solid #d4c5f0;">ラベル + 信頼度スコア</td>
+          <td style="padding:8px; border:1px solid #d4c5f0;">ラベル + 信頼度スコア + <strong>座標（バウンディングボックス）</strong></td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid #d4c5f0;">対象</td>
+          <td style="padding:8px; border:1px solid #d4c5f0;">画像全体</td>
+          <td style="padding:8px; border:1px solid #d4c5f0;">画像内の個別オブジェクト</td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid #d4c5f0;">キーワード</td>
+          <td style="padding:8px; border:1px solid #d4c5f0;">分類、カテゴリ、判定</td>
+          <td style="padding:8px; border:1px solid #d4c5f0;"><strong>検出、位置、見つける</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 「検出（detect / locate）」= 物体検出（座標つき）、「分類（classify）」= 画像分類（ラベルのみ）。問題文に「検出」とあれば物体検出を選ぶ。
+  </div>
+</div>
+
+<!-- ==================== Q29 ==================== -->
+<div class="q-block" id="q29">
+  <div class="q-header">
+    <span class="q-num">Q29</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">野生動物の画像内の動物を検出するモデルをトレーニングし、動物を効率的に識別して見つける必要がある。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. Azure Custom Vision を使用して物体検出モデルをトレーニングします。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure Custom Vision は少量のトレーニング画像から高精度の物体検出モデルをトレーニングでき、野生動物画像内の動物の「識別」（何の動物か）と「位置特定」（画像内のどこか）の両方を効率的に実現します。Custom Vision のGUIで簡単にラベル付けとトレーニングが可能で、開発効率が高いです。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 B -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> B. Azure Machine Learning を使用して CNN モデルを構築します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Machine Learning でゼロからCNN（畳み込みニューラルネットワーク）を構築することは技術的に可能ですが、Custom Vision が利用可能な状況では非効率です。大量のトレーニングデータ、GPU計算リソース、深層学習の専門知識が必要であり、「効率的に」という要件に反します。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>より低レベルで汎用的なML手法と、特化したサービス（Custom Vision）の使い分けを理解しているか。Custom Vision で解決できる問題に対してわざわざAzure ML を使う必要はない。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Custom Vision ではサポートされない特殊なアーキテクチャ（例: Transformer ベースの物体検出）が必要な場合」や「極めて大規模なデータセットで高度にカスタマイズされたモデルを構築したい」という場合は Azure ML が正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 C -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> C. Azure Custom Vision を使用して分類モデルをトレーニングします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>分類モデルは画像全体にラベルを付けますが、動物の画像内の位置（ローカライズ情報）を提供しません。「識別して見つける」という要件にはオブジェクトの位置特定が必要であり、分類モデルでは不十分です。Custom Vision の使用は正しいが、プロジェクトタイプが「分類」ではなく「物体検出」でなければなりません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Q28と同様に、Custom Vision での「分類」と「物体検出」の違いを再度確認する問題。同じサービス内でもプロジェクトタイプの選択が重要。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「画像が犬か猫かを判定するだけでよい（位置情報は不要）」という問題なら、分類モデルが正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 D -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> D. Foundry Tools で Azure Vision の事前構築済みの画像タグ付けモデルを使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>事前構築済みモデルは汎用的なタグ付けに対応していますが、野生動物の種別を正確に識別するためのカスタマイズ機能がありません。また、物体の位置特定（ローカライゼーション）機能も限定的です。「モデルをトレーニング」という要件にも合致しません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「事前構築済みモデルで十分」と思わせる選択肢。特定ドメイン（野生動物の種別識別）にはカスタムトレーニングが必要であることを理解しているか。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「一般的なオブジェクト（車、人、動物など）をカテゴリレベルで識別できればよく、カスタムトレーニングは不要」という問題なら、事前構築済みモデルが正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 特定ドメインの物体検出には Custom Vision の物体検出プロジェクト。「識別して見つける」＝ 分類ではなく物体検出。Azure ML は Custom Vision で不足する場合のみ。
+  </div>
+</div>
+
+<!-- ==================== Q30 ==================== -->
+<div class="q-block" id="q30">
+  <div class="q-header">
+    <span class="q-num">Q30</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">エッジデバイスに展開する Azure AI Custom Vision アプリで、インターネット接続なしでの実行をサポートするモデルドメインを選択する必要がある。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> A. コンパクト ドメイン (Compact Domain)</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>コンパクトドメインは Custom Vision サービスで<strong>唯一エクスポート可能</strong>なモデルドメインです。エクスポートされたモデルは、ONNX、TensorFlow Lite、CoreML などの形式でローカルデバイスにデプロイでき、インターネット接続なし（オフライン）で推論を実行できます。モバイルデバイスやエッジデバイスのリソース制約に合わせて最適化されています。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 B（推定） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> B. 汎用ドメイン (General Domain)</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>汎用ドメインは幅広い画像を高精度に処理できますが、エクスポートには対応していません。モデルはクラウド上のCustom Vision APIを通じてのみ利用可能であり、インターネット接続が必須です。エッジデバイスでのオフライン実行はできません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「汎用的で精度が高い」＝「すべての状況に対応できる」と思わせる狙い。精度の高さとデプロイの柔軟性は別の問題。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「クラウドAPIを通じて画像を分類し、最高の精度を実現したい（インターネット接続は常時利用可能）」という問題なら、汎用ドメインが正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 C（推定） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> C. 食品ドメイン (Food Domain)</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>食品ドメインは食品画像の分類に特化した非コンパクトドメインであり、エクスポートには対応していません。問題は果物の画像分析ですが、「エッジデバイスでのオフライン実行」が要件の場合、ドメインの専門性よりもエクスポート可能性（コンパクトかどうか）が優先されます。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「果物の画像分析」→「食品ドメイン」という連想を狙う。ドメインの専門性と、デプロイ方式（クラウド vs エッジ）の要件を混同させる。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「クラウドAPI経由で食品画像の分類精度を最大化したい」という問題なら、食品ドメインが正解。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 D（推定） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> D. 小売ドメイン (Retail Domain)</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>小売ドメインは商品画像の分類に特化した非コンパクトドメインであり、エクスポートには対応していません。エッジデバイスへのデプロイはできません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>特定分野のドメインがエクスポート対応と誤解させる狙い。コンパクトドメインのみがエクスポート可能という原則を確認。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「クラウドAPI経由で小売商品の棚画像を分類したい」という問題なら、小売ドメインが正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Vision ドメイン比較 -->
+  <div style="background: #fff5f0; padding: 16px; border-radius: 8px; margin-top: 12px; border: 1px solid #f0d0c0;">
+    <strong>Custom Vision ドメインとエクスポート対応：</strong>
+    <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:0.92em;">
+      <thead>
+        <tr style="background:#f5ddd0;">
+          <th style="padding:8px; border:1px solid #f0d0c0; text-align:left;">ドメイン種別</th>
+          <th style="padding:8px; border:1px solid #f0d0c0; text-align:left;">エクスポート</th>
+          <th style="padding:8px; border:1px solid #f0d0c0; text-align:left;">実行環境</th>
+          <th style="padding:8px; border:1px solid #f0d0c0; text-align:left;">特徴</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#fff3cd;">
+          <td style="padding:8px; border:1px solid #f0d0c0;"><strong>コンパクトドメイン</strong></td>
+          <td style="padding:8px; border:1px solid #f0d0c0;"><strong>可能</strong>（ONNX, TFLite, CoreML等）</td>
+          <td style="padding:8px; border:1px solid #f0d0c0;">エッジ / モバイル / オフライン</td>
+          <td style="padding:8px; border:1px solid #f0d0c0;">軽量、リソース制約対応</td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid #f0d0c0;">非コンパクトドメイン<br>（汎用、食品、小売等）</td>
+          <td style="padding:8px; border:1px solid #f0d0c0;">不可</td>
+          <td style="padding:8px; border:1px solid #f0d0c0;">クラウドAPIのみ</td>
+          <td style="padding:8px; border:1px solid #f0d0c0;">高精度、特化型</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 10px; font-size: 0.9em;">
+      <strong>補足 - マルチクラス vs マルチラベル（Q31関連）：</strong><br>
+      &bull; <strong>マルチクラス</strong>：画像に1つのタグのみ適用（「犬」か「猫」のどちらか）→ 排他的分類<br>
+      &bull; <strong>マルチラベル</strong>：画像に複数のタグを適用可能（「犬」と「猫」の両方）→ 共存タグ<br>
+      問題で「単一のカテゴリに分類」→ マルチクラス、「複数のタグを同時に付与」→ マルチラベル
+    </p>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> エッジデバイス・オフライン実行 = コンパクトドメイン一択。Custom Vision でエクスポートできるのはコンパクトドメインのみ。ドメインの専門性よりもデプロイ要件を優先する。
+  </div>
+</div>
+
+<div style="text-align:center; margin:30px 0;">
+<a href="補強_18_5回目全問解説_Q31-Q50.html" class="nav-link">Part 2 (Q31-Q50) へ →</a>
+  <a href="補強_00_ダッシュボード.html" class="nav-link">ダッシュボードへ戻る</a>
+</div>
+
+<div class="footer">
+  AI-102 Practice Assessment 5th Attempt | 全選択肢解説 Part 1: Q1-Q30 | Generated 2026-03-02
+</div>
+
+</body>
+</html>

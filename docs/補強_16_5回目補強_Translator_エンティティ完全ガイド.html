@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>補強_16: 5回目補強 + Translator完全ガイド + エンティティとは何か</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1117;color:#c9d1d9;font-family:system-ui,'Yu Gothic UI','Meiryo',sans-serif;line-height:1.8;padding:20px 16px 60px}
+.container{max-width:920px;margin:0 auto}
+h1{font-size:1.8rem;color:#fff;text-align:center;margin-bottom:4px}
+.subtitle{text-align:center;color:#f0883e;font-size:1rem;margin-bottom:30px}
+h2{font-size:1.3rem;color:#f0883e;margin:44px 0 16px;padding-bottom:8px;border-bottom:2px solid #21262d}
+h3{font-size:1.1rem;color:#ffa657;margin:24px 0 12px}
+
+.success-box{background:linear-gradient(135deg,#0d2818,#0d1117);border:2px solid #3fb950;border-radius:12px;padding:20px 24px;margin:20px 0}
+.success-box h3{color:#3fb950;margin-top:0}
+
+.alert-box{background:linear-gradient(135deg,#2d1b00,#0d1117);border:2px solid #f0883e;border-radius:12px;padding:20px 24px;margin:20px 0}
+.alert-box h3{color:#f0883e;margin-top:0}
+
+.think-box{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:18px;margin:14px 0}
+.think-wrong{border-left:4px solid #f85149}
+.think-right{border-left:4px solid #3fb950}
+.think-label{font-size:.78rem;font-weight:700;margin-bottom:6px}
+.think-label.wrong{color:#f85149}
+.think-label.right{color:#3fb950}
+
+.analogy-box{background:linear-gradient(135deg,#0d1f3c,#0d1117);border:2px solid #58a6ff;border-radius:12px;padding:20px 24px;margin:18px 0}
+.analogy-box h4{color:#58a6ff;margin-bottom:10px;font-size:1rem}
+
+.compare-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
+.compare-table th{background:#21262d;color:#f0883e;padding:10px 14px;text-align:left;font-weight:600}
+.compare-table td{padding:10px 14px;border-bottom:1px solid #21262d}
+.compare-table tr:nth-child(even) td{background:#161b2288}
+.compare-table .highlight{color:#f0e68c;font-weight:700}
+.compare-table .correct{color:#3fb950;font-weight:700}
+.compare-table .wrong{color:#f85149;font-weight:700}
+
+.keyword-box{display:inline-block;background:#f0883e22;border:1px solid #f0883e;border-radius:6px;padding:3px 10px;margin:3px;font-size:.85rem;color:#ffa657}
+
+.quiz-section{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin:16px 0}
+.quiz-q{font-weight:700;color:#fff;margin-bottom:12px}
+details{margin:10px 0}
+details summary{cursor:pointer;color:#f0883e;font-weight:600;padding:6px 0;user-select:none}
+details summary:hover{color:#ffa657}
+details .answer{padding:12px 16px;background:#0d1117;border-radius:8px;margin-top:8px;border:1px solid #21262d}
+
+.section-num{display:inline-block;background:#f0883e;color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:middle}
+
+.flow-diagram{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px;margin:16px 0;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.5;color:#8b949e;overflow-x:auto;white-space:pre}
+
+.tip-box{background:linear-gradient(135deg,#0d2818,#0d1117);border:2px solid #3fb950;border-radius:12px;padding:18px 22px;margin:18px 0}
+.tip-box h4{color:#3fb950;margin-bottom:8px}
+
+.vocab-section{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin:16px 0}
+.vocab-term{font-weight:700;color:#ffa657;font-size:1rem}
+.vocab-reading{color:#8b949e;font-size:.82rem;margin-left:8px}
+.vocab-def{margin-top:6px;padding-left:16px;border-left:3px solid #30363d}
+.vocab-example{color:#8b949e;font-size:.85rem;font-style:italic;margin-top:4px}
+
+a{color:#58a6ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.back-link{display:inline-block;margin-bottom:20px;color:#8b949e;font-size:.85rem}
+
+.entity-card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px 20px;margin:12px 0}
+.entity-card strong{color:#fff}
+.entity-card.main-concept{border-left:4px solid #f0883e}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="補強_00_ダッシュボード.html" class="back-link">&larr; ダッシュボードに戻る</a>
+
+<h1>補強_16: 5回目試験 補強教材</h1>
+<div class="subtitle">86% 達成! Translator完全ガイド + 「エンティティ」を根本から理解する</div>
+
+<!-- ===== Section 0: Results ===== -->
+<h2><span class="section-num">0</span>5回目の成果: 80% → 86%</h2>
+
+<div class="success-box">
+<h3>補強教材の効果が続いている!</h3>
+<p>4回目で間違えた問題の改善:</p>
+<ul style="padding-left:20px;margin-top:8px">
+<li>Q3 道路標識OCR → <strong style="color:#3fb950">今回正解!</strong> (補強_13 ビジョン教材の効果)</li>
+<li>Q26 ぼやけた顔 detection_03 → <strong style="color:#3fb950">今回正解!</strong></li>
+<li>Q37 リストエンティティ → <strong style="color:#3fb950">今回正解!</strong> (補強_14 NLP教材の効果)</li>
+<li>Q44 EntityLinkingSkill → <strong style="color:#3fb950">今回正解!</strong> (補強_15の効果)</li>
+<li>Q50 請求書処理3アクション → <strong style="color:#3fb950">今回正解!</strong></li>
+</ul>
+</div>
+
+<div class="alert-box">
+<h3>今回の弱点: 4問不正解 + 3問部分正解</h3>
+<p>不正解: Q1 (画像分析 vs 空間分析)、Q16 (セマンティック検索)、Q34 (Translator)、Q38 (パターンマッチング)<br>
+部分正解: Q24 (Bing検索漏れ)、Q35 (Translator機能: 表記変換を知らなかった)、Q49 (DB統合漏れ)</p>
+</div>
+
+<!-- ===== Section 1: Q1 画像分析 vs 空間分析 ===== -->
+<h2><span class="section-num">1</span>Q1: 画像分析 vs 空間分析 — 名前に騙されない</h2>
+
+<h3>Q1 で何が起きたか</h3>
+<p>「成人向けコンテンツの検出」→ 「空間分析」を選んだが、正解は「画像分析」</p>
+
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「成人向けコンテンツを検出」→ 画像の中身をチェック → 「空間分析」は画像の空間を分析する？<br>
+→ <strong>空間分析</strong>を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. 「成人向けコンテンツの検出」= 画像の<strong>内容を分析</strong>する → <strong>画像分析 (Image Analysis)</strong><br>
+2. 「空間分析 (Spatial Analysis)」= <strong>カメラ映像で人の動きや位置を追跡する</strong>ためのもの<br>
+3. 空間分析は「部屋に何人いるか」「人がどこを歩いているか」を調べるサービス
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 2つの「分析」の違い</h4>
+<p>
+<strong>画像分析 (Image Analysis)</strong> = <strong>写真鑑定士</strong><br>
+→ 1枚の写真を見て「これは何が写っているか」を判断する<br>
+→ 「成人向けコンテンツ」「暴力的な画像」「不適切なコンテンツ」を検出<br>
+→ <span style="color:#f0e68c">写真の「中身」を見る</span><br><br>
+<strong>空間分析 (Spatial Analysis)</strong> = <strong>監視カメラの管制官</strong><br>
+→ リアルタイムのビデオ映像で「人が部屋のどこにいるか」「何人通過したか」を追跡<br>
+→ 入退室管理、混雑度把握、ソーシャルディスタンス監視<br>
+→ <span style="color:#f0e68c">空間での「動き」を見る</span>
+</p>
+</div>
+
+<table class="compare-table">
+<thead>
+<tr><th></th><th>画像分析 (Image Analysis)</th><th>空間分析 (Spatial Analysis)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>入力</strong></td><td class="highlight">静止画像 (1枚の写真)</td><td class="highlight">リアルタイム動画 (カメラ映像)</td></tr>
+<tr><td><strong>目的</strong></td><td>画像の内容を理解する</td><td>人の動きや位置を追跡する</td></tr>
+<tr><td><strong>主な機能</strong></td><td>成人向けコンテンツ検出、物体検出、<br>OCR、説明文生成、タグ付け</td><td>人数カウント、移動追跡、<br>ソーシャルディスタンス検出</td></tr>
+<tr><td><strong>キーワード</strong></td><td class="correct">「コンテンツ検出」「画像の分析」</td><td>「人の動き」「カメラ映像」「エリア」</td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<h4>鉄則: 「コンテンツ」の中身を見る = 画像分析 / 「空間」の人を見る = 空間分析</h4>
+<p>「成人向け」「暴力」「不適切な画像」→ 必ず<strong>画像分析</strong>。空間分析は人の位置追跡専用。</p>
+</div>
+
+<!-- ===== Section 2: Q16 セマンティック検索 ===== -->
+<h2><span class="section-num">2</span>Q16: セマンティック検索 vs チャンクサイズ</h2>
+
+<h3>Q16 で何が起きたか</h3>
+<p>「検索インデックスから関連データを取得する」→ 「チャンクサイズを増やす」を選んだが、正解は「セマンティック検索を有効にする」</p>
+
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「関連データを取得」→ データが足りないのか？ → チャンクサイズを増やせばもっと取得できる<br>
+→ <strong>チャンクサイズを増やす</strong>を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. 問題は「<strong>関連</strong>データを取得する」→ 量ではなく<strong>関連性</strong>が重要<br>
+2. チャンクサイズ増加 → データの<strong>量</strong>は増えるが、関連性は改善しない<br>
+3. セマンティック検索 → <strong>意味理解</strong>に基づいて関連性の高い結果を返す<br>
+4. 正解: <strong>セマンティック検索を有効にする</strong>
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 図書館で本を探す</h4>
+<p>
+<strong>チャンクサイズを増やす</strong> = 一度に運ぶ本の量を増やす<br>
+→ 本棚から10冊ではなく50冊持ってくる。でも関係ない本も混じる。<br><br>
+<strong>セマンティック検索</strong> = <strong>司書に「この内容に関連する本だけ選んで」と頼む</strong><br>
+→ キーワードだけでなく<strong>意味</strong>を理解して、本当に関連する本だけ持ってくる。<br><br>
+<span style="color:#f0e68c">「関連データ」「関連性」→ セマンティック検索一択!</span>
+</p>
+</div>
+
+<table class="compare-table">
+<thead>
+<tr><th>パラメータ</th><th>何を変えるか</th><th>いつ使うか</th></tr>
+</thead>
+<tbody>
+<tr><td class="correct">セマンティック検索</td><td>検索の<strong>賢さ</strong> (意味理解)</td><td>「関連性」「精度」の改善</td></tr>
+<tr><td>チャンクサイズ</td><td>データ分割の<strong>粒度</strong></td><td>コンテキストの長さ調整</td></tr>
+<tr><td>厳密度 (Strictness)</td><td>結果の<strong>絞り込み度</strong></td><td>無関係な結果を排除</td></tr>
+<tr><td>取得ドキュメント数</td><td>返す結果の<strong>量</strong></td><td>参照範囲の拡大/縮小</td></tr>
+</tbody>
+</table>
+
+<!-- ===== Section 3: Q30 コンパクトドメイン ===== -->
+<h2><span class="section-num">3</span>Q30: コンパクトドメイン — エッジ/オフライン = コンパクト</h2>
+
+<p>この問題は正解しましたが、念のため概念を整理します。</p>
+
+<div class="analogy-box">
+<h4>Custom Vision のドメイン: 通常 vs コンパクト</h4>
+<p>
+<strong>通常ドメイン (General Domain)</strong> = <strong>大型コンピューター</strong><br>
+→ 精度は高いが、クラウドでしか動かない。インターネット接続が必要。<br><br>
+<strong>コンパクトドメイン (Compact Domain)</strong> = <strong>ポータブル端末</strong><br>
+→ モデルをエクスポートして、<strong>エッジデバイス</strong> (スマホ、IoTデバイス) で実行可能<br>
+→ <strong>インターネット不要</strong>、ローカルで実行できる<br><br>
+<span style="color:#f0e68c">キーワード: 「エッジデバイス」「オフライン」「インターネット未接続」→ コンパクトドメイン</span>
+</p>
+</div>
+
+<!-- ===== Section 4: Q34 Translator品質 → ソース言語 ===== -->
+<h2><span class="section-num">4</span>Q34: ドキュメント翻訳の品質向上 → ソース言語を含める</h2>
+
+<h3>Q34 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「翻訳の品質を向上」→ 元の文書の品質が重要 → 「書き方」を改善すべき<br>
+→ <strong>書き方</strong>を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. ドキュメント翻訳APIは<strong>ソース言語を自動検出</strong>する機能がある<br>
+2. しかし自動検出は完璧ではない (似た言語を間違えることがある)<br>
+3. ユーザーが<strong>ソース言語を明示的に指定</strong>すれば、誤検出がなくなり翻訳品質が向上<br>
+4. 「書き方」は翻訳サービスのパラメータではない
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 通訳に依頼する場面</h4>
+<p>
+あなたが通訳に文書を渡して「これを日本語に訳して」と言う。<br><br>
+<strong>ソース言語を伝えない場合:</strong><br>
+→ 通訳が「これはポルトガル語かな？スペイン語かな？」と迷う → 誤訳のリスク<br><br>
+<strong>ソース言語を伝える場合:</strong><br>
+→ 「これはポルトガル語です」と教える → 迷わず正確に翻訳できる<br><br>
+<span style="color:#f0e68c">翻訳品質の向上 = ソース言語を明示!</span>
+</p>
+</div>
+
+<!-- ===== Section 5: Q38 パターンマッチング vs CLU ===== -->
+<h2><span class="section-num">5</span>Q38: パターンマッチングの使用場面 — 厳密マッチング専用</h2>
+
+<h3>Q38 で何が起きたか</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">あなたの思考 (誤り)</div>
+「パターンマッチングはいつ使う?」→ 機械学習っぽい → 「機械学習エンティティを使用」<br>
+→ <strong>機械学習エンティティ</strong>を選択
+</div>
+
+<div class="think-box think-right">
+<div class="think-label right">正しい思考プロセス</div>
+1. パターンマッチング = <strong>ルールベース</strong> (機械学習を使わない!)<br>
+2. 「ユーザーが言ったことの<strong>厳密なマッチング</strong>にのみ関心がある」→ まさにパターンマッチングの用途<br>
+3. 機械学習エンティティ = <strong>CLU</strong> (Conversational Language Understanding) の機能<br>
+4. パターンマッチングはローカルで高速動作、CLUはクラウド呼び出しが必要
+</div>
+
+<table class="compare-table">
+<thead>
+<tr><th></th><th>パターンマッチング</th><th>CLU (会話言語理解)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>処理方式</strong></td><td class="highlight">ルールベース (定義済みパターン)</td><td class="highlight">機械学習ベース</td></tr>
+<tr><td><strong>マッチング</strong></td><td class="correct">厳密一致のみ</td><td>あいまい一致、文脈理解</td></tr>
+<tr><td><strong>動作場所</strong></td><td>ローカル (クラウド不要)</td><td>クラウド (API呼び出し)</td></tr>
+<tr><td><strong>速度</strong></td><td class="correct">高速</td><td>やや遅い (ネットワーク通信)</td></tr>
+<tr><td><strong>柔軟性</strong></td><td>低い (定義した通りのみ)</td><td class="correct">高い (類似表現も理解)</td></tr>
+<tr><td><strong>エンティティ</strong></td><td>リスト / 正規表現 / Any</td><td class="correct">機械学習エンティティ (学習済み)</td></tr>
+<tr><td><strong>いつ使う</strong></td><td class="correct">「厳密マッチング」「ローカル」</td><td>「あいまい」「文脈理解」「柔軟」</td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<h4>鉄則: パターンマッチング = ルールベース = 機械学習は使わない!</h4>
+<p>「機械学習エンティティ」→ CLU の機能。パターンマッチングではない。<br>
+パターンマッチングは「厳密一致」「ルール」「ローカル」が特徴。</p>
+</div>
+
+<!-- ===== Section 6: 部分正解問題 ===== -->
+<h2><span class="section-num">6</span>部分正解の問題 (Q24, Q35, Q49)</h2>
+
+<h3>Q24: エージェント構成 — Bing検索ツールを忘れた</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">選択漏れ</div>
+正解3つ: API アクセス用ツール定義 + Azure SDK でデプロイ + <strong style="color:#f85149">Bing検索ツール</strong><br>
+あなたは「Azure AI Search リソースを設定」を選んでしまい、「Bing検索ツール」を漏らした
+</div>
+<div class="tip-box">
+<h4>Bing検索ツール vs Azure AI Search の違い</h4>
+<p>
+<strong>Bing検索ツール</strong> = インターネット上のリアルタイム情報を検索 → エージェントが最新情報を回答できる<br>
+<strong>Azure AI Search</strong> = 自社データのインデックス検索 → 社内ドキュメントから回答<br><br>
+Q24の問題文: 「<strong>リアルタイムデータ</strong>を使用する」→ Bing検索が必要。Azure AI Searchは社内データ用。
+</p>
+</div>
+
+<h3>Q35: Translator機能 — エンティティ抽出は Translator の機能ではない!</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">誤った選択</div>
+正解3つ: 言語を検出 + 辞書検索 + <strong style="color:#3fb950">表記変換</strong><br>
+あなたは「エンティティ抽出」を選んだ → <strong style="color:#f85149">エンティティ抽出は Azure Language の機能!</strong>
+</div>
+<p>この問題はTranslatorの全機能を理解していれば解ける。次のセクションで完全解説します。</p>
+
+<h3>Q49: 請求書処理 — DB統合を見落とし</h3>
+<div class="think-box think-wrong">
+<div class="think-label wrong">選択漏れ</div>
+正解2つ: 事前構築済み請求書モデル + <strong style="color:#f85149">抽出データをDBと統合</strong><br>
+「データベースと統合」は技術的にDocument Intelligenceの機能ではないので見落としやすいが、<br>
+問題文は「抽出<strong>と統合</strong>を自動化する」と書いてある → 統合アクションも必要。
+</div>
+
+<!-- ===== Section 7: Azure Translator 完全ガイド ===== -->
+<h2><span class="section-num">7</span>Azure Translator 完全ガイド — できること・できないことを整理</h2>
+
+<div class="alert-box">
+<h3>Q34とQ35で間違えた根本原因: Translator の機能を正確に知らない</h3>
+<p>Translatorは「翻訳だけ」だと思っていたかもしれないが、実は<strong>5つの主要機能</strong>がある。<br>
+逆に「意図抽出」「エンティティ認識」は<strong>Translatorの機能ではない</strong>!</p>
+</div>
+
+<h3>Azure Translator の5つの機能</h3>
+
+<table class="compare-table">
+<thead>
+<tr><th>機能</th><th>説明</th><th>たとえ</th></tr>
+</thead>
+<tbody>
+<tr><td class="correct" style="font-size:1rem">1. テキスト翻訳<br>(Translate)</td>
+<td>テキストをある言語から別の言語に翻訳する。<br>130以上の言語に対応。リアルタイムで翻訳可能。</td>
+<td>「Hello」→「こんにちは」</td></tr>
+
+<tr><td class="correct" style="font-size:1rem">2. 言語検出<br>(Detect)</td>
+<td>テキストが<strong>何語で書かれているか</strong>を自動判定する。<br>言語コード (ja, en, fr等) と信頼度スコアを返す。</td>
+<td>「Bonjour」→「これはフランス語 (fr) です」</td></tr>
+
+<tr><td class="correct" style="font-size:1rem">3. 辞書検索<br>(Dictionary Lookup)</td>
+<td>ある単語の<strong>翻訳候補</strong>と品詞情報を返す。<br>翻訳候補が複数ある場合、全て表示。</td>
+<td>「run」→「走る(動詞)」「実行する(動詞)」「運営(名詞)」</td></tr>
+
+<tr><td class="correct" style="font-size:1rem">4. 表記変換<br>(Transliterate)</td>
+<td>テキストを<strong>別の文字体系 (スクリプト)</strong> に変換する。<br>発音はそのまま、文字だけ変える。</td>
+<td>「こんにちは」→「Konnichiwa」(ローマ字に変換)<br>
+「Москва」(キリル文字) →「Moskva」(ラテン文字)</td></tr>
+
+<tr><td class="correct" style="font-size:1rem">5. ドキュメント翻訳<br>(Document Translation)</td>
+<td>Word, PDF, HTML 等の<strong>ドキュメント全体</strong>を一括翻訳。<br>フォーマットを維持したまま翻訳。</td>
+<td>英語のPDFレポート → 日本語のPDFレポート (レイアウト維持)</td></tr>
+</tbody>
+</table>
+
+<h3>Translator では「できないこと」</h3>
+<table class="compare-table">
+<thead>
+<tr><th>機能</th><th>できない理由</th><th>代わりに使うサービス</th></tr>
+</thead>
+<tbody>
+<tr><td class="wrong">意図抽出 (Intent Recognition)</td><td>テキストの「目的」を判断する機能はない</td><td><strong>CLU</strong> (Conversational Language Understanding)</td></tr>
+<tr><td class="wrong">エンティティ抽出 (Entity Extraction)</td><td>テキスト中の固有名詞等を識別する機能はない</td><td><strong>Azure Language</strong> (エンティティ認識)</td></tr>
+<tr><td class="wrong">感情分析 (Sentiment Analysis)</td><td>テキストの感情を判断する機能はない</td><td><strong>Azure Language</strong> (感情分析)</td></tr>
+<tr><td class="wrong">キーフレーズ抽出</td><td>主要概念の抽出機能はない</td><td><strong>Azure Language</strong> (キーフレーズ抽出)</td></tr>
+<tr><td class="wrong">音声翻訳</td><td>テキスト翻訳のみ。音声の直接処理はしない</td><td><strong>Azure Speech</strong> (音声翻訳機能)</td></tr>
+</tbody>
+</table>
+
+<div class="flow-diagram">
+Azure Translator ができること (5つ)
+    │
+    ├── テキスト翻訳 (Translate)     → 言語A → 言語B
+    ├── 言語検出 (Detect)           → 「何語?」を判定
+    ├── 辞書検索 (Dictionary Lookup) → 単語の翻訳候補一覧
+    ├── <span style="color:#3fb950">表記変換 (Transliterate)      → 文字体系の変換 ← Q35の正解!</span>
+    └── ドキュメント翻訳              → ファイル全体を翻訳
+
+Azure Translator では「できない」こと
+    │
+    ├── <span style="color:#f85149">意図抽出 → CLU が担当</span>
+    ├── <span style="color:#f85149">エンティティ抽出 → Azure Language が担当 ← Q35で選んでしまった!</span>
+    ├── <span style="color:#f85149">感情分析 → Azure Language が担当</span>
+    └── <span style="color:#f85149">音声処理 → Azure Speech が担当</span>
+</div>
+
+<div class="tip-box">
+<h4>覚え方: Translator = 「言葉の変換」専門</h4>
+<p>
+Translator の5機能は全て「言葉を別の形に<strong>変換</strong>する」ことに関連:<br>
+1. 翻訳 = 言語を変換<br>
+2. 言語検出 = 何語か判定 (変換の前準備)<br>
+3. 辞書検索 = 変換候補を表示<br>
+4. 表記変換 = 文字体系を変換<br>
+5. ドキュメント翻訳 = ファイル単位で変換<br><br>
+「理解する」(意図抽出、感情分析、エンティティ) は<strong>Azure Language</strong>の仕事!
+</p>
+</div>
+
+<!-- ===== Section 8: エンティティとは何か ===== -->
+<h2><span class="section-num">8</span>「エンティティ」とは何か — 根本から理解する</h2>
+
+<div class="entity-card main-concept">
+<strong style="font-size:1.1rem;color:#ffa657">エンティティ (Entity) = テキスト中の「意味のある塊」</strong><br><br>
+日本語で言うと「<strong>固有のモノや概念</strong>」のこと。<br>
+テキストの中で、特定の意味を持つ単語やフレーズをエンティティと呼ぶ。
+</div>
+
+<h3>具体例で理解する</h3>
+<div class="vocab-section">
+<div class="vocab-def" style="border-left-color:#ffa657">
+<p>例文: 「<strong>田中太郎</strong>は<strong>2026年3月1日</strong>に<strong>東京</strong>から<strong>大阪</strong>まで<strong>新幹線のぞみ</strong>で移動した」</p>
+<br>
+この文に含まれるエンティティ:
+<table class="compare-table" style="margin-top:10px">
+<thead><tr><th>エンティティ</th><th>種類</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td class="highlight">田中太郎</td><td>人名 (Person)</td><td>特定の人物を指す固有名詞</td></tr>
+<tr><td class="highlight">2026年3月1日</td><td>日時 (DateTime)</td><td>特定の時点を指す</td></tr>
+<tr><td class="highlight">東京</td><td>場所 (Location)</td><td>特定の地名</td></tr>
+<tr><td class="highlight">大阪</td><td>場所 (Location)</td><td>特定の地名</td></tr>
+<tr><td class="highlight">新幹線のぞみ</td><td>組織/製品 (Product)</td><td>特定の交通手段</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="analogy-box">
+<h4>たとえ話: 蛍光ペンでマーカーを引く</h4>
+<p>
+テキストを読んで、重要な固有名詞に蛍光ペンでマーカーを引く作業を想像してください。<br><br>
+人名には<span style="color:#f0883e">オレンジ</span>、場所には<span style="color:#58a6ff">青</span>、日時には<span style="color:#3fb950">緑</span>のマーカーを引く。<br><br>
+この「マーカーを引いた部分」がエンティティ。<br>
+「何色のマーカーを引いたか」がエンティティの種類 (カテゴリ)。<br><br>
+<strong>エンティティ認識</strong> = AIがテキストを読んで、自動でマーカーを引いてくれる機能。
+</p>
+</div>
+
+<h3>エンティティの主な種類</h3>
+<table class="compare-table">
+<thead>
+<tr><th>種類</th><th>例</th><th>英語名</th></tr>
+</thead>
+<tbody>
+<tr><td>人名</td><td>田中太郎、Elon Musk</td><td>Person</td></tr>
+<tr><td>場所</td><td>東京、エッフェル塔</td><td>Location</td></tr>
+<tr><td>組織</td><td>Microsoft、日本銀行</td><td>Organization</td></tr>
+<tr><td>日時</td><td>2026年3月、来週月曜</td><td>DateTime</td></tr>
+<tr><td>数量</td><td>100個、30%</td><td>Quantity</td></tr>
+<tr><td>メール</td><td>user@example.com</td><td>Email</td></tr>
+<tr><td>URL</td><td>https://example.com</td><td>URL</td></tr>
+<tr><td>電話番号</td><td>090-1234-5678</td><td>Phone Number</td></tr>
+</tbody>
+</table>
+
+<h3>エンティティを認識できるAzureサービス一覧</h3>
+<table class="compare-table">
+<thead>
+<tr><th>サービス</th><th>エンティティ関連の機能</th><th>特徴</th></tr>
+</thead>
+<tbody>
+<tr><td class="correct" style="font-size:.95rem"><strong>Azure Language<br>(エンティティ認識)</strong></td>
+<td>テキスト中のエンティティを検出し、種類を分類<br>NER (Named Entity Recognition)</td>
+<td>人名、場所、組織、日時等を自動検出。<br>最も基本的なエンティティ認識。</td></tr>
+
+<tr><td class="correct" style="font-size:.95rem"><strong>Azure Language<br>(エンティティリンク)</strong></td>
+<td>検出したエンティティをWikipedia記事にリンク</td>
+<td>「東京」→ Wikipediaの「東京」ページへリンク。<br>AI Search では EntityLinkingSkill として使用。</td></tr>
+
+<tr><td class="correct" style="font-size:.95rem"><strong>Azure Language<br>(PII検出)</strong></td>
+<td>個人情報エンティティ (名前、電話、カード番号) を検出</td>
+<td>検出してマスク処理が可能。<br>AI Search では PIIDetectionSkill として使用。</td></tr>
+
+<tr><td class="correct" style="font-size:.95rem"><strong>CLU<br>(会話言語理解)</strong></td>
+<td>会話文からエンティティと意図を同時に抽出</td>
+<td>「東京から大阪への新幹線」→<br>意図: 予約、エンティティ: 東京(出発)、大阪(到着)</td></tr>
+
+<tr><td class="correct" style="font-size:.95rem"><strong>パターンマッチング</strong></td>
+<td>リスト/正規表現で定義したエンティティを検出</td>
+<td>ルールベース。機械学習不使用。<br>厳密一致のみ。ローカル高速動作。</td></tr>
+
+<tr><td class="correct" style="font-size:.95rem"><strong>Document Intelligence</strong></td>
+<td>ドキュメント中のキーと値のペアを構造化データとして抽出</td>
+<td>「名前: 田中」→ キー=名前、値=田中<br>一般ドキュメントモデルが対応</td></tr>
+</tbody>
+</table>
+
+<div class="flow-diagram">
+「エンティティ」に関連する試験問題のパターン
+
+    ├─ 「テキストからエンティティを抽出」→ <span style="color:#3fb950">Azure Language (エンティティ認識/NER)</span>
+    │
+    ├─ 「Wikipediaにリンク」→ <span style="color:#3fb950">Azure Language (EntityLinkingSkill)</span>
+    │
+    ├─ 「個人情報を検出・マスク」→ <span style="color:#3fb950">Azure Language (PIIDetectionSkill)</span>
+    │
+    ├─ 「会話から意図とエンティティ」→ <span style="color:#3fb950">CLU</span>
+    │
+    ├─ 「厳密にリストの値だけ検出」→ <span style="color:#3fb950">パターンマッチング (リストエンティティ)</span>
+    │
+    ├─ 「キーと値のペア」→ <span style="color:#3fb950">Document Intelligence (一般ドキュメント)</span>
+    │
+    └─ <span style="color:#f85149">Translator はエンティティ認識できない!</span>
+</div>
+
+<div class="tip-box">
+<h4>まとめ: エンティティ = テキスト中の「意味のある固有名詞や概念」</h4>
+<p>
+エンティティの認識は<strong>Azure Language</strong> と <strong>CLU</strong> が中心。<br>
+<strong>Translator</strong> は翻訳専門 → エンティティ認識はできない。<br>
+<strong>パターンマッチング</strong> はルールベースのエンティティ検出 (機械学習不使用)。
+</p>
+</div>
+
+<!-- ===== Section 9: Practice Quiz ===== -->
+<h2><span class="section-num">9</span>確認クイズ</h2>
+
+<div class="quiz-section">
+<div class="quiz-q">Q1. Webサイトにアップロードされた画像に暴力的なコンテンツが含まれていないか確認したい。開発作業を最小限にしたい。何を使う?</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: Azure Vision の画像分析 (Image Analysis)</strong><br><br>
+「画像のコンテンツ (内容) を検出」→ 画像分析。空間分析ではない!<br>
+空間分析はカメラ映像での人の動き追跡専用。
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q2. Azure Translatorの機能として正しいものを3つ選べ: テキスト翻訳、表記変換、エンティティ抽出、辞書検索、感情分析</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">正解: テキスト翻訳、表記変換、辞書検索</strong><br><br>
+Translator = 「言葉の変換」が専門。5つの機能: 翻訳、言語検出、辞書検索、表記変換、ドキュメント翻訳<br>
+エンティティ抽出 → Azure Language の機能<br>
+感情分析 → Azure Language の機能
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q3. 「表記変換 (Transliterate)」とは何か? 具体例を挙げて説明せよ。</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">表記変換 = 発音はそのまま、文字体系だけを変換する機能</strong><br><br>
+例1: 「こんにちは」→「Konnichiwa」(ひらがな → ローマ字)<br>
+例2: 「Москва」(キリル文字) →「Moskva」(ラテン文字)<br>
+例3: 「北京」(漢字) →「Běijīng」(ピンイン)<br><br>
+翻訳 (Translate) とは違う! 翻訳は意味を別の言語に変える。<br>
+表記変換は同じ音を別の文字で書き直すだけ。
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q4. 「田中太郎は2026年3月に東京でMicrosoft のイベントに参加した」この文中のエンティティを全て挙げ、種類を答えよ。</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">4つのエンティティ:</strong><br>
+1. <strong>田中太郎</strong> → 人名 (Person)<br>
+2. <strong>2026年3月</strong> → 日時 (DateTime)<br>
+3. <strong>東京</strong> → 場所 (Location)<br>
+4. <strong>Microsoft</strong> → 組織 (Organization)<br><br>
+これらを自動検出するのがAzure Language のエンティティ認識 (NER) 機能。
+</div>
+</details>
+</div>
+
+<div class="quiz-section">
+<div class="quiz-q">Q5. パターンマッチングはいつ使用すべき? CLUではなくパターンマッチングを選ぶ場面を説明せよ。</div>
+<details>
+<summary>答えを見る</summary>
+<div class="answer">
+<strong style="color:#3fb950">パターンマッチングを使う場面:</strong><br>
+- ユーザーが言った内容の<strong>厳密な一致</strong>にのみ関心がある時<br>
+- クラウド接続なしの<strong>ローカル環境</strong>で高速に動作させたい時<br>
+- <strong>機械学習不要</strong>で、ルールベースで十分な時<br><br>
+<strong>CLUを使う場面:</strong><br>
+- ユーザーの発話の<strong>あいまいな表現</strong>も理解したい時<br>
+- <strong>機械学習エンティティ</strong>で柔軟な認識をしたい時<br>
+- 文脈や類似表現を考慮した<strong>高度な意図理解</strong>が必要な時
+</div>
+</details>
+</div>
+
+<!-- ===== Footer ===== -->
+<div style="text-align:center;margin-top:40px;padding:20px;background:#161b22;border-radius:12px;border:1px solid #30363d">
+<p style="color:#3fb950;font-size:1.1rem;font-weight:700">86%達成! 残り7問のミスを潰せば90%台も射程圏内!</p>
+<p style="color:#8b949e;font-size:.85rem;margin-top:6px">Updated 2026-03-02 | 補強_16 v1.0</p>
+</div>
+
+</div>
+</body>
+</html>

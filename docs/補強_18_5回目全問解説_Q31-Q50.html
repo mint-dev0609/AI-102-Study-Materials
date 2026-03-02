@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5回目全問解説 Q31-Q50</title>
+<style>
+
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --text-dim: #8b949e;
+  --cyan: #00bcd4;
+  --green: #66bb6a;
+  --red: #ef5350;
+  --orange: #ffa726;
+  --blue: #42a5f5;
+  --purple: #ab47bc;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:"Segoe UI","Meiryo",sans-serif; line-height:1.7; padding:20px; max-width:960px; margin:0 auto; }
+
+.page-header { text-align:center; padding:30px 20px; margin-bottom:30px; background:linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-radius:16px; border:1px solid var(--cyan); }
+.page-header h1 { font-size:1.8em; color:var(--cyan); margin-bottom:8px; }
+.page-header .subtitle { color:var(--text-dim); font-size:0.95em; }
+.page-header .badge { display:inline-block; background:var(--cyan); color:#000; padding:4px 16px; border-radius:20px; font-weight:bold; margin-top:10px; }
+
+.toc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:30px; }
+.toc h2 { color:var(--cyan); font-size:1.2em; margin-bottom:12px; }
+.toc-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(100px, 1fr)); gap:8px; }
+.toc-item { display:block; text-align:center; padding:8px; border-radius:8px; text-decoration:none; font-weight:bold; transition:transform 0.2s; }
+.toc-item:hover { transform:scale(1.05); }
+.toc-correct { background:#1b3a1b; color:var(--green); border:1px solid var(--green); }
+.toc-incorrect { background:#3a1b1b; color:var(--red); border:1px solid var(--red); }
+.toc-partial { background:#3a2e1b; color:var(--orange); border:1px solid var(--orange); }
+
+.q-block { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:20px; }
+.q-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.q-num { font-size:1.4em; font-weight:bold; color:var(--cyan); min-width:50px; }
+.q-status { padding:4px 14px; border-radius:20px; font-size:0.85em; font-weight:bold; }
+.status-correct { background:#1b3a1b; color:var(--green); border:1px solid var(--green); }
+.status-incorrect { background:#3a1b1b; color:var(--red); border:1px solid var(--red); }
+.status-partial { background:#3a2e1b; color:var(--orange); border:1px solid var(--orange); }
+.q-text { color:var(--text-dim); font-size:0.95em; margin-bottom:20px; padding:12px; background:rgba(0,188,212,0.05); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; }
+
+.choices-analysis { display:flex; flex-direction:column; gap:14px; }
+.choice-item { padding:16px; border-radius:10px; border-left:4px solid transparent; }
+.choice-item.correct { background:rgba(102,187,106,0.08); border-left-color:var(--green); }
+.choice-item.wrong { background:rgba(239,83,80,0.06); border-left-color:var(--red); }
+.choice-label { font-weight:bold; font-size:1.05em; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.choice-mark { display:inline-block; padding:2px 10px; border-radius:12px; font-size:0.75em; font-weight:bold; }
+.correct-mark { background:var(--green); color:#000; }
+.wrong-mark { background:var(--red); color:#fff; }
+.user-mark, .your-answer { background:var(--orange); color:#000; }
+.choice-detail { padding-left:8px; }
+.choice-detail p { margin-bottom:10px; font-size:0.92em; line-height:1.7; }
+.why-correct { color:#a5d6a7; }
+.why-wrong { color:#ef9a9a; }
+.exam-intent { color:#90caf9; }
+.when-correct { color:#ce93d8; }
+
+.key-takeaway { margin-top:18px; padding:14px 18px; background:linear-gradient(135deg, rgba(0,188,212,0.1), rgba(66,165,245,0.08)); border:1px solid rgba(0,188,212,0.3); border-radius:10px; font-size:0.9em; line-height:1.8; }
+.key-takeaway strong { color:var(--cyan); }
+
+table { color:var(--text); }
+table th { background:rgba(0,188,212,0.15) !important; color:var(--cyan) !important; border-color:var(--border) !important; }
+table td { border-color:var(--border) !important; }
+table tr:nth-child(even) { background:rgba(255,255,255,0.03); }
+
+.legend { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-bottom:24px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+.legend-title { font-weight:bold; color:var(--cyan); margin-right:8px; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:0.85em; }
+.legend-dot { width:14px; height:14px; border-radius:50%; display:inline-block; }
+
+.nav-link { display:inline-block; background:var(--card); border:1px solid var(--cyan); color:var(--cyan); padding:10px 24px; border-radius:10px; text-decoration:none; font-weight:bold; margin:10px 8px; transition:background 0.2s; }
+.nav-link:hover { background:rgba(0,188,212,0.15); }
+
+.footer { text-align:center; padding:20px; color:var(--text-dim); font-size:0.8em; margin-top:30px; border-top:1px solid var(--border); }
+
+@media (max-width:600px) {
+  body { padding:10px; }
+  .q-block { padding:16px; }
+  .toc-grid { grid-template-columns:repeat(5, 1fr); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>5回目全問解説 Q31-Q50</h1>
+  <p class="subtitle">AI-102 模擬試験5回目 ── 全選択肢の正誤理由・出題意図・逆パターン</p>
+  <span class="badge">Part 2: Q31-Q50</span>
+</div>
+
+
+<div class="legend">
+  <span class="legend-title">凡例</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span> <span style="color:#a5d6a7">なぜ正解か</span></span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span> <span style="color:#ef9a9a">なぜ不正解か</span></span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span> <span style="color:#90caf9">出題意図</span></span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span> <span style="color:#ce93d8">正解になる問題</span></span>
+</div>
+
+
+<div class="toc"><h2>目次</h2><div class="toc-grid">
+  <a href="#q31" class="toc-item toc-correct">Q31 ○</a>
+  <a href="#q32" class="toc-item toc-correct">Q32 ○</a>
+  <a href="#q33" class="toc-item toc-correct">Q33 ○</a>
+  <a href="#q34" class="toc-item toc-incorrect">Q34 ✗</a>
+  <a href="#q35" class="toc-item toc-partial">Q35 △</a>
+  <a href="#q36" class="toc-item toc-correct">Q36 ○</a>
+  <a href="#q37" class="toc-item toc-correct">Q37 ○</a>
+  <a href="#q38" class="toc-item toc-incorrect">Q38 ✗</a>
+  <a href="#q39" class="toc-item toc-correct">Q39 ○</a>
+  <a href="#q40" class="toc-item toc-correct">Q40 ○</a>
+  <a href="#q41" class="toc-item toc-correct">Q41 ○</a>
+  <a href="#q42" class="toc-item toc-correct">Q42 ○</a>
+  <a href="#q43" class="toc-item toc-correct">Q43 ○</a>
+  <a href="#q44" class="toc-item toc-correct">Q44 ○</a>
+  <a href="#q45" class="toc-item toc-correct">Q45 ○</a>
+  <a href="#q46" class="toc-item toc-correct">Q46 ○</a>
+  <a href="#q47" class="toc-item toc-correct">Q47 ○</a>
+  <a href="#q48" class="toc-item toc-correct">Q48 ○</a>
+  <a href="#q49" class="toc-item toc-partial">Q49 △</a>
+  <a href="#q50" class="toc-item toc-correct">Q50 ○</a>
+</div></div>
+<!-- ============================================================
+     5回目模擬試験 Q31〜Q40 全選択肢解説フラグメント
+     Q31-Q33: ビジョン（Custom Vision, Video Indexer）
+     Q34-Q40: NLP（Translator, Speech, CLU, パターンマッチング, オーケストレーション）
+     ============================================================ -->
+
+<div class="q-block" id="q31">
+  <div class="q-header">
+    <span class="q-num">Q31</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Azure AI Custom Vision で動物の画像ライブラリを構築するアプリにおいて、画像に単一の動物のみが含まれるようにするための分類の種類を選ぶ問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> マルチクラス</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>マルチクラス（Multiclass）分類では、送信されたすべての画像が「最も可能性の高い1つのタグ」に分類される。つまり、1枚の画像に対して1つのカテゴリのみが割り当てられるため、「単一の動物のみを含む」という要件に合致する。例えば、犬の画像は「犬」のみに分類され、「犬かつ猫」にはならない。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> マルチラベル</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>マルチラベル（Multilabel）分類では、1枚の画像に0個以上の任意の数のタグを適用できる。つまり、1つの画像が「犬」と「猫」の両方にタグ付けされる可能性がある。これは「単一の動物のみ」という要件に反する。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>マルチクラスとマルチラベルの違いを混同させる狙い。「マルチ」という共通語が含まれるため、両者の区別を正確に理解しているかを問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「1枚の画像に複数の動物が含まれている可能性があり、すべての動物を識別する必要がある」という問題なら、マルチラベルが正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 物体検出（Object Detection）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>物体検出はCustom Visionの別プロジェクトタイプであり、「分類の種類」ではない。物体検出は画像内のオブジェクトの位置（バウンディングボックス）を返すが、ここで問われているのは分類タイプの選択である。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Custom Visionのプロジェクトタイプ（画像分類 vs 物体検出）と分類種類（マルチクラス vs マルチラベル）を混同させる狙い。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「画像内の動物の位置を特定し、バウンディングボックスで囲む必要がある」という問題なら、物体検出が正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> マルチクラス = 1画像1タグ（排他的）、マルチラベル = 1画像に複数タグ可能（非排他的）
+  </div>
+</div>
+
+<div class="q-block" id="q32">
+  <div class="q-header">
+    <span class="q-num">Q32</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Azure AI Video Indexer でカスタム言語モデルをトレーニングする際に、トレーニングデータで従うべき3つのプラクティスを選ぶ問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢1 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 複数の話された文の例を含めます。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>カスタム言語モデルのトレーニングでは、実際に話される文の多様な例を含めることが重要。これにより、モデルは特定の単語の組み合わせの確率を正確に学習できる。</p>
+      </div>
+    </div>
+
+    <!-- 正解の選択肢2 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 複数の適応オプションを提供します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>複数の適応オプション（バリエーション）を提供することで、モデルはより柔軟に言語パターンを学習し、認識精度が向上する。</p>
+      </div>
+    </div>
+
+    <!-- 正解の選択肢3 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 1 行に 1 つの文のみを配置します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>トレーニングデータのフォーマットとして、1行に1文のみを配置する必要がある。これはVideo Indexerのカスタム言語モデルの入力形式の要件である。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 同じ文を複数回繰り返します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>同じ文を複数回繰り返すと、入力の残りの部分に偏り（バイアス）が生じる。モデルがその特定の文に過剰適合し、他のパターンの認識精度が低下する。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「複数の例を含める」と「同じ文を繰り返す」を混同させる狙い。多様性と反復は異なる概念である。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>これが正解になるシナリオは基本的にない。繰り返しは常にアンチパターンである。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 特殊記号（~、# @ % &amp;）を含めます。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>一般的でないシンボル（~、# @ % &amp;）は破棄される。さらに、それらが出現する文全体も破棄されるため、トレーニングデータの損失につながる。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>特殊文字の扱いに関する知識を問う。特殊文字を含む文が丸ごと除外されることを理解しているかがポイント。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>これが正解になるシナリオはない。特殊記号は常に除外すべきである。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 数十万の文を含む大きな入力を使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>入力が大きすぎると、ブースト（強化学習）の効果が薄まる。カスタム言語モデルは特定のドメイン語彙を強化するためのものであり、大量の一般的なテキストで希釈されると目的を果たせない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「データは多いほど良い」という一般的な機械学習の常識がここでは当てはまらないことを理解しているかを問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>汎用的な大規模言語モデルの事前学習では大量データが有効だが、Video Indexerのカスタム言語モデルでは適さない。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Video Indexerカスタム言語モデルのトレーニングデータは「多様で適度な量・1行1文・特殊文字なし・繰り返しなし」が鉄則
+  </div>
+</div>
+
+<div class="q-block" id="q33">
+  <div class="q-header">
+    <span class="q-num">Q33</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Azure AI Video Indexer で多言語コンテンツを含むビデオの多言語識別を有効にするために、sourceLanguage パラメーターに設定すべき値を選ぶ問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> multi-language detection</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Video Indexer APIでビデオのインデックス作成または再作成を行う際、sourceLanguageパラメーターに「multi-language detection」を指定することで、多言語識別が有効になる。これにより、ビデオ内で複数の言語が話されている場合でも、自動的に言語を検出して処理できる。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> auto-detect</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>auto-detectは単一言語の自動検出を行うが、多言語識別には対応していない。ビデオ全体が1つの言語であると仮定して処理するため、複数言語が混在するコンテンツには不適切。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「自動検出」と「多言語検出」の違いを理解しているかを問う。自動検出は便利だが、単一言語前提であることを知っているかがポイント。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ビデオの言語が不明だが、単一の言語で話されている場合に言語を自動的に特定したい」という問題なら、auto-detectが正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> en-US（特定の言語コード）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>特定の言語コード（例: en-US, ja-JP）を指定すると、その言語のみでの処理となる。多言語コンテンツでは他の言語部分が正しく認識されない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>sourceLanguageパラメーターに言語コードを直接指定する方法を知っている受験者が、多言語検出の特別な設定値を知らない場合に選んでしまう誤答。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「英語のみで構成されるビデオを処理する場合にsourceLanguageに何を指定するか」という問題なら、en-USが正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> all-languages</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>「all-languages」は有効なパラメーター値ではない。多言語識別のための正しい値は「multi-language detection」であり、APIドキュメントで明確に定義されている。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>直感的に「すべての言語」と聞くと正しそうに見えるが、正確なAPI仕様を知っているかを問うダミー選択肢。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>これが正解になるシナリオはない。存在しないパラメーター値である。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Video Indexerの多言語識別はsourceLanguageに「multi-language detection」を設定する（auto-detectは単一言語検出）
+  </div>
+</div>
+
+<div class="q-block" id="q34">
+  <div class="q-header">
+    <span class="q-num">Q34</span>
+    <span class="q-status status-incorrect">不正解</span>
+  </div>
+  <div class="q-text">Azure Translatorのドキュメント翻訳で翻訳品質を向上させるために、ユーザーにドキュメントアップロード時に何を含めるよう求めるべきかを選ぶ問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> ソース言語</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>ソースドキュメントのコンテンツの言語が既知の場合、リクエストにソース言語を明示的に指定することで、翻訳エンジンが自動言語検出のステップをスキップし、より正確な翻訳を生成できる。自動検出は便利だが、短いテキストや類似言語間では誤検出の可能性がある。ソース言語を指定することがMicrosoftの公式ベストプラクティスとして推奨されている。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span><span class="your-answer">あなたの回答</span> 書き方</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>「書き方」（ライティングスタイル）は翻訳品質に直接影響を与えるパラメーターではない。Translatorのドキュメント翻訳APIには「書き方」を指定するパラメーターは存在しない。翻訳はソーステキストの内容に基づいて行われるため、文書のスタイルは翻訳エンジンの精度に直接関係しない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「翻訳品質の向上」という文脈で、一般的な翻訳の知識（良い文章を書けば翻訳も良くなる）とAPI仕様に基づくベストプラクティス（ソース言語の明示的指定）を混同させる狙い。人間翻訳では原文の質が重要だが、機械翻訳ではソース言語の正確な指定が品質に最も影響する。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「人間の翻訳者に翻訳を依頼する際に、翻訳品質を向上させるために何を改善すべきか」という問題なら、書き方の改善が正解になり得る。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> カスタム用語集</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>カスタム用語集（グロッサリー）はドキュメント翻訳でサポートされている機能だが、質問は「ユーザーにドキュメントアップロード時に含めるよう求めるもの」であり、最も基本的で効果的な品質向上策はソース言語の指定である。用語集は別途設定するものであり、ドキュメントアップロード時にユーザーが含めるものとは異なる。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>ドキュメント翻訳の高度な機能を知っている受験者が、基本的な品質向上策を見落とす可能性を狙う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ドメイン固有の専門用語を正確に翻訳するためにドキュメント翻訳にどのような追加データを提供すべきか」という問題なら、カスタム用語集が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> ターゲット言語のバリアント（方言）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>ターゲット言語の指定は翻訳に必須だが、「品質向上」のための追加情報として問われているのはソース言語の指定である。ターゲット言語のバリアント指定は出力の適切性には関係するが、翻訳精度の向上にはソース言語の正確な特定がより重要。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>翻訳プロセスにおけるソース言語とターゲット言語の役割の違いを理解しているかを問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ポルトガル語のブラジル版とヨーロッパ版を区別して翻訳出力を最適化したい」という問題なら、ターゲット言語バリアントの指定が正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Translatorドキュメント翻訳の品質向上 = ソース言語の明示的指定（自動検出に頼らない）がMicrosoft公式ベストプラクティス
+  </div>
+</div>
+
+<div class="q-block" id="q35">
+  <div class="q-header">
+    <span class="q-num">Q35</span>
+    <span class="q-status status-partial">部分正解</span>
+  </div>
+  <div class="q-text">Azure Translatorサービスで使用できる3つの機能を選ぶ問題。翻訳以外にTranslatorが提供する機能の正確な知識が問われる。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢1 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 言語を検出</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Translatorの「Detect」機能は、入力テキストの言語を自動的に識別する。翻訳前にソース言語が不明な場合に使用され、言語コードと信頼度スコアを返す。Translator APIの公式機能の1つ。</p>
+      </div>
+    </div>
+
+    <!-- 正解の選択肢2 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 辞書検索</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Translatorの「Dictionary Lookup」機能は、単語やフレーズの代替翻訳を提供する。例えば「run」を日本語に翻訳する際、「走る」「実行する」「運営する」など複数の候補を返す。関連機能として「Dictionary Examples（辞書の例）」もある。</p>
+      </div>
+    </div>
+
+    <!-- 正解の選択肢3 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> 表記変換（Transliterate）</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Translatorの「Transliterate」機能は、テキストをある文字体系から別の文字体系に変換する。例えば、日本語の「東京」をローマ字の「Tokyo」に変換したり、アラビア文字をラテン文字に変換したりする。翻訳（意味の変換）ではなく、表記（文字体系）の変換である点が特徴。Translatorの5大機能の1つとして重要。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span><span class="your-answer">あなたの回答</span> エンティティ抽出</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>エンティティ抽出（Named Entity Recognition: NER）はAzure AI Language（テキスト分析）の機能であり、Translatorの機能ではない。Translatorは翻訳関連の処理に特化しており、テキストから人名・場所・組織名などのエンティティを抽出する機能は持っていない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>Azure AI LanguageとAzure Translatorの機能境界を正確に理解しているかを問う。両者ともNLP系サービスだが、Translatorは「言語変換」、AI Languageは「言語分析」が主な役割。エンティティ抽出は「分析」側の機能。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Azure AI Languageサービスで使用できるテキスト分析機能は何か」という問題なら、エンティティ抽出が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 感情分析（Sentiment Analysis）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>感情分析はAzure AI Language（テキスト分析）の機能であり、Translatorの機能ではない。テキストのポジティブ/ネガティブ/ニュートラルな感情を判定する機能で、翻訳とは異なる分析タスクに属する。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>NLPサービス全般の機能をTranslator固有の機能と混同させる狙い。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「顧客レビューの感情を分析するためにAzure AI Languageのどの機能を使用するか」という問題なら、感情分析が正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Translatorの5大機能 = (1)翻訳 (2)言語検出 (3)辞書検索 (4)辞書の例 (5)表記変換（Transliterate）。エンティティ抽出・感情分析はAI Languageの機能
+  </div>
+</div>
+
+<div class="q-block" id="q36">
+  <div class="q-header">
+    <span class="q-num">Q36</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">会議の記録を分析して話者を特定するアプリの音声プロファイルの種類を選ぶ問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 話者識別</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>話者識別（Speaker Identification）は、登録されている話者のグループ内で「不明な話者がだれであるか」を判別する機能。会議の記録で「今誰が話しているか」を特定するという要件に完全に合致する。1対多（one-to-many）のマッチングを行い、候補者グループの中から最も近い話者を返す。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> テキスト依存の話者検証（Text-dependent Speaker Verification）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>テキスト依存の話者検証は、登録フェーズと検証フェーズの両方で、話者が同じパスフレーズを使用する必要がある（1対1のマッチング）。「この人は本人か？」を確認するためのものであり、「誰が話しているか」を特定するためのものではない。また、特定のフレーズを話す必要があるため、自然な会議の記録分析には適さない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>話者「識別」と話者「検証」の違いを理解しているかを問う。識別 = 誰か特定する（1:N）、検証 = 本人確認する（1:1）。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ユーザーが特定のパスフレーズを話すことで本人確認を行う音声認証システムを構築する」という問題なら、テキスト依存の話者検証が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> テキスト非依存の話者検証（Text-independent Speaker Verification）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>テキスト非依存の話者検証は、日常的な言語で話すことで本人確認ができる（パスフレーズ不要）が、やはり1対1のマッチング（検証）であり、「誰が話しているか」の識別ではない。対象者が事前に分かっている場合の本人確認用途に限定される。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「テキスト非依存」という柔軟性が会議分析に適しているように見えるが、「検証」は1:1の確認であり「識別」（1:N）とは異なることを理解しているかを問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ユーザーが自然な会話で本人確認できる音声認証システムを構築する」という問題なら、テキスト非依存の話者検証が正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 話者識別 = 「誰が話しているか」を特定（1:N）、話者検証 = 「この人は本人か」を確認（1:1）
+  </div>
+</div>
+
+<div class="q-block" id="q37">
+  <div class="q-header">
+    <span class="q-num">Q37</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">パターンマッチング意図認識で、フレーズカタログで定義したエンティティのみを検出するためのエンティティ型を選ぶ問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 厳密モードを使用したリスト エンティティ</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>リストエンティティは語句のリストでテキストの照合方法を定義する。「厳密モード（Strict Mode）」を有効にすると、スロット内のテキストがリストに表示される場合にのみマッチする。つまり、定義したフレーズカタログに含まれるエンティティのみが検出され、未定義の値は無視される。「定義したエンティティのみを検出」という要件を正確に満たす。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 非厳密モードを使用したリスト エンティティ</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>非厳密モード（Non-strict Mode）のリストエンティティでは、リストに含まれないテキストもスロットにマッチする可能性がある。「フレーズカタログで定義したエンティティのみ」という厳密な要件を満たせない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>リストエンティティの厳密モードと非厳密モードの違いを理解しているかを問う。両方ともリストエンティティだが、マッチング動作が異なる。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「定義したフレーズ以外の値も柔軟に受け付けたいが、リストで優先的にマッチさせたい」という問題なら、非厳密モードが正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Any エンティティ</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Anyエンティティは、スロット内のあらゆるテキストにマッチする。制限なく任意の入力を受け付けるため、「定義したエンティティのみ」という要件と正反対の動作をする。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>パターンマッチングの柔軟性を重視する受験者が、最も汎用的なAnyエンティティを選んでしまうことを狙う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ユーザーが任意の名前やフレーズを入力でき、それをそのまま抽出したい」という問題なら、Anyエンティティが正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 事前構築済みの整数エンティティ（PrebuiltInteger）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>事前構築済みの整数エンティティは数値（整数）のみを検出するための特殊なエンティティ型であり、フレーズカタログとは無関係。汎用的な定義済みエンティティの検出には使えない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>事前構築済みエンティティの限定的な用途を理解しているかを問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ユーザーの発話から数量や個数を抽出したい」という問題なら、事前構築済みの整数エンティティが正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> リストエンティティ厳密モード = 定義済みリストのみマッチ、非厳密モード = リスト外もマッチ可能、Any = 何でもマッチ
+  </div>
+</div>
+
+<div class="q-block" id="q38">
+  <div class="q-header">
+    <span class="q-num">Q38</span>
+    <span class="q-status status-incorrect">不正解</span>
+  </div>
+  <div class="q-text">Azure Speechのパターンマッチングと、Azure Language（CLU）を使った意図認識の使い分けにおいて、パターンマッチングを使用すべき場面を選ぶ問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> ユーザーが言ったことの厳密なマッチングにのみ関心があります。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>パターンマッチングはルールベースのローカル処理エンジンであり、定義されたパターンに対して入力を「厳密に」照合する。クラウドへの接続が不要で、遅延が少なく、予測可能な動作をする。ユーザーの発話が事前に定義されたパターンに正確に一致するかどうかだけが重要な場合に最適。柔軟な解釈や文脈理解は行わず、定義されたルールに基づく厳密なマッチングのみを行う。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span><span class="your-answer">あなたの回答</span> 機械学習エンティティを使用する必要があります。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>機械学習（ML）エンティティはCLU（Conversational Language Understanding）の機能であり、パターンマッチングの機能ではない。パターンマッチングはルールベースであり、機械学習モデルを使用しない。MLエンティティが必要な場合はCLUを使用すべきである。パターンマッチングとCLUの根本的な設計思想の違いを理解することが重要。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>パターンマッチングとCLUの技術的な違いを正確に理解しているかを問う。両者はどちらも「意図認識」に使えるが、アーキテクチャが根本的に異なる。パターンマッチング = ルールベース・ローカル・厳密。CLU = 機械学習・クラウド・柔軟。「機械学習エンティティ」はCLU側でのみ利用可能であり、パターンマッチングを使うべき理由にはならない。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ユーザーの多様な表現から柔軟にエンティティを抽出する必要がある場合、どちらの意図認識メカニズムを使用すべきか」という問題なら、CLU（機械学習エンティティを使用）が正解。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> クラウド接続が利用できない環境で動作させる必要があります。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>パターンマッチングはローカルで動作するためクラウド接続不要というのは事実だが、この選択肢が問題に含まれている場合、問いの核心は「パターンマッチングをいつ使うべきか」であり、最も本質的な理由は「厳密マッチング」である。オフライン動作は副次的な利点であり、パターンマッチングを選ぶ主要な技術的理由ではない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>パターンマッチングの副次的な特徴（オフライン動作）と本質的な特徴（厳密マッチング）を区別できるかを問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「インターネット接続なしで音声意図認識を行う必要がある場合に何を使用すべきか」という問題なら、パターンマッチングのオフライン特性が正解の根拠となる。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 多数のトレーニングデータからモデルを学習させたい場合。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>トレーニングデータによるモデル学習はCLU（機械学習ベース）のアプローチであり、パターンマッチングではルールを手動で定義するため、トレーニングデータは不要。パターンマッチングを使うべきシナリオとは正反対。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>パターンマッチングとCLUの学習アプローチの違いを理解しているかを問う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「大量のユーザー発話データからインテントとエンティティを学習させたい場合、どの意図認識メカニズムを使用すべきか」という問題なら、CLUが正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> パターンマッチング = ルールベース・ローカル・厳密マッチング、CLU = 機械学習・クラウド・柔軟なエンティティ抽出。パターンマッチングを選ぶ理由は「厳密マッチングのみが必要」
+  </div>
+</div>
+
+<div class="q-block" id="q39">
+  <div class="q-header">
+    <span class="q-num">Q39</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Conversational Language Understanding (CLU) でモデルをトレーニングする際に使用できるトレーニング方法を選ぶ問題。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 標準および高度のみ</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>CLU（Conversational Language Understanding）には2つのトレーニング方法がある。「標準トレーニング（Standard Training）」はデータセットが小さい場合に適した高速なトレーニング方法。「高度トレーニング（Advanced Training）」はより精度の高いモデルを生成するが、トレーニング時間が長い。この2つがCLU固有のトレーニング方法である。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 標準、高度、および決定的</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>「決定的（Deterministic）」トレーニングはCLUのメソッドではなく、旧来のLanguage Understanding（LUIS）のトレーニングメソッドの1つである。CLUとLUISは別のサービスであり、トレーニング方法が異なる。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>CLU（新しいサービス）とLUIS（レガシーサービス）のトレーニング方法を混同させる狙い。LUISの知識がある受験者が「決定的」も含めてしまう可能性がある。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「LUIS（Language Understanding）で使用できるトレーニング方法は何か」という問題なら、決定的を含む選択肢が正解になり得る。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 決定的のみ</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>決定的はCLUのトレーニング方法ではない。また、仮にLUISの文脈であっても「のみ」という限定は正しくない。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>CLUの具体的なトレーニングオプションを知らない受験者が、一般的なML用語から推測して選んでしまうことを狙う。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>このシナリオでは正解にならない。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 高度のみ</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>高度トレーニングはCLUの有効なトレーニング方法の1つだが、標準トレーニングも同様に有効なため「のみ」は不正確。CLUでは標準と高度の両方が利用可能。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>高度トレーニングのみが存在すると思い込む受験者を狙う。標準トレーニングの存在を見落とすことがある。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>このシナリオでは正解にならない。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> CLUのトレーニング方法は「標準（高速・小規模データ向け）」と「高度（高精度・時間がかかる）」の2つ。「決定的」はLUIS（レガシー）のメソッド
+  </div>
+</div>
+
+<div class="q-block" id="q40">
+  <div class="q-header">
+    <span class="q-num">Q40</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">オーケストレーションワークフローで実行できる2つの操作を選ぶ問題。Language Understandingアプリケーションと質問応答プロジェクトの接続条件が問われる。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解の選択肢1 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> オーケストレーション ワークフローと同じリソースによって所有されている Language Understanding アプリケーションに接続します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>オーケストレーションワークフローは、同じAzure AI Languageリソース内のLanguage Understandingアプリケーションに接続できる。「同じリソースによって所有されている」という条件が重要で、リソースの所有権が一致している必要がある。</p>
+      </div>
+    </div>
+
+    <!-- 正解の選択肢2 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> Foundry Tools サービス リソース内の Azure 言語とオーケストレーション ワークフローと同じ Azure 言語にある質問に回答するプロジェクトに接続します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>オーケストレーションワークフローは、同じAzure AI Languageリソース内に存在する質問応答（Question Answering）プロジェクトにも接続できる。接続先のプロジェクトがオーケストレーションワークフローと同じリソースに属していることが条件。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> オーケストレーション ワークフローにエンティティを追加します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>オーケストレーションワークフローにはエンティティを直接追加することはできない。エンティティの定義は個々のCLUプロジェクト内で行うものであり、オーケストレーションレイヤーはインテント（意図）のルーティングを担当するのみ。エンティティはオーケストレーションワークフロー内では相互に排他的であるという制約もある。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>オーケストレーションワークフローの役割を誤解し、個々のプロジェクト機能（エンティティ追加など）がオーケストレーションレイヤーでも可能だと思わせる狙い。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「CLUプロジェクトでインテントに関連するデータを抽出するために何を定義すべきか」という問題なら、エンティティの追加が正解。ただしそれはオーケストレーションワークフローではなく個別のCLUプロジェクト内での操作。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 別のAzure AI Languageリソースに属するCLUプロジェクトに接続します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>オーケストレーションワークフローは、同じリソース内のプロジェクトにのみ接続できる。異なるリソースに属するCLUプロジェクトへの接続はサポートされていない。これはリソースの境界内での統合という設計上の制約による。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>クロスリソース接続が可能だと思わせる狙い。実際にはオーケストレーションは同一リソース内に限定される。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>このシナリオでは正解にならない。現時点ではオーケストレーションワークフローはクロスリソース接続をサポートしていない。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> オーケストレーションワークフローは「同じリソース内」のLUアプリと質問応答プロジェクトに接続可能。エンティティ追加やクロスリソース接続は不可
+  </div>
+</div>
+
+<!-- ============================================================
+     5回目模擬試験 Q41〜Q50 全選択肢解説
+     テーマ: NLP（質問応答）/ ナレッジマイニング（AI Search, Document Intelligence）
+     ============================================================ -->
+
+<!-- ==================== Q41 ==================== -->
+<div class="q-block" id="q41">
+  <div class="q-header">
+    <span class="q-num">Q41</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">カスタム質問応答ソリューションで同義語（synonyms）APIを呼び出した際にエラーが発生。alterationsリスト内に「#diagnostic」という特殊文字を含む値がある。エラーを解消する方法を問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 通話から特殊文字を削除します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure AI Language のカスタム質問応答における同義語（synonyms）API では、alterations に特殊文字（#、@、%、&amp; など）を含めることができません。問題文の「#diagnostic」には「#」が含まれており、これがエラーの原因です。特殊文字を削除して「diagnostic」とすれば、API呼び出しは正常に実行されます。</p>
+      </div>
+    </div>
+
+    <!-- 不正解の選択肢（rationaleから推測） -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 同義語をアルファベット順に並べ替えます。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>同義語は任意の順序で追加でき、順序付けは計算ロジックでは考慮されません。アルファベット順に並べ替える必要はなく、順序はエラーとは無関係です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「APIが順序に敏感である」という誤解を狙っています。JSON配列の順序が処理に影響すると思わせるトラップです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「同義語APIで結果の優先順位を制御したい場合、何を変更すべきか？」という問題なら、順序は影響しないことを理解する知識として役立ちます。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 質問と回答のペアをプロジェクトに追加してから、同義語を追加します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>同義語は少なくとも1つの質問と回答のペアを持つプロジェクトにのみ追加できますが、問題文ではエラーの原因は特殊文字であり、Q&amp;Aペアの有無ではありません。Q&amp;Aペアがなければ別のエラーメッセージが出ます。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>前提条件（Q&amp;Aペアの存在）とエラーの直接原因（特殊文字）を混同させる狙いがあります。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「新しい質問応答プロジェクトを作成した直後に同義語を追加しようとしたらエラーになった。何が必要か？」という問題なら、Q&amp;Aペアを先に追加することが正解になります。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 同義語の数を減らします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>問題文のalterationsリストには3つの項目しかなく、制限に達しているわけではありません。エラーの原因は特殊文字であり、同義語の数とは無関係です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>APIに数量制限があると思い込ませ、量の問題と質の問題（不正な文字）を混同させる狙いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「同義語APIで上限を超えるalterationsを追加しようとしてエラーが発生した場合、どうすればよいか？」という問題なら関連します。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> カスタム質問応答の同義語APIでは特殊文字（#、@、%、&amp;など）は使用不可。エラーが出たらまず入力値の文字種を確認する。
+  </div>
+</div>
+
+<!-- ==================== Q42 ==================== -->
+<div class="q-block" id="q42">
+  <div class="q-header">
+    <span class="q-num">Q42</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Azure AI Search で、検索結果にカテゴリ別のヒットカウントを含めるために、フィールドに割り当てるべき属性を問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> facetable</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>facetable 属性は、検索結果をカテゴリ別に分類し、各カテゴリのヒット数（ドキュメント数）を表示するファセットナビゲーションに使用されます。例えば、EC サイトで「ブランド別」「価格帯別」にフィルタリングするUI を実現する際に必須の属性です。クエリで facet パラメータを指定すると、Azure AI Search がカテゴリごとの件数を返します。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> filterable</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>filterable は $filter クエリで参照できるようにする属性です。検索結果を条件で絞り込む（例：price lt 100）ために使いますが、カテゴリ別のヒットカウントを返す機能はありません。filterable は「結果を絞り込む」、facetable は「カテゴリ別に集計する」と明確に区別します。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>filterable と facetable は似た用途に見えるため、混同を狙っています。両方とも検索結果の制御に関わりますが、役割が異なります。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「検索クエリで $filter 式を使って特定の条件に一致するドキュメントのみを返すには、フィールドにどの属性を設定すべきか？」という問題なら filterable が正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> key</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>key はインデックス内のドキュメントの一意識別子フィールドに設定する属性です。各インデックスには1つだけ key フィールドがあり、カテゴリ別ヒットカウントとは全く関係がありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>key はインデックスの基本構造に関わる概念であり、カテゴリ集計とは無関係ですが、「重要なフィールド」という直感的な印象で選ばせようとしています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Azure AI Search インデックスでドキュメントを一意に識別するために使用するフィールド属性は何か？」という問題なら key が正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> searchable</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>searchable はフルテキスト検索の対象にするフィールドに設定する属性です。テキスト分析（トークン化、ステミングなど）が適用されますが、カテゴリ別の集計機能は持ちません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>searchable は最も基本的で頻繁に使う属性なので、「検索に関わるもの」として選びやすいトラップです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「フルテキスト検索でテキスト分析を適用し、キーワード検索の対象にするには、フィールドにどの属性を設定すべきか？」という問題なら searchable が正解です。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> facetable = カテゴリ別ヒットカウント（ファセットナビゲーション）、filterable = $filter で絞り込み、searchable = フルテキスト検索対象、key = 一意識別子。
+  </div>
+</div>
+
+<!-- ==================== Q43 ==================== -->
+<div class="q-block" id="q43">
+  <div class="q-header">
+    <span class="q-num">Q43</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Azure AI Search で正規化されたバイナリファイルをプロジェクションとして保存する場合、どの種類のプロジェクションを使用すべきかを問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> ファイル</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>ファイルプロジェクションは、正規化されたバイナリイメージファイル（画像など）を Azure Blob Storage に保存する場合に使用します。エンリッチメントパイプラインで処理された画像データなど、バイナリ形式のデータを保持する必要がある場合に最適です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> テーブル</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>テーブルプロジェクションは、Azure Table Storage に行と列の形式でデータを保存します。構造化データの詳細な表現が必要な場合（エンティティ、キーフレーズのリストなど）に使用しますが、バイナリファイルの保存には適しません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>テーブルプロジェクションは最も一般的に使われる形式であり、「プロジェクション＝テーブル」と覚えてしまう受験者を狙っています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「AI Search のナレッジストアで、抽出したエンティティやキーフレーズを行と列の形式で保存し、Power BI で分析したい場合、どのプロジェクションを使うべきか？」ならテーブルが正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> オブジェクト</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>オブジェクトプロジェクションは、データとエンリッチメントの完全な JSON 表現を 1 つの JSON ドキュメントとして Azure Blob Storage に保存します。JSON 形式であり、バイナリファイルの保存には使いません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>オブジェクトプロジェクションもBlob Storageに保存されるため、ファイルプロジェクションと混同しやすい点を狙っています。違いは「JSON形式」vs「バイナリ形式」です。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「エンリッチメントパイプラインの出力をJSON形式で完全に保存し、下流のアプリケーションでJSON として直接利用したい場合、どのプロジェクションを使うべきか？」ならオブジェクトが正解です。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> プロジェクション3種類を明確に区別 ── テーブル = Table Storage に行列形式、オブジェクト = Blob Storage に JSON 形式、ファイル = Blob Storage にバイナリ形式（画像など）。
+  </div>
+</div>
+
+<!-- ==================== Q44 ==================== -->
+<div class="q-block" id="q44">
+  <div class="q-header">
+    <span class="q-num">Q44</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">Azure AI Search のインデクサーパイプラインで Wikipedia 記事へのリンクを生成するために使用すべき AI エンリッチメントスキルを問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> Microsoft.Skills.Text.V3.EntityLinkingSkill</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>EntityLinkingSkill は、テキスト内のエンティティを認識し、それらを Wikipedia の記事にリンクします。事前トレーニング済みのモデルを使用して、テキスト中の人名、場所、組織、イベントなどを検出し、対応する Wikipedia URL を生成します。「Wikipedia へのリンク生成」がキーワードです。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Microsoft.Skills.Text.V3.EntityRecognitionSkill</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>EntityRecognitionSkill はテキスト内のエンティティ（人名、場所、組織など）を認識・分類しますが、Wikipedia へのリンクは生成しません。エンティティの「検出と分類」のみを行います。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>EntityRecognition と EntityLinking はどちらも「エンティティ」を扱うスキルですが、機能が異なります。名前の類似性による混同を狙っています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「テキストからエンティティを検出し、Person、Location、Organization などのカテゴリに分類するスキルは何か？」なら EntityRecognitionSkill が正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Microsoft.Skills.Text.KeyPhraseExtractionSkill</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>KeyPhraseExtractionSkill はテキストからキーフレーズ（重要な語句）を抽出するスキルです。エンティティの認識やWikipediaリンクの生成は行いません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>テキスト分析系のスキルをまとめて「テキストから何かを抽出する」という共通点で混同させる狙いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ドキュメントの主要な概念やトピックを自動的に抽出するために、パイプラインに追加すべきスキルは何か？」なら KeyPhraseExtractionSkill が正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Microsoft.Skills.Text.V3.SentimentSkill</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>SentimentSkill はテキストの感情分析（ポジティブ、ネガティブ、ニュートラル）を行うスキルです。エンティティの検出やリンク生成とは全く異なる機能です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>テキスト系スキルの中でも全く別の機能を持つ選択肢を混ぜることで、各スキルの正確な理解を試しています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「カスタマーレビューの感情をポジティブ・ネガティブに自動分類するために使うスキルは？」なら SentimentSkill が正解です。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> EntityLinkingSkill = Wikipedia リンク生成、EntityRecognitionSkill = エンティティの検出・分類のみ。「Wikipedia」「リンク」というキーワードが出たら EntityLinking を選ぶ。
+  </div>
+</div>
+
+<!-- ==================== Q45 ==================== -->
+<div class="q-block" id="q45">
+  <div class="q-header">
+    <span class="q-num">Q45</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">医療保険カードや身分証明書（ID ドキュメント）など、さまざまなフォームから構造化データを抽出するために推奨すべき Azure Document Intelligence のソリューションを問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 医療保険カードと ID ドキュメントには事前構築済みのモデルを使用します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure Document Intelligence には、医療保険カード（Health Insurance Card）とIDドキュメント（運転免許証、パスポートなど）専用の事前構築済みモデルが用意されています。これらは特定のフォームタイプに最適化されており、関連するフィールド（保険者名、ID番号、有効期限など）を高い精度で自動抽出できます。カスタムモデルのトレーニングが不要で、すぐに使用可能です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> カスタムテンプレートモデルをトレーニングして使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>カスタムテンプレートモデルのトレーニングは、事前構築済みモデルが存在するドキュメントタイプに対しては不必要な複雑さと労力を追加します。医療保険カードとIDドキュメントには専用の事前構築済みモデルがあるため、カスタムモデルを構築する理由がありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「カスタム」という言葉が柔軟性を想起させ、万能なソリューションに見える点を狙っています。事前構築済みモデルの存在を知らない受験者を引っかけます。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「組織固有の社内申請書フォームから特定のフィールドを抽出する必要がある。事前構築済みモデルでは対応できない。どうすべきか？」ならカスタムテンプレートモデルが正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Azure OCR を使用してテキストを抽出します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure OCR はテキスト認識（文字の読み取り）に特化しており、コンテキストを理解せずにテキストを抽出するだけです。構造化データ（フィールド名と値のペア）の抽出には適しません。「保険者名」「ID番号」などのフィールドを自動的に認識・分類する能力がありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>OCR とDocument Intelligence の違いを理解しているかを試しています。OCR = テキスト認識のみ、Document Intelligence = 構造化データ抽出という違いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「画像内のテキストをそのまま読み取り、プレーンテキストとして出力するだけでよい場合、最もシンプルなサービスは何か？」なら Azure OCR が正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> レイアウトモデルを使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>レイアウトモデルはテキスト、テーブル、選択マーク、ドキュメント構造を抽出できますが、医療保険カードやIDドキュメントから「特定のフィールド」を正確に抽出するために必要な特定性がありません。汎用的な構造分析であり、特定ドキュメントタイプ向けではありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>レイアウトモデルは「構造化データの抽出」という点では関連がありますが、特定のフォームタイプに特化していない点を見落とさせる狙いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「複数ページのPDFからテキスト、テーブル、選択マークを構造を維持しながら抽出したい（特定フォーム向けではない汎用的な抽出）」ならレイアウトモデルが正解です。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Document Intelligence モデルの使い分け ── 医療保険カード・IDドキュメント・請求書・名刺など既知のフォームには<strong>事前構築済みモデル</strong>を使う。カスタムモデルは事前構築済みが存在しない独自フォーム向け。
+  </div>
+</div>
+
+<!-- ==================== Q46 ==================== -->
+<div class="q-block" id="q46">
+  <div class="q-header">
+    <span class="q-num">Q46</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">受信ドキュメントを定義済みのカテゴリに分類してからデータ抽出を行う必要がある。適切な Document Intelligence ソリューションを問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> Foundry Tools の Azure ドキュメント インテリジェンスのカスタム分類モデル</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>カスタム分類モデルは、ドキュメントを定義済みのカテゴリに分類するために特別に設計されたモデルです。受信ドキュメントの種類（請求書、契約書、申請書など）を自動的に判別し、分類後に適切な抽出モデルにルーティングする2段階ワークフローを実現できます。分類 → 抽出という流れを構築する際の最適解です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> カスタムテンプレートモデル</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>カスタムテンプレートモデルは構造化されたドキュメントからのデータ「抽出」に特化しており、ドキュメントの「分類」機能はありません。分類とは根本的に異なるタスクです。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「カスタム」という共通のキーワードで、カスタム分類モデルとカスタムテンプレートモデルを混同させる狙いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「固定レイアウトの社内帳票から特定のフィールド値を抽出するモデルを構築したい」ならカスタムテンプレートモデルが正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Foundry Tools OCR の Azure Vision</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Vision OCR はテキスト認識のみに焦点を当てており、ドキュメントの分類に必要な機能がありません。テキストの読み取りはできますが、ドキュメントの種類を判別する能力はありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>OCR でテキストを読み取れば分類もできるのでは、という安易な発想を誘う選択肢です。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「画像内の手書きテキストを読み取るだけのシンプルなアプリを構築したい」なら Azure Vision OCR が正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 請求書モデル（事前構築済み）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>請求書モデルは請求書処理専用に調整されており、様々な種類のドキュメントを分類するという広範な要件には対応できません。特定のフォームタイプ1つにしか対応しません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>事前構築済みモデルの具体例を出すことで、「事前構築済みで対応可能」と早合点させる狙いです。問題は分類であり、特定フォームの抽出ではありません。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ベンダーからの請求書の請求書番号、期限、合計金額を抽出するには？」なら請求書モデルが正解です。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> ドキュメントの「分類」が必要 → カスタム分類モデル。「抽出」が必要 → 事前構築済みモデルまたはカスタムテンプレート/ニューラルモデル。分類と抽出は異なるタスク。
+  </div>
+</div>
+
+<!-- ==================== Q47 ==================== -->
+<div class="q-block" id="q47">
+  <div class="q-header">
+    <span class="q-num">Q47</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">テーブルや選択マークを含む複数ページの PDF ドキュメントから、構造を維持しながらテキスト、テーブル、選択マークを抽出するために推奨すべきモデルを問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> Azure ドキュメント インテリジェンス レイアウト モデル</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>レイアウトモデルは、ドキュメントの構造を維持しながら、テキスト、テーブル、選択マーク（チェックボックスなど）、見出し、セクション構造を抽出するために特別に設計されています。複数ページの PDF にも対応し、ページをまたぐテーブルも正しく処理できます。仕様書や作業明細書のような構造的なドキュメントに最適です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Foundry Tools OCR の Azure Vision</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Vision OCR は画像からのテキスト抽出に限定されています。テーブル構造の認識や選択マークの検出などの高度な機能はサポートしていません。ドキュメントの構造を維持する能力もありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>OCR は広い意味での「テキスト抽出」を行いますが、テーブルや選択マークは対象外であることを理解しているかを試しています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「道路標識や看板の画像からテキストだけを読み取りたい」なら Azure Vision OCR が適しています。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 一般ドキュメントモデル（General Document Model）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>一般ドキュメントモデルはエンティティ抽出やキー・バリューペアの検出をサポートしますが、ドキュメントの「構造の維持」には重点を置きません。テーブルや選択マークの抽出精度もレイアウトモデルに劣ります。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「一般」という名前から万能に見えますが、レイアウトモデルとは異なるユースケース向けです。「構造の維持」「テーブル」「選択マーク」というキーワードに注目すべきです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「ドキュメントからキー・バリューペアやエンティティを抽出し、名前付きフィールドとして取得したい」なら一般ドキュメントモデルが候補になります。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 読み取りモデル（Read Model）</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>読み取りモデルは印刷されたテキストと手書きのテキストの抽出に限定されています。テーブル構造の認識や選択マークの検出は含まれておらず、このシナリオに必要な高度な機能がありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>読み取りモデルはDocument Intelligence の最も基本的なモデルであり、「ドキュメントを読む」というシンプルな理解で選ばせる狙いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「大量のテキストドキュメントから印刷テキストと手書きテキストを高精度で抽出したい（テーブルや選択マークは不要）」なら読み取りモデルが正解です。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> Document Intelligence モデル階層 ── 読み取り（テキストのみ） &lt; 一般（テキスト+キーバリュー+エンティティ） &lt; レイアウト（テキスト+テーブル+選択マーク+構造維持） &lt; 事前構築済み（特定フォーム向け）。テーブルと選択マークが必要ならレイアウト。
+  </div>
+</div>
+
+<!-- ==================== Q48 ==================== -->
+<div class="q-block" id="q48">
+  <div class="q-header">
+    <span class="q-num">Q48</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">スキャンされた PDF やデジタル画像のベンダー請求書から、請求書番号・期限・合計金額などのキーフィールドを抽出するために実行すべき2つのアクションを問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解1 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> Foundry Tools リソースで Azure ドキュメント インテリジェンスをプロビジョニングします。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Azure Document Intelligence を使用するためには、まず Foundry Tools リソースでサービスをプロビジョニング（作成・展開）する必要があります。これはソリューション実装の前提条件であり、エンドポイントとAPIキーを取得する最初のステップです。</p>
+      </div>
+    </div>
+
+    <!-- 正解2 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 事前構築済みの請求書モデルを使用して、キー フィールドを抽出します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>事前構築済みの請求書モデル（prebuilt-invoice）は、請求書番号、期限、合計金額、ベンダー情報、明細行などの標準的な請求書フィールドを効率的に抽出するために特別に設計されています。事前トレーニング済みのため、カスタムモデルのトレーニングやラベル付けは不要です。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> ローカルサーバーにソリューションをインストールします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Azure Document Intelligence はクラウドベースのサービスであり、ローカルサーバーへのインストールは不要です。Azure上でプロビジョニングして API 経由で利用します。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>クラウドサービスとオンプレミスソリューションの違いを理解しているかを試しています。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「インターネット接続のない環境でドキュメント処理を行う必要がある場合、Document Intelligence のコンテナ版をデプロイするにはどうすべきか？」なら関連する選択肢になり得ます。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> カスタムモデルを作成してトレーニングします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>事前構築済みの請求書モデルが既に請求書処理に最適化されているため、カスタムモデルの構築は不要な労力です。標準的な請求書フィールドの抽出には事前構築済みモデルで十分です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「カスタムモデルの方が精度が高い」という思い込みを利用しています。実際には、既存の事前構築済みモデルが対応するドキュメントタイプでは、カスタムモデルよりも効率的です。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「独自の社内フォーマットで作成された注文書から、社内固有のフィールドを抽出する必要がある」ならカスタムモデルの構築が正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 請求書ドキュメントを手動でラベル付けします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>事前構築済みモデルは既にトレーニング済みであり、利用者がラベル付けデータを提供する必要がありません。手動ラベル付けはカスタムモデルのトレーニング時にのみ必要です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>機械学習モデル全般に「トレーニングデータのラベル付け」が必要だという一般的な知識を利用して、事前構築済みモデルにも必要だと思わせる狙いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「Document Intelligence のカスタム抽出モデルをトレーニングするための前提条件として必要なステップは何か？」なら手動ラベル付けが関連します。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 請求書を編集して一貫性を確保します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>受信した請求書を編集することは現実的ではなく、Document Intelligence はさまざまなフォーマットの請求書をそのまま処理できるように設計されています。入力データの編集は不要です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「データの前処理」が機械学習では重要だという知識を悪用し、入力データの標準化が必要だと思わせる狙いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>この選択肢が正解になるシナリオは通常ありません。Document Intelligence は様々なフォーマットに対応する設計です。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 請求書処理の実装手順は「(1) リソースのプロビジョニング → (2) 事前構築済み請求書モデルの利用」の2ステップ。カスタムモデルのトレーニングや手動ラベル付けは不要。
+  </div>
+</div>
+
+<!-- ==================== Q49 ==================== -->
+<div class="q-block" id="q49">
+  <div class="q-header">
+    <span class="q-num">Q49</span>
+    <span class="q-status status-partial">部分正解</span>
+  </div>
+  <div class="q-text">大量の請求書を手動処理している組織で、Document Intelligence を使用して請求書データの「抽出と統合」を自動化するために実行すべき2つのアクションを問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解1（選択済み） -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> データ抽出には、事前構築済みの請求書モデルを使用します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>事前構築済みの請求書モデルは、請求書ドキュメントを処理し、キーと値のペアやテーブルなどの構造化データを効率的に抽出するために特別に設計されています。標準的な請求書のフィールド（請求書番号、日付、金額、ベンダー情報、明細行など）を自動的に認識・抽出できます。</p>
+      </div>
+    </div>
+
+    <!-- 正解2（選択していない！） -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span> 抽出されたデータを組織のデータベースと統合します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>問題文に「抽出<strong>と統合</strong>を自動化する」と明記されています。データを抽出するだけでなく、抽出されたデータを組織の既存のデータベースやシステムと統合して初めて、エンドツーエンドの自動化が完成します。情報が既存のシステム内に保存され、ダウンストリームのプロセスやワークフローで効果的に利用されるようになります。<br><strong>【反省ポイント】</strong>問題文の「抽出と統合」という2つの要件を見落とし、「抽出」のみに注目してしまった。問題文の要件を全て満たす選択肢を選ぶ必要がある。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> ドキュメント処理用のカスタムモデルをトレーニングします。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>事前構築済みの請求書モデルが標準請求書の要件を既に満たしているため、カスタムモデルのトレーニングは不要です。追加の開発・トレーニング時間とコストが発生するだけで、メリットがありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「大量の請求書」→「カスタムモデルが必要」という誤った連想を誘っています。量の問題ではなく、フォーマットが標準的かどうかが判断基準です。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「組織独自のフォーマットで発行される社内伝票から、標準の請求書モデルでは対応できない独自フィールドを抽出するには？」ならカスタムモデルが正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> テキスト抽出に汎用モデルを使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>汎用モデル（General Document Model）は、請求書から構造化データを抽出するという目標に対して必要な特定性がありません。請求書番号、期限、合計金額などの請求書固有のフィールドを正確に認識する能力は、専用の請求書モデルに劣ります。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「汎用」＝「何にでも使える」という印象を利用し、専用モデルが存在する場合でも汎用モデルを選ばせる狙いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「事前構築済みモデルが用意されていない未知のドキュメントタイプから、キー・バリューペアを抽出したい場合、まず何を試すか？」なら汎用モデルが候補になります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 問題文の要件は「抽出<strong>と統合</strong>」の2つ。抽出だけでは自動化は完成しない ── 抽出したデータを組織のDBに統合するステップも必須。問題文の全要件を漏れなく読み取ることが重要。
+  </div>
+</div>
+
+<!-- ==================== Q50 ==================== -->
+<div class="q-block" id="q50">
+  <div class="q-header">
+    <span class="q-num">Q50</span>
+    <span class="q-status status-correct">正解</span>
+  </div>
+  <div class="q-text">スキャンされた請求書を処理して財務記録を自動化するために、キーフィールドを識別・抽出するために行うべき3つのアクションを問う。</div>
+
+  <div class="choices-analysis">
+    <!-- 正解1 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 入力ファイルが必要な仕様を満たしていることを確認します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>最適なデータ抽出パフォーマンスを実現するためには、入力ファイルがDocument Intelligence の要件（ファイル形式、ファイルサイズ、解像度、品質など）を満たしていることが不可欠です。サポートされる形式（PDF、JPEG、PNG、BMP、TIFF、HEIF）であること、ファイルサイズの上限（500MB以下）、最小解像度（50x50ピクセル以上）などの仕様確認が最初のステップです。</p>
+      </div>
+    </div>
+
+    <!-- 正解2 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> 請求書モデルを選択します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>Microsoft の事前構築済み請求書モデル（prebuilt-invoice）は、請求書番号、合計金額、期日、ベンダー情報、明細行など、請求書固有のフィールドを抽出するために特別にトレーニングされています。請求書からの構造化データ抽出の要件に直接対応する最適なモデル選択です。</p>
+      </div>
+    </div>
+
+    <!-- 正解3 -->
+    <div class="choice-item correct">
+      <div class="choice-label"><span class="choice-mark correct-mark">正解</span><span class="your-answer">あなたの回答</span> テキストベースの PDF ファイルを使用します。</div>
+      <div class="choice-detail">
+        <p class="why-correct"><strong>なぜ正解か：</strong>テキスト埋め込み（テキストベース）の PDF では、文字がデジタルテキストとして埋め込まれているため、文字認識（OCR）のエラーが解消され、データ抽出の精度が大幅に向上します。スキャンされた画像のみの PDF よりも OCR 処理が最適化され、正確な抽出結果が得られます。</p>
+      </div>
+    </div>
+
+    <!-- 不正解 -->
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> 解像度の低い画像を使用します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>解像度の低い画像では OCR の精度が著しく低下し、データ抽出の正確性が損なわれます。Document Intelligence は最小 50x50 ピクセルを要求しますが、推奨される解像度は 300 DPI 以上です。低解像度は品質を下げるため、このタスクには逆効果です。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「解像度が低い = ファイルサイズが小さい = 処理が速い」という誤った推論を誘い、パフォーマンスと精度のトレードオフを誤解させる狙いです。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>この選択肢が正解になるシナリオは通常ありません。高い抽出精度が必要な場合、高解像度の入力が常に推奨されます。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Microsoft Business Card モデルを選択します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>Business Card モデルは名刺からデータを抽出するために調整されたモデルです。名前、電話番号、メールアドレス、会社名などのフィールドを抽出しますが、請求書のフィールド（請求書番号、合計金額、明細行など）の抽出には対応していません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>事前構築済みモデルの種類を正確に把握しているかを試しています。「モデルを選択する」という正しいアプローチでも、間違ったモデルを選ぶと目的を達成できません。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「展示会で受け取った名刺をスキャンし、名前、電話番号、メールアドレスを自動的にCRMに登録したい」なら Business Card モデルが正解です。</p>
+      </div>
+    </div>
+
+    <div class="choice-item wrong">
+      <div class="choice-label"><span class="choice-mark wrong-mark">不正解</span> Microsoft 読み取りモデル（Read Model）を選択します。</div>
+      <div class="choice-detail">
+        <p class="why-wrong"><strong>なぜ不正解か：</strong>読み取りモデル（Read Model）は一般的なテキスト抽出用に設計されており、請求書からの構造化データ抽出を専門としていません。テキストを読み取ることはできますが、「請求書番号」「合計金額」などのフィールドを自動的に認識・分類する能力はありません。</p>
+        <p class="exam-intent"><strong>出題意図：</strong>「読み取りモデル」という名前から「ドキュメントを読む = データ抽出」と連想させる狙いですが、実際には構造化データの抽出には対応していません。</p>
+        <p class="when-correct"><strong>これが正解になる問題：</strong>「大量のテキストドキュメントの内容をプレーンテキストとして抽出し、全文検索用のインデックスに格納したい」なら読み取りモデルが適しています。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>この問題の核心：</strong> 請求書処理の3ステップ ── (1) 入力仕様の確認、(2) 請求書モデルの選択、(3) テキストベースPDFの使用で精度向上。適切なモデル選択（請求書 ≠ 名刺 ≠ 読み取り）と入力品質の両方が重要。
+  </div>
+</div>
+
+<!-- ============================================================
+     まとめ: Document Intelligence モデル選択早見表
+     ============================================================ -->
+<div class="q-block" id="summary-doc-intel">
+  <div class="q-header">
+    <span class="q-num">まとめ</span>
+    <span class="q-status" style="background:#2196F3;color:#fff;">Document Intelligence モデル早見表</span>
+  </div>
+  <div class="choices-analysis">
+    <table style="width:100%;border-collapse:collapse;margin:10px 0;">
+      <tr style="background:#e3f2fd;">
+        <th style="border:1px solid #ccc;padding:8px;text-align:left;">モデル</th>
+        <th style="border:1px solid #ccc;padding:8px;text-align:left;">用途</th>
+        <th style="border:1px solid #ccc;padding:8px;text-align:left;">キーワード</th>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc;padding:8px;"><strong>読み取り (Read)</strong></td>
+        <td style="border:1px solid #ccc;padding:8px;">印刷・手書きテキスト抽出</td>
+        <td style="border:1px solid #ccc;padding:8px;">テキストのみ、OCR</td>
+      </tr>
+      <tr style="background:#f9f9f9;">
+        <td style="border:1px solid #ccc;padding:8px;"><strong>レイアウト (Layout)</strong></td>
+        <td style="border:1px solid #ccc;padding:8px;">テキスト + テーブル + 選択マーク + 構造</td>
+        <td style="border:1px solid #ccc;padding:8px;">構造維持、テーブル、選択マーク、複数ページ</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc;padding:8px;"><strong>一般ドキュメント (General)</strong></td>
+        <td style="border:1px solid #ccc;padding:8px;">キーバリューペア + エンティティ抽出</td>
+        <td style="border:1px solid #ccc;padding:8px;">KVペア、エンティティ、汎用</td>
+      </tr>
+      <tr style="background:#f9f9f9;">
+        <td style="border:1px solid #ccc;padding:8px;"><strong>事前構築済み (Prebuilt)</strong></td>
+        <td style="border:1px solid #ccc;padding:8px;">特定フォーム向け最適化抽出</td>
+        <td style="border:1px solid #ccc;padding:8px;">請求書、名刺、ID、保険カード、領収書、W-2</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc;padding:8px;"><strong>カスタム分類</strong></td>
+        <td style="border:1px solid #ccc;padding:8px;">ドキュメントの種類を分類</td>
+        <td style="border:1px solid #ccc;padding:8px;">分類、カテゴリ、振り分け、ルーティング</td>
+      </tr>
+      <tr style="background:#f9f9f9;">
+        <td style="border:1px solid #ccc;padding:8px;"><strong>カスタム抽出 (テンプレート/ニューラル)</strong></td>
+        <td style="border:1px solid #ccc;padding:8px;">独自フォームからのフィールド抽出</td>
+        <td style="border:1px solid #ccc;padding:8px;">固有フォーマット、社内帳票、トレーニング必要</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="key-takeaway">
+    <strong>AI Search 属性の整理：</strong> facetable = カテゴリ別ヒットカウント ｜ filterable = $filter で絞り込み ｜ searchable = フルテキスト検索対象 ｜ sortable = 並べ替え対象 ｜ key = 一意識別子<br>
+    <strong>プロジェクション3種類：</strong> テーブル = Table Storage（行列） ｜ オブジェクト = Blob Storage（JSON） ｜ ファイル = Blob Storage（バイナリ）<br>
+    <strong>エンティティスキルの区別：</strong> EntityRecognitionSkill = 検出・分類のみ ｜ EntityLinkingSkill = Wikipedia リンク生成
+  </div>
+</div>
+
+
+<div style="text-align:center; margin:30px 0;">
+<a href="補強_17_5回目全問解説_Q1-Q30.html" class="nav-link">← Part 1 (Q1-Q30) へ</a>
+  <a href="補強_00_ダッシュボード.html" class="nav-link">ダッシュボードへ戻る</a>
+</div>
+
+<div class="footer">
+  AI-102 Practice Assessment 5th Attempt | 全選択肢解説 Part 2: Q31-Q50 | Generated 2026-03-02
+</div>
+
+</body>
+</html>

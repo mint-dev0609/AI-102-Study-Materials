@@ -1,0 +1,17 @@
+# Source HTML files (large, with _files folders)
+お客様のプラクティス評価の結果*
+result/お客様のプラクティス評価の結果*
+
+# Python scripts (build tools, not needed for viewing)
+*.py
+
+# JSON data files
+*.json
+
+# Temporary files
+_fragment_*
+*.tmp
+
+# OS files
+Thumbs.db
+.DS_Store

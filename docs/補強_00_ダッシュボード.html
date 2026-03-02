@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-102 模擬試験 総合ダッシュボード</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#1a1a2e;
+    color:#e0e0e0;
+    font-family:system-ui,'Yu Gothic UI','Meiryo',sans-serif;
+    line-height:1.7;
+    padding:24px 16px 60px;
+  }
+  .container{max-width:1060px;margin:0 auto}
+
+  :root{
+    --red:#ef5350;
+    --yellow:#ffc107;
+    --green:#66bb6a;
+    --blue:#42a5f5;
+    --purple:#ab47bc;
+    --emerald:#26a69a;
+    --cyan:#00bcd4;
+    --gold:#ffb300;
+    --bg-card:#16213e;
+    --bg-card2:#0f3460;
+    --border:#2a2a4a;
+  }
+
+  .header{text-align:center;padding:40px 0 20px}
+  .header h1{font-size:2rem;color:#fff;margin-bottom:4px;letter-spacing:.04em}
+  .header .sub{font-size:.95rem;color:#999;margin-bottom:28px}
+
+  /* Score badges */
+  .score-pair{display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap}
+  .score-badge{
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    width:100px;height:100px;border-radius:50%;
+    position:relative;
+  }
+  .score-badge::before{
+    content:'';position:absolute;
+    width:82px;height:82px;border-radius:50%;background:#1a1a2e;
+  }
+  .score-badge .inner{position:relative;z-index:1;text-align:center}
+  .score-badge .num{font-size:1.4rem;font-weight:700}
+  .score-badge .pct{font-size:.72rem;color:#ccc}
+  .score-badge.latest{width:120px;height:120px;box-shadow:0 0 30px rgba(0,188,212,.3)}
+  .score-badge.latest::before{width:100px;height:100px}
+  .score-badge.latest .num{font-size:1.8rem}
+  .score-badge.latest .pct{font-size:.8rem}
+  .score-arrow{font-size:1.6rem;color:var(--green);font-weight:700}
+  .score-delta{
+    display:inline-block;background:linear-gradient(135deg,var(--cyan),var(--green));color:#1a1a2e;
+    padding:6px 18px;border-radius:20px;font-weight:700;font-size:1.1rem;margin-top:16px;
+  }
+  .pass-celebration{
+    text-align:center;margin-top:12px;font-size:1.3rem;color:var(--cyan);font-weight:700;
+    text-shadow:0 0 20px rgba(0,188,212,.4);
+  }
+
+  .section{margin:36px 0}
+  .section-title{font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:16px;border-left:4px solid var(--blue);padding-left:12px}
+
+  /* Pass bar */
+  .pass-bar-wrap{background:var(--bg-card);border-radius:12px;padding:24px 28px;border:1px solid var(--border)}
+  .pass-bar-labels{display:flex;justify-content:space-between;font-size:.8rem;color:#888;margin-bottom:4px}
+  .pass-bar-outer{position:relative;height:32px;background:#2a2a4a;border-radius:16px;overflow:visible;margin-bottom:8px}
+  .pass-bar-fill{height:100%;border-radius:16px;position:absolute;top:0;transition:width .6s}
+  .pass-line{
+    position:absolute;left:74%;top:-6px;bottom:-6px;width:3px;background:var(--green);z-index:6;border-radius:2px;
+  }
+  .pass-line::after{
+    content:'74% 合格目標';position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    font-size:.72rem;color:var(--green);white-space:nowrap;font-weight:600;
+  }
+  .pass-msg{text-align:center;margin-top:12px;font-size:1rem}
+
+  /* Category comparison bars */
+  .cat-compare{display:flex;flex-direction:column;gap:18px}
+  .cat-item{background:var(--bg-card);border-radius:10px;padding:14px 18px;border:1px solid var(--border)}
+  .cat-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+  .cat-name{font-weight:600;color:#fff;font-size:.95rem}
+  .cat-scores{font-size:.82rem;color:#aaa}
+  .cat-bars-row{display:flex;flex-direction:column;gap:4px}
+  .cat-bar-line{display:flex;align-items:center;gap:8px}
+  .cat-bar-label{width:50px;font-size:.72rem;color:#888;text-align:right}
+  .cat-bar-outer{flex:1;height:12px;background:#2a2a4a;border-radius:7px;overflow:hidden}
+  .cat-bar-fill{height:100%;border-radius:7px;transition:width .5s}
+  .fill-1{background:linear-gradient(90deg,#ef535088,#ff704388)}
+  .fill-2{background:linear-gradient(90deg,var(--blue),#64b5f6)}
+  .fill-3{background:linear-gradient(90deg,var(--purple),#ce93d8)}
+  .fill-4{background:linear-gradient(90deg,var(--green),#81c784)}
+  .fill-5{background:linear-gradient(90deg,var(--cyan),#4dd0e1)}
+
+  /* Status indicators */
+  .status-badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.72rem;font-weight:700;color:#fff}
+  .status-met{background:var(--green)}
+  .status-close{background:var(--yellow);color:#1a1a2e}
+  .status-gap{background:var(--red)}
+  .status-up{background:var(--cyan);color:#1a1a2e}
+
+  /* Weakness cards */
+  .cards-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .wcard{border-radius:12px;padding:22px 20px;border:1px solid var(--border);background:var(--bg-card)}
+  .wcard h3{font-size:1.05rem;margin-bottom:10px}
+  .wcard ul{list-style:none;padding:0}
+  .wcard ul li{padding:6px 0;font-size:.9rem;border-bottom:1px solid #2a2a4a}
+  .wcard ul li:last-child{border-bottom:none}
+  .wcard.critical{border-left:4px solid var(--red)}
+  .wcard.critical h3{color:var(--red)}
+  .wcard.achieved{border-left:4px solid var(--green)}
+  .wcard.achieved h3{color:var(--green)}
+  .wcard.improved{border-left:4px solid var(--cyan)}
+  .wcard.improved h3{color:var(--cyan)}
+
+  /* Link cards */
+  .link-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .lcard{
+    display:block;text-decoration:none;color:#e0e0e0;
+    background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;
+    padding:18px 16px;transition:transform .15s,box-shadow .15s;
+  }
+  .lcard:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+  .lcard .lnum{font-size:1.6rem;font-weight:800;line-height:1}
+  .lcard .ltitle{font-size:.95rem;font-weight:700;margin:6px 0 4px;color:#fff}
+  .lcard .lcat{font-size:.78rem;color:#999}
+  .lcard .lcount{display:inline-block;margin-top:6px;font-size:.75rem;background:#2a2a4a;padding:2px 8px;border-radius:8px;color:var(--yellow)}
+  .lcard.new-badge{border:1px solid var(--blue)}
+  .lcard.new-badge .lnum{color:var(--blue)}
+
+  /* Table */
+  .q-table{width:100%;border-collapse:collapse;font-size:.83rem}
+  .q-table thead{background:#0f3460}
+  .q-table th{padding:10px 12px;text-align:left;font-weight:600;color:#ccc;border-bottom:2px solid var(--border)}
+  .q-table td{padding:9px 12px;border-bottom:1px solid #2a2a4a}
+  .q-table a{text-decoration:none;font-weight:700}
+
+  /* Steps */
+  .steps{counter-reset:step}
+  .step-item{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #2a2a4a}
+  .step-item:last-child{border-bottom:none}
+  .step-num{
+    width:40px;height:40px;min-width:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:1rem;color:#fff;
+    background:var(--bg-card2);border:2px solid var(--blue);
+  }
+  .step-body strong{color:#fff}
+  .step-body{font-size:.92rem}
+  .step-body .note{color:#999;font-size:.82rem;margin-top:2px}
+
+  .footer{
+    text-align:center;margin-top:48px;padding:32px 0;
+    border-top:1px solid var(--border);color:#888;font-size:.9rem;
+  }
+  .footer .cheer{font-size:1.2rem;color:var(--cyan);font-weight:700;margin-bottom:6px}
+
+  /* Improvement highlight */
+  .improve-box{
+    background:linear-gradient(135deg,#004d40,#00695c);
+    border:2px solid var(--cyan);border-radius:12px;
+    padding:20px 24px;margin:20px 0;text-align:center;
+  }
+  .improve-box h3{color:#80deea;margin-bottom:8px}
+  .improve-box p{color:#b2dfdb;font-size:.9rem}
+
+  @media(max-width:700px){
+    .header h1{font-size:1.3rem}
+    .score-pair{gap:8px}
+    .score-badge{width:72px;height:72px}
+    .score-badge::before{width:58px;height:58px}
+    .score-badge .num{font-size:1.1rem}
+    .score-badge .pct{font-size:.62rem}
+    .score-badge.latest{width:90px;height:90px}
+    .score-badge.latest::before{width:74px;height:74px}
+    .score-badge.latest .num{font-size:1.3rem}
+    .score-arrow{font-size:1.2rem}
+    .cards-2{grid-template-columns:1fr}
+    .link-cards{grid-template-columns:1fr 1fr}
+    .pass-bar-wrap{padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <h1>AI-102 模擬試験 総合ダッシュボード</h1>
+  <div class="sub">Microsoft Learn プラクティス評価 - 1回目 → 2回目 → 3回目 → 4回目 → 5回目</div>
+
+  <div class="score-pair">
+    <div>
+      <div class="score-badge" style="background:conic-gradient(var(--red) 0% 44%,#2a2a4a 44% 100%)">
+        <div class="inner">
+          <div class="num" style="color:var(--red)">44%</div>
+          <div class="pct">1回目</div>
+        </div>
+      </div>
+    </div>
+    <div class="score-arrow">&#10132;</div>
+    <div>
+      <div class="score-badge" style="background:conic-gradient(var(--blue) 0% 70%,#2a2a4a 70% 100%)">
+        <div class="inner">
+          <div class="num" style="color:var(--blue)">70%</div>
+          <div class="pct">2回目</div>
+        </div>
+      </div>
+    </div>
+    <div class="score-arrow">&#10132;</div>
+    <div>
+      <div class="score-badge" style="background:conic-gradient(var(--purple) 0% 72%,#2a2a4a 72% 100%)">
+        <div class="inner">
+          <div class="num" style="color:var(--purple)">72%</div>
+          <div class="pct">3回目</div>
+        </div>
+      </div>
+    </div>
+    <div class="score-arrow">&#10132;</div>
+    <div>
+      <div class="score-badge" style="background:conic-gradient(var(--green) 0% 80%,#2a2a4a 80% 100%)">
+        <div class="inner">
+          <div class="num" style="color:var(--green)">80%</div>
+          <div class="pct">4回目</div>
+        </div>
+      </div>
+    </div>
+    <div class="score-arrow">&#10132;</div>
+    <div>
+      <div class="score-badge latest" style="background:conic-gradient(var(--cyan) 0% 86%,#2a2a4a 86% 100%)">
+        <div class="inner">
+          <div class="num" style="color:var(--cyan)">86%</div>
+          <div class="pct">5回目</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="score-delta">44% → 70% → 72% → 80% → 86%  自己ベスト更新!</div>
+  <div class="pass-celebration">合格目標74%を +12ポイントで大幅突破!</div>
+</div>
+
+<!-- ===== IMPROVEMENT HIGHLIGHT ===== -->
+<div class="improve-box">
+  <h3>補強教材の累積効果</h3>
+  <p>補強_13 (ビジョン) の効果: 50% → <strong>91%</strong> に大復活!<br>
+  補強_15 (ナレッジマイニング) の効果: 70% → <strong>89%</strong> に改善!<br>
+  5回の模擬試験で <strong>44% → 86%</strong> まで +42ポイント成長。合格圏を安定維持!</p>
+</div>
+
+<!-- ===== PASS LINE BAR ===== -->
+<div class="section">
+  <h2 class="section-title">合格ラインとの距離</h2>
+  <div class="pass-bar-wrap">
+    <div class="pass-bar-labels"><span>0%</span><span>50%</span><span>100%</span></div>
+    <div class="pass-bar-outer">
+      <div class="pass-bar-fill" style="width:44%;background:linear-gradient(90deg,#ef535044,#ff704344);z-index:1"></div>
+      <div class="pass-bar-fill" style="width:70%;background:linear-gradient(90deg,#42a5f544,#64b5f644);z-index:2"></div>
+      <div class="pass-bar-fill" style="width:72%;background:linear-gradient(90deg,#ab47bc44,#ce93d844);z-index:3"></div>
+      <div class="pass-bar-fill" style="width:80%;background:linear-gradient(90deg,#66bb6a44,#81c78444);z-index:4"></div>
+      <div class="pass-bar-fill" style="width:86%;background:linear-gradient(90deg,var(--cyan),#4dd0e1);z-index:5"></div>
+      <div class="pass-line"></div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:12px;font-size:.72rem;margin-top:6px;color:#888;flex-wrap:wrap">
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);vertical-align:middle;margin-right:3px"></span>1回目 44%</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blue);vertical-align:middle;margin-right:3px"></span>2回目 70%</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--purple);vertical-align:middle;margin-right:3px"></span>3回目 72%</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);vertical-align:middle;margin-right:3px"></span>4回目 80%</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cyan);vertical-align:middle;margin-right:3px"></span>5回目 86%</span>
+    </div>
+    <div class="pass-msg">
+      <span style="color:var(--cyan);font-weight:700;font-size:1.1rem">86%</span> &#8594;
+      合格目標 <span style="color:var(--green);font-weight:600">74%</span> を
+      <span style="color:var(--cyan);font-weight:700">+12ポイントで大幅突破!</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CATEGORY COMPARISON ===== -->
+<div class="section">
+  <h2 class="section-title">カテゴリ別スコア推移 (5回分)</h2>
+  <div class="cat-compare">
+
+    <!-- 計画と管理 -->
+    <div class="cat-item" style="border:1px solid var(--green)">
+      <div class="cat-header">
+        <span class="cat-name">Azure AIの計画と管理 (20-25%)</span>
+        <span class="cat-scores">
+          55% → 64% → 100% → 100% → <span style="color:var(--green);font-weight:700">100%</span>
+          <span class="status-badge status-met">安定</span>
+        </span>
+      </div>
+      <div class="cat-bars-row">
+        <div class="cat-bar-line"><span class="cat-bar-label">1回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-1" style="width:55%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">2回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-2" style="width:64%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">3回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-3" style="width:100%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">4回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-4" style="width:100%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">5回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-5" style="width:100%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- 生成AI -->
+    <div class="cat-item" style="border:1px solid var(--green)">
+      <div class="cat-header">
+        <span class="cat-name">生成AI (15-20%)</span>
+        <span class="cat-scores">
+          56% → 89% → 33% → 100% → <span style="color:var(--green);font-weight:700">89%</span>
+          <span class="status-badge status-met">高水準</span>
+        </span>
+      </div>
+      <div class="cat-bars-row">
+        <div class="cat-bar-line"><span class="cat-bar-label">1回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-1" style="width:56%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">2回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-2" style="width:89%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">3回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-3" style="width:33%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">4回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-4" style="width:100%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">5回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-5" style="width:89%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- エージェント -->
+    <div class="cat-item" style="border:1px solid var(--green)">
+      <div class="cat-header">
+        <span class="cat-name">エージェント (5-10%)</span>
+        <span class="cat-scores">
+          0% → 80% → 60% → 100% → <span style="color:var(--green);font-weight:700">80%</span>
+          <span class="status-badge status-met">目標達成</span>
+        </span>
+      </div>
+      <div class="cat-bars-row">
+        <div class="cat-bar-line"><span class="cat-bar-label">1回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-1" style="width:0%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">2回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-2" style="width:80%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">3回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-3" style="width:60%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">4回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-4" style="width:100%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">5回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-5" style="width:80%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ビジョン -->
+    <div class="cat-item" style="border:2px solid var(--cyan)">
+      <div class="cat-header">
+        <span class="cat-name">コンピュータービジョン (10-15%)</span>
+        <span class="cat-scores">
+          63% → 75% → 88% → 50% → <span style="color:var(--cyan);font-weight:700">91%</span>
+          <span class="status-badge status-up">大復活!</span>
+        </span>
+      </div>
+      <div class="cat-bars-row">
+        <div class="cat-bar-line"><span class="cat-bar-label">1回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-1" style="width:63%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">2回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-2" style="width:75%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">3回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-3" style="width:88%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">4回目</span><div class="cat-bar-outer"><div class="cat-bar-fill" style="width:50%;background:linear-gradient(90deg,var(--red),#e57373);border-radius:7px"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">5回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-5" style="width:91%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- NLP -->
+    <div class="cat-item" style="border:1px solid var(--yellow)">
+      <div class="cat-header">
+        <span class="cat-name">自然言語処理 (15-20%)</span>
+        <span class="cat-scores">
+          25% → 75% → 63% → 75% → <span style="color:var(--yellow);font-weight:700">75%</span>
+          <span class="status-badge status-close">横ばい</span>
+        </span>
+      </div>
+      <div class="cat-bars-row">
+        <div class="cat-bar-line"><span class="cat-bar-label">1回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-1" style="width:25%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">2回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-2" style="width:75%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">3回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-3" style="width:63%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">4回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-4" style="width:75%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">5回目</span><div class="cat-bar-outer"><div class="cat-bar-fill" style="width:75%;background:linear-gradient(90deg,var(--yellow),#ffd54f);border-radius:7px"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ナレッジマイニング -->
+    <div class="cat-item" style="border:2px solid var(--cyan)">
+      <div class="cat-header">
+        <span class="cat-name">ナレッジマイニング (15-20%)</span>
+        <span class="cat-scores">
+          44% → 44% → 78% → 70% → <span style="color:var(--cyan);font-weight:700">89%</span>
+          <span class="status-badge status-up">大幅改善!</span>
+        </span>
+      </div>
+      <div class="cat-bars-row">
+        <div class="cat-bar-line"><span class="cat-bar-label">1回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-1" style="width:44%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">2回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-2" style="width:44%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">3回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-3" style="width:78%"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">4回目</span><div class="cat-bar-outer"><div class="cat-bar-fill" style="width:70%;background:linear-gradient(90deg,var(--yellow),#ffd54f);border-radius:7px"></div></div></div>
+        <div class="cat-bar-line"><span class="cat-bar-label">5回目</span><div class="cat-bar-outer"><div class="cat-bar-fill fill-5" style="width:89%"></div></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== WEAKNESS ANALYSIS 5th ===== -->
+<div class="section">
+  <h2 class="section-title">弱点分析 (5回目)</h2>
+  <div class="cards-2">
+
+    <div class="wcard critical">
+      <h3>残る弱点 (1分野)</h3>
+      <ul>
+        <li>NLP <span style="float:right;color:var(--yellow);font-weight:700">75% (3回連続横ばい)</span></li>
+        <li style="font-size:.82rem;color:#999;border:none;padding-top:4px">
+          - Translator vs Azure Language の機能境界 (Q34, Q35)<br>
+          - パターンマッチング vs CLU の使い分け (Q38)<br>
+          - 「エンティティ抽出」はTranslatorにはない!<br>
+        </li>
+        <li>エージェント <span style="float:right;color:var(--yellow);font-weight:700">80% (Bing検索漏れ)</span></li>
+        <li style="font-size:.82rem;color:#999;border:none;padding-top:4px">
+          - Q24: リアルタイムデータ → Bing検索ツールが必要<br>
+        </li>
+      </ul>
+    </div>
+
+    <div class="wcard improved">
+      <h3>今回の大きな成長</h3>
+      <ul>
+        <li>ビジョン <span style="float:right;color:var(--cyan);font-weight:700">50% → 91% (+41pt!)</span></li>
+        <li style="font-size:.82rem;color:#999;border:none;padding-top:4px">
+          補強_13 が効果絶大! Q3, Q26, Q27, Q29 全て正解に
+        </li>
+        <li>ナレッジマイニング <span style="float:right;color:var(--cyan);font-weight:700">70% → 89% (+19pt!)</span></li>
+        <li style="font-size:.82rem;color:#999;border:none;padding-top:4px">
+          補強_15 の効果! Q44, Q45, Q50 を新たに正解
+        </li>
+        <li>計画と管理 <span style="float:right;color:var(--green);font-weight:700">100% (3回連続)</span></li>
+        <li>生成AI <span style="float:right;color:var(--green);font-weight:700">89% (高水準維持)</span></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 5TH ATTEMPT INCORRECT ===== -->
+<div class="section">
+  <h2 class="section-title">5回目 要復習問題 (7問: 不正解4 + 部分正解3)</h2>
+  <div style="overflow-x:auto">
+  <table class="q-table">
+    <thead>
+      <tr>
+        <th>問題</th>
+        <th>状態</th>
+        <th>分野</th>
+        <th>正解ポイント</th>
+        <th>教材</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Q1</td><td><span class="status-badge status-gap">不正解</span></td><td>ビジョン</td><td>成人向けコンテンツ検出 → 画像分析 (空間分析ではない)</td><td><a href="補強_17_5回目全問解説_Q1-Q30.html#q1" style="color:var(--cyan)">補強17 Q1</a></td></tr>
+      <tr><td>Q16</td><td><span class="status-badge status-gap">不正解</span></td><td>生成AI</td><td>検索インデックスから関連データ取得 → セマンティック検索を有効化</td><td><a href="補強_17_5回目全問解説_Q1-Q30.html#q16" style="color:var(--cyan)">補強17 Q16</a></td></tr>
+      <tr><td>Q34</td><td><span class="status-badge status-gap">不正解</span></td><td>NLP</td><td>ドキュメント翻訳の品質向上 → ソース言語を指定</td><td><a href="補強_18_5回目全問解説_Q31-Q50.html#q34" style="color:var(--cyan)">補強18 Q34</a></td></tr>
+      <tr><td>Q38</td><td><span class="status-badge status-gap">不正解</span></td><td>NLP</td><td>パターンマッチング = 厳密マッチングのみ (ML不要)</td><td><a href="補強_18_5回目全問解説_Q31-Q50.html#q38" style="color:var(--cyan)">補強18 Q38</a></td></tr>
+      <tr><td>Q24</td><td><span class="status-badge status-close">部分正解</span></td><td>エージェント</td><td>リアルタイムデータ → Bing検索ツールも必要</td><td><a href="補強_17_5回目全問解説_Q1-Q30.html#q24" style="color:var(--cyan)">補強17 Q24</a></td></tr>
+      <tr><td>Q35</td><td><span class="status-badge status-close">部分正解</span></td><td>NLP</td><td>Translator機能: 表記変換が正解 (エンティティ抽出は不可)</td><td><a href="補強_18_5回目全問解説_Q31-Q50.html#q35" style="color:var(--cyan)">補強18 Q35</a></td></tr>
+      <tr><td>Q49</td><td><span class="status-badge status-close">部分正解</span></td><td>ナレッジマイニング</td><td>抽出だけでなくDB統合も必要</td><td><a href="補強_18_5回目全問解説_Q31-Q50.html#q49" style="color:var(--cyan)">補強18 Q49</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ===== 4TH ATTEMPT REVIEW (collapsed) ===== -->
+<div class="section">
+  <details>
+    <summary style="cursor:pointer;color:var(--blue);font-weight:600;font-size:1rem">4回目 要復習問題 (10問) - クリックで展開</summary>
+    <div style="margin-top:12px;overflow-x:auto">
+    <table class="q-table">
+      <thead>
+        <tr><th>問題</th><th>状態</th><th>分野</th><th>正解ポイント</th><th>教材</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Q3</td><td><span class="status-badge" style="background:var(--green)">5回目で正解!</span></td><td>ビジョン</td><td>道路標識OCR → Azure Vision</td><td><a href="補強_13_ビジョン集中補強.html" style="color:#ef5350">補強13</a></td></tr>
+        <tr><td>Q26</td><td><span class="status-badge" style="background:var(--green)">5回目で正解!</span></td><td>ビジョン</td><td>ぼやけた顔 → detection_03</td><td><a href="補強_13_ビジョン集中補強.html" style="color:#ef5350">補強13</a></td></tr>
+        <tr><td>Q27</td><td><span class="status-badge" style="background:var(--green)">5回目で正解!</span></td><td>ビジョン</td><td>配色 → Image Analysis API</td><td><a href="補強_13_ビジョン集中補強.html" style="color:#ef5350">補強13</a></td></tr>
+        <tr><td>Q29</td><td><span class="status-badge" style="background:var(--green)">5回目で正解!</span></td><td>ビジョン</td><td>Custom Vision 物体検出トレーニング</td><td><a href="補強_13_ビジョン集中補強.html" style="color:#ef5350">補強13</a></td></tr>
+        <tr><td>Q37</td><td><span class="status-badge" style="background:var(--green)">5回目で正解!</span></td><td>NLP</td><td>フレーズのカタログ → リストエンティティ</td><td><a href="補強_14_NLP集中補強.html" style="color:#26a69a">補強14</a></td></tr>
+        <tr><td>Q39</td><td><span class="status-badge" style="background:var(--green)">5回目で正解!</span></td><td>NLP</td><td>CLU トレーニング方法 → 標準+高度</td><td><a href="補強_14_NLP集中補強.html" style="color:#26a69a">補強14</a></td></tr>
+        <tr><td>Q41</td><td><span class="status-badge" style="background:var(--green)">5回目で正解!</span></td><td>NLP</td><td>特殊文字(#)を削除</td><td><a href="補強_14_NLP集中補強.html" style="color:#26a69a">補強14</a></td></tr>
+        <tr><td>Q45</td><td><span class="status-badge" style="background:var(--green)">5回目で正解!</span></td><td>ナレッジマイニング</td><td>医療保険カード → 事前構築済みモデル</td><td><a href="補強_15_ナレッジマイニング補強.html" style="color:#5c6bc0">補強15</a></td></tr>
+        <tr><td>Q49</td><td><span class="status-badge status-close">部分正解に改善</span></td><td>ナレッジマイニング</td><td>DB統合漏れ (抽出は正解)</td><td><a href="補強_15_ナレッジマイニング補強.html" style="color:#5c6bc0">補強15</a></td></tr>
+        <tr><td>Q50</td><td><span class="status-badge" style="background:var(--green)">5回目で正解!</span></td><td>ナレッジマイニング</td><td>請求書処理 → 入力仕様確認</td><td><a href="補強_15_ナレッジマイニング補強.html" style="color:#5c6bc0">補強15</a></td></tr>
+      </tbody>
+    </table>
+    <div style="text-align:center;margin-top:12px;color:var(--green);font-weight:700;font-size:1rem">
+      4回目の不正解10問中 8問が5回目で正解! 補強教材の定着率 80%
+    </div>
+    </div>
+  </details>
+</div>
+
+<!-- ===== STUDY MATERIALS ===== -->
+<div class="section">
+  <h2 class="section-title">学習資料一覧</h2>
+  <div class="link-cards">
+
+    <a class="lcard" href="補強_00_全体体系図.html">
+      <div class="lnum" style="color:var(--purple)">00</div>
+      <div class="ltitle">全体体系図</div>
+      <div class="lcat">AI-102 サービス関連図</div>
+    </a>
+
+    <a class="lcard" href="補強_01_Agent_Service.html">
+      <div class="lnum" style="color:var(--green)">01</div>
+      <div class="ltitle">Agent Service</div>
+      <div class="lcat">1回目 補強資料</div>
+      <div class="lcount">Agent集中学習</div>
+    </a>
+
+    <a class="lcard" href="補強_02_AI_Search_QA.html">
+      <div class="lnum" style="color:var(--green)">02</div>
+      <div class="ltitle">AI Search &amp; QA</div>
+      <div class="lcat">1回目 補強資料</div>
+      <div class="lcount">検索 &amp; QA</div>
+    </a>
+
+    <a class="lcard" href="補強_03_セキュリティ_OpenAI.html">
+      <div class="lnum" style="color:var(--green)">03</div>
+      <div class="ltitle">セキュリティ &amp; OpenAI</div>
+      <div class="lcat">1回目 補強資料</div>
+      <div class="lcount">認証 &amp; 生成AI</div>
+    </a>
+
+    <a class="lcard" href="補強_04_NLP_Speech_Vision.html">
+      <div class="lnum" style="color:var(--green)">04</div>
+      <div class="ltitle">NLP / Speech / Vision</div>
+      <div class="lcat">1回目 補強資料</div>
+      <div class="lcount">NLP &amp; 画像</div>
+    </a>
+
+    <a class="lcard new-badge" href="補強_05_2回目試験_Q1-Q25.html">
+      <div class="lnum">05</div>
+      <div class="ltitle">2回目 Q1-Q25</div>
+      <div class="lcat">全問解説 教材</div>
+      <div class="lcount" style="color:var(--blue)">25問</div>
+    </a>
+
+    <a class="lcard new-badge" href="補強_06_2回目試験_Q26-Q50.html">
+      <div class="lnum">06</div>
+      <div class="ltitle">2回目 Q26-Q50</div>
+      <div class="lcat">全問解説 教材</div>
+      <div class="lcount" style="color:var(--blue)">25問</div>
+    </a>
+
+    <a class="lcard new-badge" href="補強_07_成績比較分析.html">
+      <div class="lnum">07</div>
+      <div class="ltitle">成績比較分析</div>
+      <div class="lcat">1回目 vs 2回目</div>
+      <div class="lcount" style="color:var(--blue)">レーダーチャート</div>
+    </a>
+
+    <a class="lcard" href="補強_08_3回目試験_Q1-Q25.html" style="border:2px solid var(--purple)">
+      <div class="lnum" style="color:var(--purple)">08</div>
+      <div class="ltitle">3回目 Q1-Q25</div>
+      <div class="lcat">クイズ形式 教材</div>
+      <div class="lcount" style="color:var(--purple)">25問</div>
+    </a>
+
+    <a class="lcard" href="補強_09_3回目試験_Q26-Q50.html" style="border:2px solid var(--purple)">
+      <div class="lnum" style="color:var(--purple)">09</div>
+      <div class="ltitle">3回目 Q26-Q50</div>
+      <div class="lcat">クイズ形式 教材</div>
+      <div class="lcount" style="color:var(--purple)">25問</div>
+    </a>
+
+    <a class="lcard" href="補強_10_生成AI集中補強.html" style="border:2px solid #c62828;background:linear-gradient(135deg,#16213e,#2a1a1a)">
+      <div class="lnum" style="color:#ef5350">10</div>
+      <div class="ltitle">生成AI 集中補強</div>
+      <div class="lcat">個別指導教材 (図解・比較表)</div>
+      <div class="lcount" style="color:var(--green)">33%→100% 効果実証!</div>
+    </a>
+
+    <a class="lcard" href="補強_11_NLP_Speech補強.html" style="border:2px solid #00695c;background:linear-gradient(135deg,#16213e,#1a2a2a)">
+      <div class="lnum" style="color:#26a69a">11</div>
+      <div class="ltitle">NLP &amp; Speech 補強</div>
+      <div class="lcat">個別指導教材 (図解・比較表)</div>
+      <div class="lcount" style="color:#26a69a">WER・カスタム音声・翻訳</div>
+    </a>
+
+    <a class="lcard" href="補強_12_Vision_Search_DocIntel補強.html" style="border:2px solid #283593;background:linear-gradient(135deg,#16213e,#1a1a2e)">
+      <div class="lnum" style="color:#5c6bc0">12</div>
+      <div class="ltitle">Vision / Search / DocIntel</div>
+      <div class="lcat">個別指導教材 (図解・比較表)</div>
+      <div class="lcount" style="color:#5c6bc0">Custom Vision・プロジェクション</div>
+    </a>
+
+    <a class="lcard" href="補強_13_ビジョン集中補強.html" style="border:2px solid var(--green);background:linear-gradient(135deg,#16213e,#1a3e1a)">
+      <div class="lnum" style="color:var(--green)">13</div>
+      <div class="ltitle">ビジョン 集中補強</div>
+      <div class="lcat">4回目 個別指導教材</div>
+      <div class="lcount" style="color:var(--green)">50%→91% 効果実証!</div>
+    </a>
+
+    <a class="lcard" href="補強_14_NLP集中補強.html" style="border:2px solid #00897b;background:linear-gradient(135deg,#16213e,#1a2e2a)">
+      <div class="lnum" style="color:#26a69a">14</div>
+      <div class="ltitle">NLP 集中補強</div>
+      <div class="lcat">4回目 個別指導 + 用語解説</div>
+      <div class="lcount" style="color:#26a69a">パターンマッチ・CLU・アクティブ学習</div>
+    </a>
+
+    <a class="lcard" href="補強_15_ナレッジマイニング補強.html" style="border:2px solid var(--green);background:linear-gradient(135deg,#16213e,#1a3e2a)">
+      <div class="lnum" style="color:var(--green)">15</div>
+      <div class="ltitle">ナレッジマイニング補強</div>
+      <div class="lcat">4回目 個別指導 + Q40以降用語解説</div>
+      <div class="lcount" style="color:var(--green)">70%→89% 効果実証!</div>
+    </a>
+
+    <a class="lcard" href="補強_16_5回目補強_Translator_エンティティ完全ガイド.html" style="border:2px solid var(--cyan);background:linear-gradient(135deg,#16213e,#1a2e3e)">
+      <div class="lnum" style="color:var(--cyan)">16</div>
+      <div class="ltitle">5回目補強 + Translator + エンティティ</div>
+      <div class="lcat">5回目 個別指導 + 完全ガイド</div>
+      <div class="lcount" style="color:var(--cyan)">Translator5機能・エンティティ完全解説</div>
+    </a>
+
+    <a class="lcard" href="補強_17_5回目全問解説_Q1-Q30.html" style="border:2px solid var(--cyan);background:linear-gradient(135deg,#0f3460,#16213e)">
+      <div class="lnum" style="color:var(--cyan)">17</div>
+      <div class="ltitle">5回目 全問解説 Q1-Q30</div>
+      <div class="lcat">全選択肢 正誤理由・出題意図・逆パターン</div>
+      <div class="lcount" style="color:var(--cyan)">30問 網羅的解説</div>
+    </a>
+
+    <a class="lcard" href="補強_18_5回目全問解説_Q31-Q50.html" style="border:2px solid var(--cyan);background:linear-gradient(135deg,#0f3460,#16213e)">
+      <div class="lnum" style="color:var(--cyan)">18</div>
+      <div class="ltitle">5回目 全問解説 Q31-Q50</div>
+      <div class="lcat">全選択肢 正誤理由・出題意図・逆パターン</div>
+      <div class="lcount" style="color:var(--cyan)">20問 + まとめ表</div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ===== NEXT STEPS ===== -->
+<div class="section">
+  <h2 class="section-title">90%突破に向けて</h2>
+  <div class="steps">
+
+    <div class="step-item">
+      <div class="step-num" style="border-color:var(--yellow)">1</div>
+      <div class="step-body">
+        <strong style="color:var(--yellow)">NLP分野を集中補強 (75% → 目標85%)</strong>
+        <div class="note">3回連続75%で横ばい。Translator vs Azure Language の機能境界、パターンマッチング vs CLU の判断基準を定着させる。<a href="補強_16_5回目補強_Translator_エンティティ完全ガイド.html" style="color:var(--cyan);font-weight:700">補強_16</a> のTranslator完全ガイドとエンティティ解説を復習</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num" style="border-color:var(--cyan)">2</div>
+      <div class="step-body">
+        <strong style="color:var(--cyan)">補強_16 の復習で残り7問を潰す</strong>
+        <div class="note">画像分析 vs 空間分析 (Q1)、セマンティック検索 (Q16)、Translator機能 (Q34, Q35)、パターンマッチング (Q38) を定着。<a href="補強_16_5回目補強_Translator_エンティティ完全ガイド.html" style="color:var(--cyan);font-weight:700">補強_16</a> で全問カバー済み</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num" style="border-color:var(--green)">3</div>
+      <div class="step-body">
+        <strong style="color:var(--green)">模擬試験を再受験して90%以上を目指す</strong>
+        <div class="note">合格ラインを+12pt超過、残りミスは7問のみ。あと3-4問正解すれば90%台に到達。全教材を総復習して仕上げ!</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num" style="border-color:var(--green)">4</div>
+      <div class="step-body">
+        <strong style="color:var(--green)">本番試験に自信を持って臨む!</strong>
+        <div class="note">44%から86%まで+42ptの成長。補強教材の定着率80%。十分な実力がついています。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <div class="cheer">86%達成! 90%も目前、本番も自信を持って!</div>
+  <div>AI-102: Designing and Implementing a Microsoft Azure AI Solution</div>
+  <div style="margin-top:6px;font-size:.78rem;color:#666">Updated 2026-03-02 | Dashboard v5.1 (5th attempt + 全問解説リンク)</div>
+</div>
+
+</div>
+</body>
+</html>

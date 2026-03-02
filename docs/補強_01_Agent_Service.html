@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Service & Responsible AI 補強資料 - AI-102</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f0f4f8;
+    color: #222;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+  }
+
+  /* ===== Header ===== */
+  header {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: #fff;
+    padding: 32px 0 28px;
+    text-align: center;
+    margin-bottom: 32px;
+    border-bottom: 4px solid #0d47a1;
+  }
+  header h1 {
+    font-size: 1.7rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  header .subtitle {
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .badge-red { background: #d32f2f; color: #fff; }
+  .badge-green { background: #2e7d32; color: #fff; }
+  .badge-arrow { color: #fff; font-size: 1.2rem; align-self: center; }
+
+  /* ===== Section ===== */
+  section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  section h2 {
+    font-size: 1.3rem;
+    color: #1a73e8;
+    border-left: 5px solid #1a73e8;
+    padding-left: 12px;
+    margin-bottom: 18px;
+  }
+  section h3 {
+    font-size: 1.05rem;
+    color: #333;
+    margin: 18px 0 10px;
+  }
+
+  /* ===== Problem Card ===== */
+  .problem-card {
+    border: 1px solid #e0e0e0;
+    border-left: 5px solid #d32f2f;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    background: #fffbfb;
+  }
+  .problem-card .q-label {
+    font-weight: 700;
+    color: #d32f2f;
+    margin-bottom: 4px;
+  }
+  .problem-card .q-text {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .problem-card .answer {
+    background: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-top: 8px;
+    font-weight: 600;
+    color: #2e7d32;
+  }
+  .problem-card ul { margin: 6px 0 0 20px; }
+  .problem-card li { margin-bottom: 3px; font-size: 0.93rem; }
+
+  /* ===== Flowchart ===== */
+  .flowchart-wrapper {
+    overflow-x: auto;
+  }
+  .flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 10px 0;
+    min-width: 600px;
+  }
+  .flow-center {
+    background: #1a73e8;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    width: 170px;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(26,115,232,0.3);
+  }
+  .flow-arrows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .flow-arrow-card {
+    border-radius: 10px;
+    padding: 16px;
+    color: #fff;
+    position: relative;
+    min-height: 120px;
+  }
+  .flow-arrow-card::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+  }
+  .flow-arrow-card .card-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .flow-arrow-card .card-purpose {
+    font-size: 0.88rem;
+    opacity: 0.95;
+    margin-bottom: 4px;
+  }
+  .flow-arrow-card .card-example {
+    font-size: 0.82rem;
+    opacity: 0.85;
+    font-style: italic;
+  }
+  .fc-blue { background: linear-gradient(135deg, #1565c0, #1a73e8); }
+  .fc-blue::before { border-bottom: 12px solid #1565c0; }
+  .fc-green { background: linear-gradient(135deg, #2e7d32, #43a047); }
+  .fc-green::before { border-bottom: 12px solid #2e7d32; }
+  .fc-orange { background: linear-gradient(135deg, #e65100, #f57c00); }
+  .fc-orange::before { border-bottom: 12px solid #e65100; }
+  .fc-purple { background: linear-gradient(135deg, #6a1b9a, #8e24aa); }
+  .fc-purple::before { border-bottom: 12px solid #6a1b9a; }
+  .flow-connector {
+    width: 3px;
+    height: 20px;
+    background: #1a73e8;
+    position: relative;
+  }
+  .flow-connector::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 8px solid #1a73e8;
+  }
+
+  /* ===== Table ===== */
+  .table-wrapper {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    min-width: 500px;
+  }
+  th {
+    background: #1a73e8;
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f5f8ff; }
+  .cell-low { color: #2e7d32; font-weight: 600; }
+  .cell-mid { color: #e65100; font-weight: 600; }
+  .cell-high { color: #d32f2f; font-weight: 600; }
+  .keyword-tag {
+    display: inline-block;
+    background: #fff3e0;
+    border: 1px solid #e65100;
+    color: #e65100;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 2px;
+  }
+
+  /* ===== Architecture Diagram ===== */
+  .arch-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    padding: 20px 0;
+  }
+  .arch-box {
+    background: #e3f2fd;
+    border: 2px solid #1a73e8;
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: center;
+    min-width: 150px;
+    position: relative;
+  }
+  .arch-box .box-title {
+    font-weight: 700;
+    color: #1a73e8;
+    font-size: 0.95rem;
+  }
+  .arch-box .box-detail {
+    font-size: 0.82rem;
+    color: #555;
+    margin-top: 4px;
+  }
+  .arch-arrow {
+    font-size: 1.8rem;
+    color: #1a73e8;
+    font-weight: 700;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+  .arch-warn {
+    background: #ffebee;
+    border: 2px solid #d32f2f;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    text-align: center;
+  }
+  .arch-warn strong {
+    color: #d32f2f;
+  }
+
+  /* ===== Service Guide Cards ===== */
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 600px) {
+    .service-grid { grid-template-columns: 1fr; }
+  }
+  .service-card {
+    border-radius: 10px;
+    padding: 16px;
+    border: 2px solid transparent;
+  }
+  .sc-language {
+    background: #e3f2fd;
+    border-color: #1a73e8;
+  }
+  .sc-translator {
+    background: #f3e5f5;
+    border-color: #7b1fa2;
+  }
+  .sc-docintel {
+    background: #fff3e0;
+    border-color: #e65100;
+  }
+  .sc-search {
+    background: #e8f5e9;
+    border-color: #2e7d32;
+  }
+  .service-card .sc-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .service-card .sc-arrow {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 6px;
+  }
+  .service-card ul {
+    margin: 0 0 0 18px;
+    font-size: 0.88rem;
+  }
+  .warning-box-inline {
+    background: #ffebee;
+    border: 2px solid #d32f2f;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 16px;
+  }
+  .warning-box-inline .warn-title {
+    font-weight: 700;
+    color: #d32f2f;
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+  .warning-box-inline p {
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+  }
+
+  /* ===== Responsible AI ===== */
+  .rai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) {
+    .rai-grid { grid-template-columns: 1fr; }
+  }
+  .rai-col {
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .rai-good {
+    background: #e8f5e9;
+    border: 2px solid #2e7d32;
+  }
+  .rai-bad {
+    background: #ffebee;
+    border: 2px solid #d32f2f;
+  }
+  .rai-col h3 {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+  }
+  .rai-good h3 { color: #2e7d32; }
+  .rai-bad h3 { color: #d32f2f; }
+  .rai-col ul {
+    margin: 0 0 0 18px;
+    font-size: 0.92rem;
+  }
+  .rai-col li { margin-bottom: 5px; }
+  .rai-criteria {
+    background: #e3f2fd;
+    border: 2px solid #1a73e8;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .rai-criteria h3 { color: #1a73e8; margin-bottom: 8px; }
+  .rai-criteria ul { margin: 0 0 0 18px; }
+  .rai-criteria li { margin-bottom: 4px; font-size: 0.92rem; }
+
+  /* ===== Warning Boxes ===== */
+  .warn-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .warn-box {
+    background: #ffebee;
+    border: 2px solid #d32f2f;
+    border-left: 6px solid #d32f2f;
+    border-radius: 8px;
+    padding: 16px 20px;
+    position: relative;
+  }
+  .warn-box::before {
+    content: '!';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background: #d32f2f;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .warn-box .warn-keyword {
+    font-weight: 700;
+    color: #d32f2f;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .warn-box .warn-correct {
+    color: #2e7d32;
+    font-weight: 700;
+  }
+  .warn-box .warn-wrong {
+    color: #999;
+    text-decoration: line-through;
+  }
+
+  /* ===== Quiz ===== */
+  .quiz-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .quiz-item summary {
+    background: #e3f2fd;
+    padding: 14px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-left: 44px;
+    font-size: 0.95rem;
+    user-select: none;
+  }
+  .quiz-item summary::-webkit-details-marker { display: none; }
+  .quiz-item summary::before {
+    content: 'Q';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1a73e8;
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .quiz-item summary::after {
+    content: '+ クリックで回答を表示';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.78rem;
+    color: #1a73e8;
+    font-weight: 400;
+  }
+  .quiz-item[open] summary::after {
+    content: '- 閉じる';
+  }
+  .quiz-body {
+    padding: 16px 18px;
+  }
+  .quiz-options {
+    list-style: none;
+    margin: 8px 0 14px;
+    padding: 0;
+  }
+  .quiz-options li {
+    padding: 6px 12px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+  }
+  .quiz-options .opt-correct {
+    background: #e8f5e9;
+    border: 1px solid #2e7d32;
+    color: #2e7d32;
+    font-weight: 700;
+  }
+  .quiz-options .opt-wrong {
+    background: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    color: #888;
+  }
+  .quiz-explain {
+    background: #f5f8ff;
+    border-left: 4px solid #1a73e8;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #333;
+  }
+  .quiz-explain strong { color: #1a73e8; }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align: center;
+    padding: 24px 0;
+    color: #999;
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header>
+  <h1>Agent Service & Responsible AI 補強資料</h1>
+  <p class="subtitle">AI-102 試験対策 - 不正解問題の徹底分析</p>
+  <div class="badge-row">
+    <span class="badge badge-red">正答率 0%</span>
+    <span class="badge-arrow">&#10140;</span>
+    <span class="badge badge-green">目標 100%</span>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ==================== 不正解問題まとめ ==================== -->
+<section>
+  <h2>不正解だった問題の分析</h2>
+
+  <div class="problem-card">
+    <p class="q-label">Q3 - エージェント作成方法</p>
+    <p class="q-text">Microsoft Foundryでエージェント作成、管理作業を最小限にするには？</p>
+    <div class="answer">正解: Microsoft Foundry ポータル</div>
+    <ul>
+      <li><strong>ポータル</strong> = ノーコードGUI、管理作業が最小</li>
+      <li>SDK = プログラム制御、開発オーバーヘッドが増える</li>
+      <li>REST API = スクリプト/エンドポイント管理が必要</li>
+    </ul>
+  </div>
+
+  <div class="problem-card">
+    <p class="q-label">Q21 - ツール選択</p>
+    <p class="q-text">アクション実行（会議スケジュール、通知送信）に必要なツールは？</p>
+    <div class="answer">正解: カスタム関数を追加（Function Calling）</div>
+    <ul>
+      <li>Code Interpreter = コード実行/データ分析用</li>
+      <li>File Search = ファイル内検索用</li>
+      <li>Bing Grounding = Web検索用</li>
+      <li><strong>カスタム関数</strong> = 外部アクション実行用</li>
+    </ul>
+  </div>
+
+  <div class="problem-card">
+    <p class="q-label">Q22 - サービス選択</p>
+    <p class="q-text">テキストからインサイトを生成するサービスは？</p>
+    <div class="answer">正解: Azure Language</div>
+    <ul>
+      <li><strong>Azure Language</strong> = 感情分析、キーフレーズ抽出、NER</li>
+      <li>Azure Translator = 翻訳専用（テキスト分析ではない）</li>
+    </ul>
+  </div>
+
+  <div class="problem-card">
+    <p class="q-label">Q23 - モデル設定</p>
+    <p class="q-text">GPT-35-Turboでエージェントを設定するには？</p>
+    <div class="answer">正解: デプロイ名を指定</div>
+    <ul>
+      <li><strong>デプロイ名</strong> = モデルを参照する正しい方法</li>
+      <li>完了エンドポイント = モデル指定の方法ではない</li>
+    </ul>
+  </div>
+
+  <div class="problem-card">
+    <p class="q-label">Q24 - 外部データ連携</p>
+    <p class="q-text">外部データソースと連携するには？</p>
+    <div class="answer">正解: Azure AI Search を構成</div>
+    <ul>
+      <li><strong>Azure AI Search</strong> = データ検索・取得に最適</li>
+      <li>Document Intelligence = フォーム/文書の構造解析用</li>
+    </ul>
+  </div>
+
+  <div class="problem-card">
+    <p class="q-label">Q25 - Responsible AI</p>
+    <p class="q-text">Responsible AIに適切なユースケースは？</p>
+    <div class="answer">正解: 低リスクな支援用途</div>
+    <ul>
+      <li><strong>適切</strong>: 事務作業の分類・割り当て、情報検索支援</li>
+      <li><strong>不適切</strong>: 医療診断・処方（高リスク、人命に関わる）</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 1. ツール選択フローチャート ==================== -->
+<section>
+  <h2>1. ツール選択フローチャート</h2>
+  <p style="margin-bottom:12px; font-size:0.92rem; color:#555;">エージェントに追加するツールを正しく選ぶための判断フロー</p>
+
+  <div class="flowchart-wrapper">
+    <div class="flowchart">
+      <div class="flow-center">何をしたい？</div>
+      <div class="flow-connector"></div>
+      <div class="flow-arrows">
+        <!-- Code Interpreter -->
+        <div class="flow-arrow-card fc-blue">
+          <div class="card-title">Code Interpreter</div>
+          <div class="card-purpose">コード実行 / データ分析</div>
+          <div class="card-example">例: CSVデータの集計、グラフ生成、数式計算、Pythonコードの実行</div>
+        </div>
+        <!-- File Search -->
+        <div class="flow-arrow-card fc-green">
+          <div class="card-title">File Search</div>
+          <div class="card-purpose">ファイル内検索</div>
+          <div class="card-example">例: アップロードされたPDF/Word内の情報検索、社内文書からの回答</div>
+        </div>
+        <!-- Function Calling -->
+        <div class="flow-arrow-card fc-orange">
+          <div class="card-title">Function Calling（カスタム関数）</div>
+          <div class="card-purpose">外部アクション実行</div>
+          <div class="card-example">例: 会議のスケジュール、メール送信、API呼び出し、データベース更新</div>
+        </div>
+        <!-- Bing Grounding -->
+        <div class="flow-arrow-card fc-purple">
+          <div class="card-title">Bing Grounding</div>
+          <div class="card-purpose">Web最新情報検索</div>
+          <div class="card-example">例: 最新ニュースの取得、リアルタイム情報の検索、Web上の事実確認</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:14px; padding:12px 16px; background:#fff3e0; border-radius:8px; border:1px solid #e65100; font-size:0.9rem;">
+    <strong style="color:#e65100;">試験での判断ポイント:</strong>
+    問題文に「アクション実行」「会議スケジュール」「通知送信」「メール」などのキーワードがあれば <strong>Function Calling（カスタム関数）</strong>を選ぶ。「データ分析」「コード実行」なら Code Interpreter。
+  </div>
+</section>
+
+<!-- ==================== 2. エージェント作成方法の比較表 ==================== -->
+<section>
+  <h2>2. エージェント作成方法の比較表</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">比較項目</th>
+          <th style="width:26%; background:#1565c0;">ポータル</th>
+          <th style="width:26%;">SDK</th>
+          <th style="width:26%;">REST API</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>管理負荷</strong></td>
+          <td class="cell-low">低い（最小）</td>
+          <td class="cell-mid">中程度</td>
+          <td class="cell-high">高い</td>
+        </tr>
+        <tr>
+          <td><strong>コーディング</strong></td>
+          <td class="cell-low">不要（ノーコード）</td>
+          <td class="cell-mid">必要（Python/C#等）</td>
+          <td class="cell-high">必要（HTTP直接呼出）</td>
+        </tr>
+        <tr>
+          <td><strong>カスタマイズ性</strong></td>
+          <td class="cell-high">限定的</td>
+          <td class="cell-low">高い</td>
+          <td class="cell-low">最も高い</td>
+        </tr>
+        <tr>
+          <td><strong>推奨シーン</strong></td>
+          <td>素早いプロトタイプ、<br>非開発者の利用</td>
+          <td>アプリ統合、<br>自動化パイプライン</td>
+          <td>完全な低レベル制御、<br>既存システム統合</td>
+        </tr>
+        <tr>
+          <td><strong>試験キーワード</strong></td>
+          <td>
+            <span class="keyword-tag">管理最小</span>
+            <span class="keyword-tag">最小限の労力</span>
+            <span class="keyword-tag">素早く作成</span>
+          </td>
+          <td>
+            <span class="keyword-tag">プログラム制御</span>
+            <span class="keyword-tag">アプリ統合</span>
+          </td>
+          <td>
+            <span class="keyword-tag">直接制御</span>
+            <span class="keyword-tag">カスタム統合</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:14px; padding:12px 16px; background:#e8f5e9; border-radius:8px; border:1px solid #2e7d32; font-size:0.9rem;">
+    <strong style="color:#2e7d32;">覚え方:</strong>
+    「管理最小」「最小限の労力」と来たら <strong>ポータル</strong>。SDKは便利だがコードが必要 = 管理は最小ではない。
+  </div>
+</section>
+
+<!-- ==================== 3. エージェント構成の全体図 ==================== -->
+<section>
+  <h2>3. エージェント構成の全体図</h2>
+
+  <div class="arch-flow">
+    <div class="arch-box">
+      <div class="box-title">Foundry Service</div>
+      <div class="box-detail">Azure AI Foundryの<br>基盤サービス</div>
+    </div>
+    <div class="arch-arrow">&#10140;</div>
+    <div class="arch-box" style="border-color:#d32f2f; background:#ffebee;">
+      <div class="box-title" style="color:#d32f2f;">モデルデプロイ</div>
+      <div class="box-detail"><strong style="color:#d32f2f;">デプロイ名で指定</strong><br>（例: my-gpt4o-deploy）</div>
+    </div>
+    <div class="arch-arrow">&#10140;</div>
+    <div class="arch-box">
+      <div class="box-title">ツール統合</div>
+      <div class="box-detail">Code Interpreter<br>File Search<br>Function Calling<br>Bing Grounding</div>
+    </div>
+    <div class="arch-arrow">&#10140;</div>
+    <div class="arch-box" style="border-color:#2e7d32; background:#e8f5e9;">
+      <div class="box-title" style="color:#2e7d32;">エージェント</div>
+      <div class="box-detail">ユーザーと対話<br>タスクを実行</div>
+    </div>
+  </div>
+
+  <div class="arch-warn">
+    <strong>重要: モデルの参照方法に注意！</strong><br>
+    モデルを参照するには <strong style="color:#2e7d32;">「デプロイ名」</strong> を使用する。<br>
+    <span style="text-decoration:line-through; color:#999;">完了エンドポイント</span> や <span style="text-decoration:line-through; color:#999;">モデルID</span> ではない。<br>
+    <span style="font-size:0.88rem; color:#555;">Azure OpenAI ではモデルをデプロイし、そのデプロイ名で参照するのが標準パターン。</span>
+  </div>
+</section>
+
+<!-- ==================== 4. サービス選択ガイド ==================== -->
+<section>
+  <h2>4. サービス選択ガイド</h2>
+
+  <div class="service-grid">
+    <div class="service-card sc-language">
+      <div class="sc-title" style="color:#1a73e8;">Azure Language</div>
+      <div class="sc-arrow">テキスト分析・インサイト生成</div>
+      <ul>
+        <li>感情分析（Sentiment Analysis）</li>
+        <li>キーフレーズ抽出</li>
+        <li>固有表現認識（NER）</li>
+        <li>テキスト要約</li>
+        <li>意見マイニング</li>
+      </ul>
+    </div>
+
+    <div class="service-card sc-translator">
+      <div class="sc-title" style="color:#7b1fa2;">Azure Translator</div>
+      <div class="sc-arrow">言語の翻訳</div>
+      <ul>
+        <li>テキスト翻訳</li>
+        <li>ドキュメント翻訳</li>
+        <li>カスタム翻訳モデル</li>
+        <li>言語検出</li>
+      </ul>
+    </div>
+
+    <div class="service-card sc-docintel">
+      <div class="sc-title" style="color:#e65100;">Document Intelligence</div>
+      <div class="sc-arrow">フォーム / ドキュメント処理</div>
+      <ul>
+        <li>請求書・領収書の読み取り</li>
+        <li>フォームのフィールド抽出</li>
+        <li>レイアウト分析</li>
+        <li>カスタムモデル</li>
+      </ul>
+    </div>
+
+    <div class="service-card sc-search">
+      <div class="sc-title" style="color:#2e7d32;">Azure AI Search</div>
+      <div class="sc-arrow">データ検索・取得</div>
+      <ul>
+        <li>フルテキスト検索</li>
+        <li>ベクトル検索</li>
+        <li>セマンティック検索</li>
+        <li>外部データソース連携</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning-box-inline">
+    <div class="warn-title">間違えやすい！ Translator vs Language</div>
+    <p><strong>「テキストからインサイト生成」</strong> = <strong style="color:#2e7d32;">Azure Language</strong></p>
+    <p>Translatorは「翻訳」のみ。テキストの意味を分析する機能（感情分析、キーフレーズ等）はLanguageサービス。</p>
+    <p style="margin-top:8px;"><strong>「外部データソース連携」</strong> = <strong style="color:#2e7d32;">Azure AI Search</strong></p>
+    <p>Document Intelligenceはフォーム/文書の構造解析用。データの検索・取得にはAI Searchを使う。</p>
+  </div>
+</section>
+
+<!-- ==================== 5. Responsible AI ユースケース判断 ==================== -->
+<section>
+  <h2>5. Responsible AI ユースケース判断</h2>
+
+  <div class="rai-grid">
+    <div class="rai-col rai-good">
+      <h3>適切なユースケース</h3>
+      <ul>
+        <li>事務作業の分類・割り当て</li>
+        <li>情報検索の支援</li>
+        <li>FAQの自動回答</li>
+        <li>文書の要約・整理</li>
+        <li>データ入力の補助</li>
+        <li>カスタマーサポートの一次対応</li>
+        <li>コンテンツのドラフト作成</li>
+      </ul>
+      <p style="margin-top:10px; font-size:0.85rem; font-weight:600; color:#2e7d32;">共通点: 低リスク、人間が最終確認、支援的な役割</p>
+    </div>
+
+    <div class="rai-col rai-bad">
+      <h3>不適切なユースケース</h3>
+      <ul>
+        <li>医療診断・処方の決定</li>
+        <li>法的判断の自動化</li>
+        <li>完全自律的な意思決定</li>
+        <li>人事採用の最終判断</li>
+        <li>金融取引の自動承認</li>
+        <li>安全に関わる制御（自動運転等）</li>
+        <li>個人の信用スコアリング</li>
+      </ul>
+      <p style="margin-top:10px; font-size:0.85rem; font-weight:600; color:#d32f2f;">共通点: 高リスク、人命/権利に影響、人間の監視なし</p>
+    </div>
+  </div>
+
+  <div class="rai-criteria">
+    <h3>判断基準チェックリスト</h3>
+    <ul>
+      <li><strong>人間の監視があるか？</strong> --- 監視なし = 不適切の可能性大</li>
+      <li><strong>高リスクな意思決定か？</strong> --- 人命・健康・権利に関わる = 不適切</li>
+      <li><strong>最終判断は人間が行うか？</strong> --- AIが最終判断 = 不適切</li>
+      <li><strong>失敗した場合の影響は？</strong> --- 重大な損害 = 不適切</li>
+      <li><strong>AIの役割は「支援」か「決定」か？</strong> --- 決定 = 不適切</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 6. 間違いやすいポイント ==================== -->
+<section>
+  <h2>6. 間違いやすいポイント</h2>
+
+  <div class="warn-section">
+    <div class="warn-box">
+      <div class="warn-keyword">キーワード:「管理最小」「最小限の労力」</div>
+      <p>
+        <span class="warn-correct">正解: Microsoft Foundry ポータル</span><br>
+        <span class="warn-wrong">誤答: SDK / REST API</span>
+      </p>
+      <p style="font-size:0.88rem; color:#555; margin-top:6px;">
+        ポータル = ノーコードGUI。コードを書かずにエージェントを作成・管理できるため、管理作業が最小になる。SDKやREST APIはコードの記述・保守が必要。
+      </p>
+    </div>
+
+    <div class="warn-box">
+      <div class="warn-keyword">キーワード:「外部アクション実行」「会議スケジュール」「通知送信」</div>
+      <p>
+        <span class="warn-correct">正解: カスタム関数（Function Calling）</span><br>
+        <span class="warn-wrong">誤答: Code Interpreter</span>
+      </p>
+      <p style="font-size:0.88rem; color:#555; margin-top:6px;">
+        外部システムとの連携（メール、カレンダー、API等）は Function Calling。Code Interpreter はサンドボックス内でのコード実行のみで、外部サービスにはアクセスできない。
+      </p>
+    </div>
+
+    <div class="warn-box">
+      <div class="warn-keyword">キーワード:「モデルを使用する」「GPT-4oを設定」</div>
+      <p>
+        <span class="warn-correct">正解: デプロイ名を指定</span><br>
+        <span class="warn-wrong">誤答: 完了エンドポイントを指定</span>
+      </p>
+      <p style="font-size:0.88rem; color:#555; margin-top:6px;">
+        Azure OpenAIではモデルを「デプロイ」し、そのデプロイ名で参照するのが基本パターン。エンドポイントはサービス全体のURLであり、特定のモデルを指すものではない。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 7. 確認クイズ ==================== -->
+<section>
+  <h2>7. 確認クイズ</h2>
+  <p style="margin-bottom:16px; font-size:0.92rem; color:#555;">各問題をクリックして回答と解説を確認してください。</p>
+
+  <!-- Quiz 1 -->
+  <details class="quiz-item">
+    <summary>Q1: Foundryで管理作業を最小限にしてエージェントを作成する方法は？</summary>
+    <div class="quiz-body">
+      <ul class="quiz-options">
+        <li class="opt-wrong">A. Azure SDK for Python を使用する</li>
+        <li class="opt-wrong">B. REST API を直接呼び出す</li>
+        <li class="opt-correct">C. Microsoft Foundry ポータルを使用する</li>
+        <li class="opt-wrong">D. Azure CLI でデプロイスクリプトを実行する</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>正解: C</strong><br>
+        Foundryポータルはノーコードのグラフィカルインターフェースであり、コードの記述やスクリプトの管理が不要。「管理作業を最小限」というキーワードがあれば、常にポータルを選択する。SDK/REST API/CLIはいずれもコードやスクリプトの作成・保守が必要となり、管理コストが増える。
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 2 -->
+  <details class="quiz-item">
+    <summary>Q2: エージェントにメール送信機能を追加するために使用するツールは？</summary>
+    <div class="quiz-body">
+      <ul class="quiz-options">
+        <li class="opt-wrong">A. Code Interpreter</li>
+        <li class="opt-wrong">B. File Search</li>
+        <li class="opt-correct">C. カスタム関数（Function Calling）</li>
+        <li class="opt-wrong">D. Bing Grounding</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>正解: C</strong><br>
+        メール送信は外部サービスへのアクション実行にあたる。外部システムとの連携（メール送信、会議設定、データベース操作等）にはカスタム関数（Function Calling）を使用する。Code Interpreterはコード実行専用、File Searchはファイル検索専用、Bing GroundingはWeb検索専用。
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 3 -->
+  <details class="quiz-item">
+    <summary>Q3: 顧客レビューの感情分析を行うために使用するAzureサービスは？</summary>
+    <div class="quiz-body">
+      <ul class="quiz-options">
+        <li class="opt-wrong">A. Azure Translator</li>
+        <li class="opt-correct">B. Azure Language</li>
+        <li class="opt-wrong">C. Azure Document Intelligence</li>
+        <li class="opt-wrong">D. Azure AI Search</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>正解: B</strong><br>
+        感情分析（Sentiment Analysis）はAzure Languageサービスの主要機能。Translatorは翻訳専用で、テキストの意味を分析する機能はない。Document Intelligenceはフォーム/文書処理用、AI Searchはデータ検索用。テキスト分析・インサイト生成は常にAzure Languageを選択する。
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 4 -->
+  <details class="quiz-item">
+    <summary>Q4: エージェントがGPT-4oモデルを使用するための正しい設定方法は？</summary>
+    <div class="quiz-body">
+      <ul class="quiz-options">
+        <li class="opt-wrong">A. 完了エンドポイントのURLを指定する</li>
+        <li class="opt-correct">B. モデルのデプロイ名を指定する</li>
+        <li class="opt-wrong">C. モデルのバージョン番号を指定する</li>
+        <li class="opt-wrong">D. サブスクリプションキーでモデルを選択する</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>正解: B</strong><br>
+        Azure OpenAIではモデルをデプロイし、そのデプロイ名で参照するのが標準パターン。エンドポイントはサービス全体のベースURLであり、特定のモデルを指定するものではない。エージェント作成時にはデプロイ名（例: "my-gpt4o-deployment"）を指定してモデルを紐づける。
+      </div>
+    </div>
+  </details>
+
+  <!-- Quiz 5 -->
+  <details class="quiz-item">
+    <summary>Q5: AIエージェントで患者の医療診断を自動的に行うことは、Responsible AIの原則に適合するか？</summary>
+    <div class="quiz-body">
+      <ul class="quiz-options">
+        <li class="opt-wrong">A. 適切 - AIは高精度で診断できる</li>
+        <li class="opt-wrong">B. 適切 - 医師の負担軽減になる</li>
+        <li class="opt-correct">C. 不適切 - 高リスクな意思決定を人間の監視なしで行うべきではない</li>
+        <li class="opt-wrong">D. 適切 - 十分なデータで学習していれば問題ない</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>正解: C</strong><br>
+        医療診断は人命に直結する高リスクな意思決定。Responsible AIの原則では、(1) 人間の監視が必要、(2) 高リスクな最終判断はAIに委ねない、(3) AIの役割は「支援」であるべき、とされている。AIを診断の「補助」として使い、最終判断は医師が行う形であれば適切だが、「自動的に診断を行う」のは不適切。
+      </div>
+    </div>
+  </details>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  AI-102 試験対策 補強資料 | Agent Service & Responsible AI | 作成日: 2026-02-14
+</footer>
+
+</body>
+</html>
